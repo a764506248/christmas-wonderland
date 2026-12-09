@@ -130,7 +130,7 @@ function spawnFallingGift(docX: number, docY: number, isTurbo: boolean) {
     x: docX,
     y: docY,
     vx: (Math.random() - 0.5) * (isTurbo ? 85 : 55),
-    vy: 52 + Math.random() * 34,
+    vy: 120 + Math.random() * 60,
     rot: (Math.random() - 0.5) * 24,
     vRot: (Math.random() - 0.5) * 85,
     swayPhase: Math.random() * Math.PI * 2,
@@ -138,7 +138,7 @@ function spawnFallingGift(docX: number, docY: number, isTurbo: boolean) {
   });
 
   const next = [...gifts.value, { id, color: pal.color, ribbon: pal.ribbon, initX: docX, initY: docY }];
-  if (next.length > 24) {
+  if (next.length > 14) {
     const removed = next.shift();
     if (removed) {
       giftPhysicsMap.delete(removed.id);
@@ -219,7 +219,7 @@ function stepAnimation(ts: number) {
     dropCooldown -= dt;
     if (dropCooldown <= 0 && sleighState.x > -20 && sleighState.x < w - 40) {
       spawnFallingGift(sleighState.x + 110, sleighState.y + 62, sleighState.turbo);
-      dropCooldown = sleighState.turbo ? 0.17 : 0.4;
+      dropCooldown = sleighState.turbo ? 0.26 : 0.55;
     }
 
     if ((sleighState.dir === 1 && sleighState.x > w + 360) || (sleighState.dir === -1 && sleighState.x < -360)) {
@@ -239,7 +239,7 @@ function stepAnimation(ts: number) {
         g.x += (g.vx + Math.sin(g.swayPhase) * 28) * dt;
         g.x = Math.max(12, Math.min(w - 68, g.x));
         g.y += g.vy * dt;
-        g.vy = Math.min(130, g.vy + 38 * dt);
+        g.vy = Math.min(430, g.vy + 300 * dt);
         g.rot += g.vRot * dt;
 
         if (g.y >= floorY) {
