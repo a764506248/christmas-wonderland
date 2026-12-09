@@ -10,8 +10,6 @@ interface GiftRecord {
   id: number;
   color: string;
   ribbon: string;
-  initX: number;
-  initY: number;
 }
 
 interface GiftPhysics {
@@ -75,6 +73,13 @@ const TRAJECTORIES: TrajectoryKind[] = ['wave', 'swoop', 'roller'];
 function setGiftRef(id: number, el: unknown) {
   if (el instanceof HTMLElement) {
     giftElMap.set(id, el);
+    // Position from the physics state, never from a reactive style binding:
+    // a bound transform gets rewritten on every gifts.value change and snaps
+    // in-flight gifts back to their spawn point.
+    const g = giftPhysicsMap.get(id);
+    if (g) {
+      el.style.transform = `translate3d(${g.x}px, ${g.y}px, 0) rotate(${g.rot}deg)`;
+    }
   } else {
     giftElMap.delete(id);
   }
@@ -137,7 +142,7 @@ function spawnFallingGift(docX: number, docY: number, isTurbo: boolean) {
     landedAt: null,
   });
 
-  const next = [...gifts.value, { id, color: pal.color, ribbon: pal.ribbon, initX: docX, initY: docY }];
+  const next = [...gifts.value, { id, color: pal.color, ribbon: pal.ribbon }];
   if (next.length > 14) {
     const removed = next.shift();
     if (removed) {
@@ -387,7 +392,7 @@ onBeforeUnmount(() => {
       :ref="(el) => setGiftRef(g.id, el)"
       type="button"
       class="falling-gift-btn"
-      :style="{ transform: `translate3d(${g.initX}px, ${g.initY}px, 0)` }"
+
       aria-label="Catch falling holiday gift"
       @click.stop="catchGift(g.id, $event)"
     >
