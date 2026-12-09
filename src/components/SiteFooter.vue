@@ -1,0 +1,82 @@
+<script setup lang="ts">
+import { ArrowUp, Rocket } from 'lucide-vue-next';
+import { useCelebration } from '../composables/useCelebration';
+
+const { triggerTurboFlyby } = useCelebration();
+
+function replayTurbo() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.setTimeout(() => {
+    triggerTurboFlyby();
+  }, 420);
+}
+</script>
+
+<template>
+  <footer class="site-footer">
+    <svg class="footer-snow-hill" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 40 Q 360 0 720 38 T 1440 24 L 1440 70 L 0 70 Z" fill="rgba(255,246,229,0.08)" />
+    </svg>
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">HAPPY HOLIDAYS FROM JOLLYCO</strong>
+        <p class="footer-note">2026 North Pole Wonderland · Crafted with festive magic 🎄✨</p>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn-3d btn-3d--gold" @click="replayTurbo">
+          <Rocket :size="16" />
+          <span>REPLAY TURBO FLYBY</span>
+        </button>
+        <a href="#wonderland" class="btn-3d btn-3d--ghost">
+          <ArrowUp :size="16" />
+          <span>BACK TO TOP</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<style scoped>
+.site-footer {
+  position: relative;
+  z-index: 5;
+  margin-top: 2rem;
+  background: rgba(6, 10, 28, 0.8);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.footer-snow-hill {
+  width: 100%;
+  height: 44px;
+  margin-top: -44px;
+  pointer-events: none;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: 2rem 2.75rem;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-gold);
+}
+
+.footer-note {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  color: rgba(255, 246, 229, 0.75);
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+</style>

@@ -1,0 +1,9 @@
+{
+  "name": "JOLLYCO Holiday Wonderland for Kids",
+  "short_name": "JOLLYCO",
+  "description": "Free online Christmas gifts, 24-day Advent calendar, and Santa's Turbo Sleigh for kids and families.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09122C",
+  "theme_color": "#09122C"
+}

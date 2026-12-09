@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Cloudflare / Wrangler local state
+.wrangler/
+worker-configuration.d.ts
+
+# Local env files
+.env
+.env.local
+.env.*.local
+
+# Design artifacts (kept local)
+.stitch/
+
+# Editor / OS
+.DS_Store
+*.log

@@ -1,0 +1,228 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  color: var(--ink-light);
+  background: var(--sky-top);
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(
+    180deg,
+    var(--sky-top) 0%,
+    var(--sky-mid) 35%,
+    var(--sky-bottom) 70%,
+    var(--sky-top) 100%
+  );
+  color: var(--ink-light);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.container {
+  width: min(1200px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.section-block {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin-inline: auto;
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.section-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: rgba(20, 58, 82, 0.72);
+  border: 1.5px solid rgba(46, 242, 201, 0.45);
+  backdrop-filter: blur(8px);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aurora-1);
+  margin-bottom: 0.85rem;
+}
+
+.section-title {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff6e5;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+.section-desc {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+  line-height: 1.6;
+  color: rgba(255, 246, 229, 0.82);
+}
+
+.text-3d-extrude {
+  text-shadow:
+    0 2px 0 #8c0d18,
+    0 4px 0 #5e070e,
+    0 6px 0 #360206,
+    0 14px 28px rgba(0, 0, 0, 0.65);
+}
+
+/* Tactile 3D Arcade Buttons */
+.btn-3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.65rem;
+  border: none;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  transition:
+    transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.16s ease,
+    filter 0.16s ease;
+}
+
+.btn-3d:active {
+  transform: translateY(3px);
+}
+
+.btn-3d--primary {
+  background: var(--btn-primary-bg);
+  color: #fff6e5;
+  box-shadow: 0 5px 0 var(--btn-primary-shadow), 0 14px 28px rgba(230, 46, 61, 0.4);
+}
+
+.btn-3d--primary:hover {
+  filter: brightness(1.07);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--btn-primary-shadow), 0 18px 34px rgba(230, 46, 61, 0.5);
+}
+
+.btn-3d--primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--btn-primary-shadow), 0 6px 12px rgba(230, 46, 61, 0.3);
+}
+
+.btn-3d--gold {
+  background: var(--btn-gold-bg);
+  color: #1f1638;
+  box-shadow: 0 5px 0 var(--btn-gold-shadow), 0 14px 28px rgba(255, 200, 61, 0.35);
+}
+
+.btn-3d--gold:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--btn-gold-shadow), 0 18px 34px rgba(255, 200, 61, 0.45);
+}
+
+.btn-3d--gold:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--btn-gold-shadow), 0 6px 12px rgba(255, 200, 61, 0.25);
+}
+
+.btn-3d--mint {
+  background: var(--btn-mint-bg);
+  color: #09122c;
+  box-shadow: 0 5px 0 var(--btn-mint-shadow), 0 14px 28px rgba(46, 242, 201, 0.35);
+}
+
+.btn-3d--mint:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+.btn-3d--ghost {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff6e5;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28);
+}
+
+.btn-3d--ghost:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-2px);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+@keyframes float-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes gentle-sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes bulb-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.88);
+  }
+}

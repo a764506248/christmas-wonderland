@@ -1,0 +1,212 @@
+/* JOLLYCO US Holiday Design Tokens & Modern Top-Layer / Scroll-Driven Rules (Unscoped) */
+
+:root {
+  --font-display: 'Bricolage Grotesque', 'Fredoka', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Default: Northern Lights */
+  --sky-top: #09122c;
+  --sky-mid: #102447;
+  --sky-bottom: #143a52;
+  --aurora-1: #2ef2c9;
+  --aurora-2: #4cc9f0;
+  --aurora-3: #ff5d9e;
+  --accent-gold: #ffc83d;
+  --accent-red: #e62e3d;
+  --accent-green: #2ef2c9;
+
+  --cabinet-frame: #5c2e1f;
+  --cabinet-frame-border: #ffc83d;
+  --cabinet-bg: #2a1410;
+  --cabinet-pattern: rgba(255, 246, 229, 0.05);
+
+  --card-cream: #fff6e5;
+  --card-cream-alt: #ffe9c7;
+  --ink-dark: #1f1638;
+  --ink-muted: #5a4c78;
+  --ink-light: #fff6e5;
+
+  --btn-primary-bg: linear-gradient(180deg, #ff5358 0%, #e62e3d 100%);
+  --btn-primary-shadow: #8c0d18;
+  --btn-gold-bg: linear-gradient(180deg, #ffe07d 0%, #ffc83d 100%);
+  --btn-gold-shadow: #a67600;
+  --btn-mint-bg: linear-gradient(180deg, #5ffae0 0%, #2ef2c9 100%);
+  --btn-mint-shadow: #0d7a64;
+
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+}
+
+:root[data-theme='gingerbread'] {
+  --sky-top: #1d0e09;
+  --sky-mid: #331910;
+  --sky-bottom: #4b2518;
+  --aurora-1: #ffc83d;
+  --aurora-2: #fb8500;
+  --aurora-3: #ff5d9e;
+  --accent-gold: #ffc83d;
+  --accent-red: #e62e3d;
+  --accent-green: #52b788;
+
+  --cabinet-frame: #6a3824;
+  --cabinet-frame-border: #fff6e5;
+  --cabinet-bg: #8a1f28;
+  --cabinet-pattern: rgba(255, 246, 229, 0.08);
+}
+
+:root[data-theme='candy'] {
+  --sky-top: #11183a;
+  --sky-mid: #1a2957;
+  --sky-bottom: #253d75;
+  --aurora-1: #ff5d9e;
+  --aurora-2: #2ef2c9;
+  --aurora-3: #ffc83d;
+  --accent-gold: #ffe066;
+  --accent-red: #e62e3d;
+  --accent-green: #2ef2c9;
+
+  --cabinet-frame: #e62e3d;
+  --cabinet-frame-border: #fff6e5;
+  --cabinet-bg: #143a52;
+  --cabinet-pattern: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme='royal'] {
+  --sky-top: #041911;
+  --sky-mid: #0a2d1f;
+  --sky-bottom: #114530;
+  --aurora-1: #ffc83d;
+  --aurora-2: #2ef2c9;
+  --aurora-3: #e62e3d;
+  --accent-gold: #ffc83d;
+  --accent-red: #e62e3d;
+  --accent-green: #2d6a4f;
+
+  --cabinet-frame: #7a5c12;
+  --cabinet-frame-border: #ffc83d;
+  --cabinet-bg: #0a3622;
+  --cabinet-pattern: rgba(255, 200, 61, 0.08);
+}
+
+/* Native <dialog> Scroll Lock & Top-Layer Entry/Exit Animations */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(6, 10, 28, 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog[open]::backdrop {
+  background-color: rgba(6, 10, 28, 0.74);
+  backdrop-filter: blur(6px);
+
+  @starting-style {
+    background-color: rgba(6, 10, 28, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-dark);
+  max-width: min(94vw, 580px);
+  max-height: 90dvh;
+  overflow: visible;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(18px) scale(0.92);
+  }
+}
+
+:is(dialog[open]):where(:not([data-closing])) {
+  display: block;
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(18px) scale(0.92);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgba(6, 10, 28, 0.74);
+    backdrop-filter: blur(6px);
+
+    @starting-style {
+      background-color: rgba(6, 10, 28, 0);
+      backdrop-filter: blur(0px);
+    }
+  }
+}
+
+dialog[data-closing] {
+  opacity: 0;
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(14px) scale(0.94);
+  }
+
+  &::backdrop {
+    background-color: rgba(6, 10, 28, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog,
+  dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+/* Scroll-Driven Section Reveals (Compositor-only, Progressive Enhancement) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes section-scroll-reveal {
+      from {
+        opacity: 0.25;
+        transform: translateY(34px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .scroll-reveal {
+      animation: section-scroll-reveal auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 34%;
+    }
+  }
+}
+
+/* Global Animation Pause Toggle (WCAG 2.2.2 Pause, Stop, Hide) */
+html.animations-paused *,
+html.animations-paused *::before,
+html.animations-paused *::after {
+  animation-play-state: paused !important;
+  transition-duration: 0.08s !important;
+}
