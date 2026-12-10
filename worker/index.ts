@@ -436,6 +436,7 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
 }
 
 function applySeoRewriter(res: Response, meta: SeoMeta): Response {
+  const styledSsrHtml = `<div style="max-width:1120px;margin:0 auto;padding:5.25rem 1.25rem 3rem;color:#fff6e5;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;"><style>.ssr-shell a{color:#2ef2c9;text-decoration:none;font-weight:600}.ssr-shell h1,.ssr-shell h2{color:#ffc83d;margin:0 0 .75rem}.ssr-shell section,.ssr-shell article{background:rgba(11,20,48,.75);border:1px solid rgba(255,200,61,.3);border-radius:16px;padding:1rem 1.25rem;margin-top:1rem}.ssr-shell ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.5rem;list-style:none;padding:0;margin:.75rem 0 0}.ssr-shell nav{margin-top:1.25rem;font-size:.9rem;opacity:.9}</style><div class="ssr-shell">${meta.ssrBodyHtml}</div></div>`;
   return new HTMLRewriter()
     .on('title', {
       element(el) {
@@ -494,7 +495,7 @@ function applySeoRewriter(res: Response, meta: SeoMeta): Response {
     })
     .on('div#app', {
       element(el) {
-        el.setInnerContent(meta.ssrBodyHtml, { html: true });
+        el.setInnerContent(styledSsrHtml, { html: true });
       },
     })
     .transform(res);
