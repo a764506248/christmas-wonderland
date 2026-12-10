@@ -126,19 +126,40 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
     expect(homeHtml).toContain('ca-pub-6953560177820951');
   });
 
-  test('/sitemap.xml and server-side SEO meta tags match rules', async ({ request }) => {
+  test('/sitemap.xml, /robots.txt, and server-side SEO meta tags match rules', async ({ request }) => {
+    const robotsRes = await request.get('/robots.txt');
+    expect(robotsRes.status()).toBe(200);
+    expect(await robotsRes.text()).toContain('https://christmasgiftbox.org/sitemap.xml');
+
     const sitemapRes = await request.get('/sitemap.xml');
     expect(sitemapRes.status()).toBe(200);
     const sitemap = await sitemapRes.text();
-    expect(sitemap).toContain('/create');
-    expect(sitemap).toContain('/calendar');
+    expect(sitemap).toContain('https://christmasgiftbox.org/christmas-countdown');
+    expect(sitemap).toContain('https://christmasgiftbox.org/door/24');
+    expect(sitemap).toContain('https://christmasgiftbox.org/parents');
+    expect(sitemap).toContain('https://christmasgiftbox.org/privacy');
     expect(sitemap).not.toContain('/gift/');
 
+    const slashRedirect = await request.get('/create/', { maxRedirects: 0 });
+    expect(slashRedirect.status()).toBe(301);
+
+    const homeHtml = await (await request.get('/')).text();
+    expect(homeHtml).toContain('<title>Christmas Countdown &amp; Free Online Gift Box | JOLLYCO</title>');
+    expect(homeHtml).toContain('https://christmasgiftbox.org/hero-north-pole.png');
+    expect(homeHtml).toContain('/door/24');
+    expect(homeHtml.toLowerCase()).not.toContain('ad-free');
+
     const createHtml = await (await request.get('/create')).text();
+    expect(createHtml).toContain('Send a Free Online Christmas Gift Box | JOLLYCO');
     expect(createHtml).toContain('index, follow');
 
-    const calendarHtml = await (await request.get('/calendar')).text();
-    expect(calendarHtml).toContain('index, follow');
+    const countdownHtml = await (await request.get('/christmas-countdown')).text();
+    expect(countdownHtml).toContain('Christmas Countdown 2026');
+    expect(countdownHtml).toContain('index, follow');
+
+    const doorHtml = await (await request.get('/door/9')).text();
+    expect(doorHtml).toContain('Day 9:');
+    expect(doorHtml).toContain('index, follow');
 
     const giftHtml = await (await request.get('/gift/JOLLY-8K3P9')).text();
     expect(giftHtml).toContain('noindex, nofollow');

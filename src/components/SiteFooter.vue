@@ -24,6 +24,17 @@ function scrollToTop() {
       <div>
         <strong class="footer-brand">HAPPY HOLIDAYS FROM JOLLYCO</strong>
         <p class="footer-note">2026 North Pole Wonderland · Kid-Safe, Free &amp; Built for Families 🎄✨</p>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <RouterLink to="/">Home</RouterLink>
+          <RouterLink to="/christmas-countdown">Christmas Countdown</RouterLink>
+          <RouterLink to="/calendar">24-Day Calendar</RouterLink>
+          <RouterLink to="/create">Send a Gift</RouterLink>
+          <RouterLink to="/door/1">Day 1</RouterLink>
+          <RouterLink to="/door/9">Day 9</RouterLink>
+          <RouterLink to="/door/24">Day 24</RouterLink>
+          <RouterLink to="/parents">For Parents</RouterLink>
+          <RouterLink to="/privacy">Privacy Policy</RouterLink>
+        </nav>
       </div>
       <div class="footer-actions">
         <button type="button" class="btn-3d btn-3d--gold" @click="replayTurbo">
@@ -81,5 +92,24 @@ function scrollToTop() {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.1rem;
+  margin-top: 0.75rem;
+}
+
+.footer-links a {
+  color: rgba(255, 246, 229, 0.85);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--accent-gold);
+  text-decoration: underline;
 }
 </style>

@@ -22,6 +22,7 @@ const currentTrackTitle = computed(() => {
 
 const navLinks = [
   { to: '/', label: 'Home' },
+  { to: '/christmas-countdown', label: 'Countdown' },
   { to: '/create', label: 'Send a Gift' },
   { to: '/calendar', label: '24-Day Chalet' },
   { to: '/gift/JOLLY-8K3P9', label: 'Demo Gift' },

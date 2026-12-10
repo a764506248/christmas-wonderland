@@ -20,6 +20,9 @@ const bottomAdSlot = (import.meta.env.VITE_ADSENSE_SLOT_BOTTOM as string | undef
 
 <template>
   <div class="calendar-page">
+    <div class="container">
+      <h1 class="cal-h1 text-3d-extrude">24-Day Virtual Advent Calendar for Kids</h1>
+    </div>
     <div class="container bag-bar">
       <button type="button" class="btn-3d btn-3d--gold" @click="emit('openGiftBag')">
         <ShoppingBag :size="17" />
@@ -40,6 +43,12 @@ const bottomAdSlot = (import.meta.env.VITE_ADSENSE_SLOT_BOTTOM as string | undef
 <style scoped>
 .calendar-page {
   padding-top: 5.5rem;
+}
+
+.cal-h1 {
+  margin: 0.25rem 0 0.75rem;
+  text-align: center;
+  font-size: clamp(1.65rem, 3.8vw, 2.55rem);
 }
 
 .bag-bar {

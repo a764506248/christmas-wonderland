@@ -12,7 +12,22 @@
   "assets": {
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/", "/create", "/calendar", "/gift/*", "/api/*"]
+    "run_worker_first": [
+      "/",
+      "/christmas-countdown",
+      "/christmas-countdown/*",
+      "/create",
+      "/create/*",
+      "/calendar",
+      "/calendar/*",
+      "/door/*",
+      "/parents",
+      "/parents/*",
+      "/privacy",
+      "/privacy/*",
+      "/gift/*",
+      "/api/*"
+    ]
   },
   "d1_databases": [
     {

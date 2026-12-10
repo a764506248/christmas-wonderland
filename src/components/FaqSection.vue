@@ -8,7 +8,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Is JOLLYCO safe for kids? Do we need to sign up or download an app?',
-    a: 'Yes! JOLLYCO is 100% browser-based, completely ad-free, and COPPA-friendly. There is no account sign-up, no login, no app download, and zero personal data sent to external servers.',
+    a: 'Yes! JOLLYCO is 100% browser-based, family-safe, and uses only non-personalized ads. There is no account sign-up, no login, no app download, and no personal data collected.',
   },
   {
     q: "How does the 24-Day Kids Advent Calendar & Santa's Turbo Sleigh work?",

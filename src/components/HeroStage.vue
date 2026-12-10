@@ -113,7 +113,7 @@ onBeforeUnmount(() => {
         <span>JOLLYCO 2026 HOLIDAY SPECTACULAR</span>
       </div>
 
-      <h1 class="hero-title text-3d-extrude">UNWRAP THE MAGIC</h1>
+      <h1 class="hero-title text-3d-extrude">CHRISTMAS COUNTDOWN &amp; GIFT BOX</h1>
 
       <p class="hero-subtitle">
         Send magical online Christmas gifts for kids — unwrap 24 Advent doors &amp; catch gifts from Santa’s Turbo Sleigh!
