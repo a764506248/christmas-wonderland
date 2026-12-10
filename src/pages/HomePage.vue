@@ -4,7 +4,6 @@ import { useRouter } from 'vue-router';
 import { ArrowRight, Check, Copy, Gift, Search, Sparkles } from 'lucide-vue-next';
 import HeroStage from '../components/HeroStage.vue';
 import AdventCalendar from '../components/AdventCalendar.vue';
-import CreateGiftPage from './CreateGiftPage.vue';
 import AdBanner from '../components/AdBanner.vue';
 import FaqSection from '../components/FaqSection.vue';
 import type { CalendarDoor } from '../data/calendarDoors';
@@ -162,9 +161,9 @@ function openGiftCode() {
               </div>
             </div>
 
-            <a href="#gift-builder" class="quick-customize-link">
-              Want to pick specific toys &amp; write a postcard? Customize below ↓
-            </a>
+            <RouterLink to="/create" class="quick-customize-link">
+              Want to pick specific toys &amp; write a postcard? Open Full Builder →
+            </RouterLink>
 
             <div class="quick-divider"></div>
 
@@ -191,12 +190,7 @@ function openGiftCode() {
 
     <HeroStage @open-gift-bag="emit('openGiftBag')" />
 
-    <!-- Direct Gift Builder right on Home Page -->
-    <div id="gift-builder">
-      <CreateGiftPage embedded />
-    </div>
-
-    <!-- Quick Open Existing Gift Code -->
+    <!-- How It Works in 3 Easy Steps -->
     <section class="section-block scroll-reveal">
       <div class="container">
         <div class="section-header">

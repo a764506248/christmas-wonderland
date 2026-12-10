@@ -26,18 +26,17 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('/');
 
-    await page.getByLabel("Child's First Name").fill('Chloe');
-    await page.getByLabel('From').fill('Grandpa Joe');
-    await page.getByLabel('Holiday postcard message').fill('Have a magical Christmas morning!');
-    await page.getByRole('button', { name: /WRAP & CREATE GIFT LINK/i }).click();
+    await page.getByLabel('Quick child name').fill('Chloe');
+    await page.getByLabel('Quick sender name').fill('Grandpa Joe');
+    await page.getByRole('button', { name: /Create my gift link/i }).click();
 
-    await expect(page.getByText(/Gift Box wrapped for Chloe!/i)).toBeVisible({ timeout: 10_000 });
-    const linkInput = page.getByLabel('Dedicated gift link');
+    await expect(page.getByText(/Gift link ready for Chloe!/i)).toBeVisible({ timeout: 10_000 });
+    const linkInput = page.getByLabel('Quick gift link');
     await expect(linkInput).toHaveValue(/\/gift\/JOLLY-[A-Z0-9]{5}$/);
     const giftUrl = await linkInput.inputValue();
 
-    await page.getByRole('button', { name: /COPY GIFT LINK/i }).click();
-    await expect(page.getByRole('button', { name: /LINK COPIED!/i })).toBeVisible();
+    await page.getByRole('button', { name: /Copy link/i }).click();
+    await expect(page.getByRole('button', { name: /Copied!/i })).toBeVisible();
     const copiedUrl = await page.evaluate(() => navigator.clipboard.readText());
     expect(copiedUrl).toBe(giftUrl);
 
@@ -45,7 +44,6 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
     await receiverPage.goto(copiedUrl);
     await expect(receiverPage.getByRole('heading', { name: /MERRY CHRISTMAS, CHLOE!/i })).toBeVisible();
     await expect(receiverPage.getByText(/Wrapped with love by Grandpa Joe/i)).toBeVisible();
-    await expect(receiverPage.getByText(/Have a magical Christmas morning!/i)).toBeVisible();
 
     await receiverPage.getByRole('button', { name: /REPLAY UNBOXING/i }).click();
     await receiverPage.getByRole('button', { name: /SHAKE SNOWGLOBE/i }).click();
