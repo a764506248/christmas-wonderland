@@ -1,12 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { Menu, Music, Pause, Play, Share2, SkipForward, VolumeX, X } from 'lucide-vue-next';
+import { Menu, Music, Pause, Play, SkipForward, VolumeX, X } from 'lucide-vue-next';
 import { useCelebration } from '../composables/useCelebration';
 import { CHRISTMAS_TRACKS } from '../utils/sound';
-
-const emit = defineEmits<{
-  openShare: [];
-}>();
 
 const {
   animationsPaused,
@@ -25,10 +21,10 @@ const currentTrackTitle = computed(() => {
 });
 
 const navLinks = [
-  { href: '#wonderland', label: 'Wonderland' },
-  { href: '#advent-calendar', label: 'Advent Chalet' },
-  { href: '#holiday-drops', label: 'Holiday Drops' },
-  { href: '#wish-wall', label: 'Wish Wall' },
+  { to: '/', label: 'Home' },
+  { to: '/create', label: 'Send a Gift' },
+  { to: '/calendar', label: '24-Day Chalet' },
+  { to: '/gift/JOLLY-8K3P9', label: 'Demo Gift' },
 ];
 
 function closeMobile() {
@@ -39,7 +35,7 @@ function closeMobile() {
 <template>
   <header class="nav-shell">
     <nav class="nav-bar" aria-label="Main navigation">
-      <a href="#wonderland" class="brand-logo" @click="closeMobile">
+      <RouterLink to="/" class="brand-logo" @click="closeMobile">
         <span class="brand-hat" aria-hidden="true">
           <svg viewBox="0 0 40 40" width="32" height="32">
             <circle cx="20" cy="22" r="14" fill="#FFF6E5" />
@@ -55,16 +51,17 @@ function closeMobile() {
           <strong>JOLLYCO</strong>
           <small>NORTH POLE 2026</small>
         </span>
-      </a>
+      </RouterLink>
 
       <ul class="nav-links">
-        <li v-for="item in navLinks" :key="item.href">
-          <a :href="item.href" class="nav-link">{{ item.label }}</a>
+        <li v-for="item in navLinks" :key="item.to">
+          <RouterLink :to="item.to" class="nav-link" active-class="nav-link--active">
+            {{ item.label }}
+          </RouterLink>
         </li>
       </ul>
 
       <div class="nav-actions">
-        <!-- Christmas Jukebox Controls -->
         <div class="music-group">
           <button
             type="button"
@@ -90,17 +87,6 @@ function closeMobile() {
 
         <button
           type="button"
-          class="icon-pill icon-pill--share"
-          aria-label="Share Holiday Wonderland"
-          @click="emit('openShare')"
-        >
-          <Share2 :size="15" />
-          <span class="pill-label">SHARE</span>
-        </button>
-
-        <!-- WCAG 2.2.2 Pause, Stop, Hide: no aria-pressed when label swaps -->
-        <button
-          type="button"
           class="icon-pill icon-pill--accent"
           @click="toggleAnimationsPaused"
         >
@@ -123,15 +109,16 @@ function closeMobile() {
     </nav>
 
     <div v-if="mobileOpen" class="mobile-drawer">
-      <a
+      <RouterLink
         v-for="item in navLinks"
-        :key="item.href"
-        :href="item.href"
+        :key="item.to"
+        :to="item.to"
         class="mobile-link"
+        active-class="mobile-link--active"
         @click="closeMobile"
       >
         {{ item.label }}
-      </a>
+      </RouterLink>
     </div>
   </header>
 </template>
@@ -156,7 +143,7 @@ function closeMobile() {
   gap: 0.6rem;
   padding: 0.5rem 0.8rem;
   border-radius: 999px;
-  background: rgba(9, 18, 44, 0.8);
+  background: rgba(9, 18, 44, 0.84);
   border: 1.5px solid rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(14px);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(46, 242, 201, 0.12);
@@ -202,10 +189,10 @@ function closeMobile() {
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 0.25rem;
+  gap: 0.35rem;
 }
 
-@media (min-width: 980px) {
+@media (min-width: 940px) {
   .nav-links {
     display: flex;
   }
@@ -213,11 +200,11 @@ function closeMobile() {
 
 .nav-link {
   display: inline-block;
-  padding: 0.42rem 0.78rem;
+  padding: 0.42rem 0.82rem;
   border-radius: 999px;
   color: rgba(255, 246, 229, 0.88);
   text-decoration: none;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 700;
   transition: background-color 0.16s ease, color 0.16s ease;
 }
@@ -225,6 +212,11 @@ function closeMobile() {
 .nav-link:hover {
   background: rgba(255, 255, 255, 0.14);
   color: var(--accent-gold);
+}
+
+.nav-link--active {
+  background: var(--accent-gold);
+  color: #1f1638;
 }
 
 .nav-actions {
@@ -263,17 +255,10 @@ function closeMobile() {
 .icon-pill--playing {
   background: rgba(46, 242, 201, 0.22);
   border-color: var(--aurora-1);
-  box-shadow: 0 0 12px rgba(46, 242, 201, 0.3);
 }
 
 .icon-pill--next {
   padding: 0.44rem 0.52rem;
-}
-
-.icon-pill--share {
-  background: rgba(230, 46, 61, 0.22);
-  border-color: rgba(255, 93, 158, 0.55);
-  color: #ffd6e7;
 }
 
 .icon-pill--accent {
@@ -305,7 +290,7 @@ function closeMobile() {
   cursor: pointer;
 }
 
-@media (min-width: 980px) {
+@media (min-width: 940px) {
   .mobile-toggle {
     display: none;
   }
@@ -331,7 +316,8 @@ function closeMobile() {
   font-weight: 700;
 }
 
-.mobile-link:hover {
-  background: rgba(255, 255, 255, 0.12);
+.mobile-link--active {
+  background: var(--accent-gold);
+  color: #1f1638;
 }
 </style>

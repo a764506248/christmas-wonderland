@@ -10,6 +10,9 @@ function replayTurbo() {
     triggerTurboFlyby();
   }, 420);
 }
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 </script>
 
 <template>
@@ -20,17 +23,17 @@ function replayTurbo() {
     <div class="container footer-inner">
       <div>
         <strong class="footer-brand">HAPPY HOLIDAYS FROM JOLLYCO</strong>
-        <p class="footer-note">2026 North Pole Wonderland · Crafted with festive magic 🎄✨</p>
+        <p class="footer-note">2026 North Pole Wonderland · Kid-Safe, Free &amp; Built for Families 🎄✨</p>
       </div>
       <div class="footer-actions">
         <button type="button" class="btn-3d btn-3d--gold" @click="replayTurbo">
           <Rocket :size="16" />
           <span>REPLAY TURBO FLYBY</span>
         </button>
-        <a href="#wonderland" class="btn-3d btn-3d--ghost">
+        <button type="button" class="btn-3d btn-3d--ghost" @click="scrollToTop">
           <ArrowUp :size="16" />
           <span>BACK TO TOP</span>
-        </a>
+        </button>
       </div>
     </div>
   </footer>

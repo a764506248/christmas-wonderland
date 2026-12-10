@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "christmas-wonderland",
+  "name": "jollyco-holiday-wonderland",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-09",
   "observability": {
@@ -10,14 +10,15 @@
     }
   },
   "assets": {
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/", "/create", "/calendar", "/gift/*", "/api/*"]
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "jollyco-holiday-db",
-      "database_id": "da65d61a-c877-47b3-8713-4272a1baced3"
+      "database_id": "00000000-0000-0000-0000-000000000000"
     }
   ]
 }

@@ -47,9 +47,6 @@ function claimDropReward(door: CalendarDoor, e: MouseEvent) {
   fireBurst(e.clientX, e.clientY, 'confetti');
   redeemHolidayDrop(door.redeemDropId, door.title.replace(/^Unlock\s+/i, ''), door.sticker);
   requestClose();
-  window.setTimeout(() => {
-    document.getElementById('holiday-drops')?.scrollIntoView({ behavior: 'smooth' });
-  }, 260);
 }
 
 function activateEffect(action: 'blizzard' | 'aurora' | 'fireworks' | undefined) {

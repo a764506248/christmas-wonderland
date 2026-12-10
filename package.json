@@ -6,16 +6,23 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:all": "npm run test && npm run test:e2e"
   },
   "dependencies": {
     "lucide-vue-next": "^0.469.0",
-    "vue": "^3.5.13"
+    "vue": "^3.5.13",
+    "vue-router": "^4.6.5"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.72.1",
+    "@cloudflare/vitest-pool-workers": "^0.8.71",
+    "@playwright/test": "^1.65.2",
     "@vitejs/plugin-vue": "^5.2.0",
     "typescript": "^5.7.0",
+    "vitest": "~3.2.0",
     "vue-tsc": "^2.2.0",
     "wrangler": "^4.172.1"
   }

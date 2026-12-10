@@ -1,5 +1,6 @@
 import type { ThemeId } from '../composables/useCelebration';
 import type { WishItem, WishWrapStyle } from '../data/brandData';
+import type { ToyId } from '../data/toys';
 
 export interface SharedCalendarData {
   code: string;
@@ -9,6 +10,79 @@ export interface SharedCalendarData {
   wish: string;
   giftsCount: number;
   createdAt: string;
+}
+
+export interface KidGiftData {
+  code: string;
+  childName: string;
+  senderName: string;
+  theme: ThemeId;
+  toys: ToyId[];
+  sticker: string;
+  note: string;
+  includeCalendar: boolean;
+  createdAt: string;
+}
+
+export interface KidGiftNote {
+  id: string;
+  giftCode: string;
+  author: string;
+  sticker: string;
+  text: string;
+  createdAt: string;
+}
+
+export async function createKidGiftApi(input: {
+  childName: string;
+  senderName: string;
+  theme: ThemeId;
+  toys: ToyId[];
+  sticker: string;
+  note: string;
+  includeCalendar: boolean;
+}): Promise<{ code: string; giftUrl: string; gift: KidGiftData } | null> {
+  try {
+    const res = await fetch('/api/gifts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(input),
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as { code: string; giftUrl: string; gift: KidGiftData };
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchKidGiftApi(
+  code: string
+): Promise<{ gift: KidGiftData; notes: KidGiftNote[] } | null> {
+  try {
+    const res = await fetch(`/api/gifts/${encodeURIComponent(code.trim().toUpperCase())}`);
+    if (!res.ok) return null;
+    return (await res.json()) as { gift: KidGiftData; notes: KidGiftNote[] };
+  } catch {
+    return null;
+  }
+}
+
+export async function postKidGiftNoteApi(
+  code: string,
+  input: { author: string; sticker: string; text: string }
+): Promise<KidGiftNote | null> {
+  try {
+    const res = await fetch(`/api/gifts/${encodeURIComponent(code.trim().toUpperCase())}/notes`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(input),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { note?: KidGiftNote };
+    return data.note ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export async function fetchWishesFromApi(): Promise<WishItem[] | null> {

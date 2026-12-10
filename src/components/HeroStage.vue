@@ -142,10 +142,10 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="hero-cta-row">
-        <a href="#advent-calendar" class="btn-3d btn-3d--primary">
+        <RouterLink to="/create" class="btn-3d btn-3d--primary">
           <Gift :size="18" />
-          <span>UNWRAP DAY 9</span>
-        </a>
+          <span>SEND A FREE GIFT</span>
+        </RouterLink>
         <button type="button" class="btn-3d btn-3d--gold" @click="handleLaunchTurboClick">
           <Rocket :size="18" />
           <span>LAUNCH TURBO FLYBY</span>
