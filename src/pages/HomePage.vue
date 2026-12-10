@@ -234,6 +234,25 @@ function openGiftCode() {
             <span>TRY DEMO GIFT ROOM (LEO)</span>
           </RouterLink>
         </div>
+
+        <article class="seo-editorial-card">
+          <h2>Why Families Love Our Christmas Countdown &amp; 24-Day Virtual Advent Calendar</h2>
+          <p>
+            JOLLYCO (<strong>christmasgiftbox.org</strong>) brings together a live
+            <RouterLink to="/christmas-countdown">Christmas countdown</RouterLink>, a 24-day interactive
+            <RouterLink to="/calendar">virtual Advent calendar for kids</RouterLink>, and a free online
+            <RouterLink to="/create">Christmas gift box builder</RouterLink> in one family-friendly browser experience. Whether relatives live across town or across the country, grandparents, aunts, uncles, and parents can send a personalized holiday link in 30 seconds without creating an account or downloading an app.
+          </p>
+          <p>
+            Every daily door from <RouterLink to="/door/1">December 1</RouterLink> through
+            <RouterLink to="/door/24">December 24</RouterLink> reveals an illustrated North Pole keepsake, story card, or winter effect—from swirling snowstorms and northern lights to grand fireworks. When you wrap a custom gift box, kids can unbox playable web toys including a shakeable Crystal Snowglobe, a 3-song North Pole Music Box, a Sky Fireworks Cannon, and Talking Barnaby Bear, while relatives add warm wishes to the child’s private cheer board.
+          </p>
+          <p>
+            We design every page with child safety in mind: personal gift rooms use strict <code>noindex</code> privacy protection, no login or email is ever collected, and our free experience is supported only by non-personalized ads. Read our
+            <RouterLink to="/parents">Parents Guide</RouterLink> and
+            <RouterLink to="/privacy">Privacy Policy</RouterLink> for full details.
+          </p>
+        </article>
       </div>
     </section>
 
@@ -506,5 +525,35 @@ function openGiftCode() {
   font-size: 0.78rem;
   font-weight: 700;
   color: #4b3526;
+}
+
+.seo-editorial-card {
+  margin-top: 2rem;
+  padding: 1.6rem 1.8rem;
+  border-radius: 24px;
+  background: rgba(11, 20, 48, 0.72);
+  border: 2px solid rgba(255, 200, 61, 0.35);
+  color: rgba(255, 246, 229, 0.92);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.seo-editorial-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+  color: var(--accent-gold);
+}
+
+.seo-editorial-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.seo-editorial-card a {
+  color: var(--accent-mint);
+  font-weight: 700;
+  text-decoration: underline;
 }
 </style>

@@ -276,6 +276,22 @@ const SSR_FOOTER_NAV = `
   </nav>
 `;
 
+const SSR_HOME_EDITORIAL = `
+  <section>
+    <h2>Why Families Love Our Christmas Countdown &amp; 24-Day Virtual Advent Calendar</h2>
+    <p>JOLLYCO (christmasgiftbox.org) brings together a live <a href="/christmas-countdown">Christmas countdown</a>, a 24-day interactive <a href="/calendar">virtual Advent calendar for kids</a>, and a free <a href="/create">online Christmas gift box builder</a> in one family-friendly browser experience. Grandparents, parents, and relatives can send a personalized holiday link in 30 seconds without creating an account or downloading an app.</p>
+    <p>Every daily door from <a href="/door/1">December 1</a> through <a href="/door/24">December 24</a> reveals an illustrated North Pole keepsake, story card, or winter effect—from swirling snowstorms and northern lights to grand fireworks. When you wrap a custom gift box, kids can unbox playable web toys including a shakeable Crystal Snowglobe, a 3-song North Pole Music Box, a Sky Fireworks Cannon, and Talking Barnaby Bear, while relatives add warm wishes to the child's private cheer board.</p>
+    <p>Every page is built with child safety in mind: personal gift rooms use strict noindex privacy protection, no login or email is ever collected, and our free experience is supported only by non-personalized ads. Read our <a href="/parents">Parents Guide</a> and <a href="/privacy">Privacy Policy</a> for full details.</p>
+  </section>
+  <section>
+    <h2>Parents &amp; Gift-Givers FAQ</h2>
+    <article><h3>How can I send free online Christmas gifts to kids with JOLLYCO?</h3><p>Unwrap any of the 24 Advent Chalet doors, catch falling presents from Santa's Turbo Sleigh, write a festive wish, and generate a personalized link you can send straight to kids and family.</p></article>
+    <article><h3>Is JOLLYCO safe for kids? Do we need to sign up or download an app?</h3><p>Yes! JOLLYCO is 100% browser-based, family-safe, and uses only non-personalized ads. There is no account sign-up, no login, no app download, and no personal data collected.</p></article>
+    <article><h3>How does the 24-Day Kids Advent Calendar &amp; Santa's Turbo Sleigh work?</h3><p>Kids can open a new illustrated gift door each day from December 1 to 24, and tap falling gifts dropped by Santa's flying sleigh to collect prizes in My Gift Bag.</p></article>
+    <article><h3>Can kids listen to Christmas music and play on phones or tablets?</h3><p>Yes! Tap PLAY MUSIC in the top bar for built-in Christmas music box songs (Jingle Bells, We Wish You a Merry Christmas, Silent Night) on iPhone, iPad, Android, and desktop.</p></article>
+  </section>
+`;
+
 function renderDoorsListHtml(): string {
   const items = CALENDAR_DOORS.map(
     (d) =>
@@ -415,7 +431,7 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
     ogDescription:
       'Live Christmas countdown, 24-day virtual Advent calendar & free online Christmas gift boxes for kids.',
     ogImage: OG_IMAGE_URL,
-    ssrBodyHtml: `<main><h1>Christmas Countdown &amp; 24-Day Online Gift Box</h1><p>Track the live Christmas countdown to December 25, unwrap 24 interactive Advent calendar doors right on the home screen, or pack a free personalized online Christmas gift box with playable digital toys for kids and family.</p>${renderDoorsListHtml()}${SSR_FOOTER_NAV}</main>`,
+    ssrBodyHtml: `<main><h1>Christmas Countdown &amp; 24-Day Online Gift Box</h1><p>Track the live Christmas countdown to December 25, unwrap 24 interactive Advent calendar doors right on the home screen, or pack a free personalized online Christmas gift box with playable digital toys for kids and family.</p>${SSR_HOME_EDITORIAL}${renderDoorsListHtml()}${SSR_FOOTER_NAV}</main>`,
   };
 }
 
@@ -439,6 +455,11 @@ function applySeoRewriter(res: Response, meta: SeoMeta): Response {
     .on('link[rel="canonical"]', {
       element(el) {
         el.setAttribute('href', meta.canonical);
+      },
+    })
+    .on('meta[property="og:url"]', {
+      element(el) {
+        el.setAttribute('content', meta.canonical);
       },
     })
     .on('meta[property="og:title"]', {
