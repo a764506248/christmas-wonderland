@@ -3,12 +3,19 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { ArrowRight, Gift, Search, Sparkles } from 'lucide-vue-next';
 import HeroStage from '../components/HeroStage.vue';
+import AdventCalendar from '../components/AdventCalendar.vue';
 import CreateGiftPage from './CreateGiftPage.vue';
 import AdBanner from '../components/AdBanner.vue';
 import FaqSection from '../components/FaqSection.vue';
+import type { CalendarDoor } from '../data/calendarDoors';
+
+defineProps<{
+  openedIds?: number[];
+}>();
 
 const emit = defineEmits<{
   openGiftBag: [];
+  openDoor: [door: CalendarDoor];
 }>();
 
 const router = useRouter();
@@ -24,6 +31,14 @@ function openGiftCode() {
 
 <template>
   <div>
+    <!-- First Screen: 24-Day Advent Chalet -->
+    <div class="home-chalet-top">
+      <AdventCalendar
+        :opened-ids="openedIds ?? [1, 2, 3, 4]"
+        @open-door="(d) => emit('openDoor', d)"
+      />
+    </div>
+
     <HeroStage @open-gift-bag="emit('openGiftBag')" />
 
     <!-- Direct Gift Builder right on Home Page -->
@@ -186,5 +201,9 @@ function openGiftCode() {
 
 .code-go-btn {
   padding: 0.68rem 1.15rem;
+}
+
+.home-chalet-top {
+  padding-top: 5.5rem;
 }
 </style>
