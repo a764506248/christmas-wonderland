@@ -34,6 +34,7 @@ function openGiftCode() {
     <!-- First Screen: 24-Day Advent Chalet -->
     <div class="home-chalet-top">
       <AdventCalendar
+        compact
         :opened-ids="openedIds ?? [1, 2, 3, 4]"
         @open-door="(d) => emit('openDoor', d)"
       />

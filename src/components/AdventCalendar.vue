@@ -8,6 +8,7 @@ import { playDoorOpenChime, playFireworkPop, playLockedBump } from '../utils/sou
 
 const props = defineProps<{
   openedIds: number[];
+  compact?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -78,7 +79,7 @@ function triggerMilestone(kind: 'blizzard' | 'aurora' | 'fireworks', threshold: 
 <template>
   <section id="advent-calendar" class="section-block scroll-reveal">
     <div class="container">
-      <div class="section-header">
+      <div v-if="!compact" class="section-header">
         <span class="section-pill">
           <Sparkles :size="15" />
           <span>NORTH POLE TOY-SHOP</span>
@@ -90,7 +91,7 @@ function triggerMilestone(kind: 'blizzard' | 'aurora' | 'fireworks', threshold: 
       </div>
 
       <!-- Controls Bar: Theme Switcher + Preview All Toggle -->
-      <div class="controls-bar">
+      <div v-if="!compact" class="controls-bar">
         <div class="theme-pills" role="group" aria-label="Switch holiday theme">
           <button
             v-for="t in THEME_OPTIONS"
@@ -118,7 +119,7 @@ function triggerMilestone(kind: 'blizzard' | 'aurora' | 'fireworks', threshold: 
       </div>
 
       <!-- Milestone Progress Card -->
-      <div class="milestone-card">
+      <div v-if="!compact" class="milestone-card">
         <div class="milestone-top">
           <div>
             <strong class="milestone-count">{{ openedCount }} / 24 Unwrapped</strong>
