@@ -273,7 +273,10 @@ const SSR_FOOTER_NAV = `
     <a href="/calendar">24-Day Advent Calendar</a> |
     <a href="/create">Send a Free Gift Box</a> |
     <a href="/parents">For Parents</a> |
-    <a href="/privacy">Privacy Policy</a>
+    <a href="/privacy">Privacy Policy</a> |
+    <a href="/virtual-snowglobe">Virtual Snowglobe</a> |
+    <a href="/christmas-music-box">Christmas Music Box</a> |
+    <a href="/kids-christmas-games">Kids Christmas Games</a>
   </nav>
 `;
 
@@ -436,6 +439,51 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
       ogDescription: desc,
       ogImage: OG_IMAGE_URL,
       ssrBodyHtml: `<main><h1>Day ${door.id} Christmas Surprise: ${escapeHtml(door.title)}</h1><p><strong>${escapeHtml(door.subtitle)}</strong> — Part of the ChristmasGiftBox 24-Day Virtual Advent Calendar &amp; <a href="/christmas-countdown">Christmas Countdown</a>.</p><p>${escapeHtml(door.message)}</p><section><h2>How to Play Day ${door.id}</h2><p>${escapeHtml(enrichment.howToPlay)}</p></section><section><h2>North Pole Story</h2><p>${escapeHtml(enrichment.storyExtra)}</p></section><section><h2>Parent Tip</h2><p>${escapeHtml(enrichment.parentNote)}</p></section><section><h2>More ${escapeHtml(door.type)} Doors</h2><ul>${related}</ul></section><p><a href="/door/${prev}">Previous Day (${prev})</a> | <a href="/door/${next}">Next Day (${next})</a></p>${SSR_FOOTER_NAV}</main>`,
+    };
+  }
+
+  if (pathname === '/virtual-snowglobe') {
+    return {
+      title: 'Virtual Snowglobe Online for Kids | ChristmasGiftBox',
+      description:
+        'Shake a magical virtual snowglobe online in your browser! Swirling snowflakes, North Pole cabin lights & festive chimes—100% free for kids.',
+      robots: 'index, follow, max-image-preview:large',
+      canonical: `${canonicalOrigin}/virtual-snowglobe`,
+      ogTitle: 'Virtual Snowglobe Online for Kids | ChristmasGiftBox',
+      ogDescription:
+        'Shake an enchanted North Pole crystal snowglobe right in your browser—100% free with no app download.',
+      ogImage: OG_IMAGE_URL,
+      ssrBodyHtml: `<main><h1>Virtual Snowglobe Online for Kids</h1><p>Shake an enchanted North Pole crystal snowglobe right in your browser—swirling snow, cozy cabin lights, and festive chimes, 100% free with no app download.</p><section><h2>How to Play the Virtual Snowglobe Online</h2><p>Open any gift room on ChristmasGiftBox or try Leo's demo gift box, then tap Shake Snowglobe to swirl animated snow and trigger festive bell chimes.</p></section>${SSR_FOOTER_NAV}</main>`,
+    };
+  }
+
+  if (pathname === '/christmas-music-box') {
+    return {
+      title: 'Free Christmas Music Box Online for Kids | ChristmasGiftBox',
+      description:
+        'Play Jingle Bells, We Wish You a Merry Christmas & Deck the Halls in our free online Christmas music box—kid-safe with no sign-up required.',
+      robots: 'index, follow, max-image-preview:large',
+      canonical: `${canonicalOrigin}/christmas-music-box`,
+      ogTitle: 'Free Christmas Music Box Online | ChristmasGiftBox',
+      ogDescription:
+        'Play classic holiday melodies inside an interactive North Pole music box—free and kid-safe.',
+      ogImage: OG_IMAGE_URL,
+      ssrBodyHtml: `<main><h1>Free Christmas Music Box Online</h1><p>Play classic holiday melodies including Jingle Bells, We Wish You a Merry Christmas, and Deck the Halls inside an interactive North Pole music box.</p><section><h2>Why Families Love an Online Christmas Music Box</h2><p>Instant browser audio makes it easy for parents, teachers, and grandparents to bring holiday cheer to any tablet or laptop.</p></section>${SSR_FOOTER_NAV}</main>`,
+    };
+  }
+
+  if (pathname === '/kids-christmas-games') {
+    return {
+      title: 'Free Online Christmas Games for Kids | ChristmasGiftBox',
+      description:
+        'Play free online Christmas games for kids: catch gifts from Santa’s Turbo Sleigh, launch fireworks, boop Barnaby Bear & open 24 Advent doors.',
+      robots: 'index, follow, max-image-preview:large',
+      canonical: `${canonicalOrigin}/kids-christmas-games`,
+      ogTitle: 'Free Online Christmas Games for Kids | ChristmasGiftBox',
+      ogDescription:
+        'Catch falling gifts from Santa’s Turbo Sleigh, launch North Pole fireworks, and unwrap 24 Advent doors.',
+      ogImage: OG_IMAGE_URL,
+      ssrBodyHtml: `<main><h1>Free Online Christmas Games for Kids</h1><p>Catch falling gifts from Santa’s Turbo Sleigh, launch North Pole fireworks, boop Barnaby the Talking Bear, and unwrap 24 Advent doors—100% free in your browser.</p><section><h2>Safe Browser Christmas Games With No Account Required</h2><p>Every activity on ChristmasGiftBox is designed for families and kids with no login walls and no app downloads.</p></section>${SSR_FOOTER_NAV}</main>`,
     };
   }
 

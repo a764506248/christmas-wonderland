@@ -1,0 +1,133 @@
+export interface SeoLandingConfig {
+  slug: 'virtual-snowglobe' | 'christmas-music-box' | 'kids-christmas-games';
+  pill: string;
+  h1: string;
+  lead: string;
+  primaryCtaLabel: string;
+  primaryCtaTo: string;
+  secondaryCtaLabel: string;
+  secondaryCtaTo: string;
+  highlights: Array<{
+    emoji: string;
+    title: string;
+    body: string;
+  }>;
+  sections: Array<{
+    heading: string;
+    text: string;
+  }>;
+}
+
+export const SEO_LANDING_PAGES: Record<SeoLandingConfig['slug'], SeoLandingConfig> = {
+  'virtual-snowglobe': {
+    slug: 'virtual-snowglobe',
+    pill: 'INTERACTIVE DIGITAL TOY',
+    h1: 'VIRTUAL SNOWGLOBE ONLINE FOR KIDS',
+    lead: 'Shake an enchanted North Pole crystal snowglobe right in your browser—swirling snow, cozy cabin lights, and festive chimes, 100% free with no app download.',
+    primaryCtaLabel: 'PLAY DEMO SNOWGLOBE NOW',
+    primaryCtaTo: '/gift/JOLLY-8K3P9',
+    secondaryCtaLabel: 'PACK IN A GIFT BOX',
+    secondaryCtaTo: '/create',
+    highlights: [
+      {
+        emoji: '🔮',
+        title: 'Tap & Shake Magic',
+        body: 'Kids can shake the crystal dome anytime to swirl glowing snowflakes and trigger gentle holiday chimes.',
+      },
+      {
+        emoji: '📱',
+        title: 'Works on Any Screen',
+        body: 'Runs smoothly in Safari, Chrome, iPad, and desktop browsers—zero installation or account needed.',
+      },
+      {
+        emoji: '🎁',
+        title: 'Share Inside a Gift Box',
+        body: 'Include the Crystal Snowglobe inside a personalized Christmas gift link with your child’s name.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'How to Play the Virtual Snowglobe Online',
+        text: 'Open any JOLLYCO gift room or try our instant demo for Leo, scroll to the Interactive Toy Playroom, and tap Shake Snowglobe. Each tap swirls animated snow and plays festive bell chimes.',
+      },
+      {
+        heading: 'Send a Personalized Snowglobe Gift to Grandkids & Family',
+        text: 'Looking for a thoughtful long-distance holiday surprise? Use the Gift Builder to add the Crystal Snowglobe, write a custom North Pole postcard, and text the private link in 30 seconds.',
+      },
+    ],
+  },
+  'christmas-music-box': {
+    slug: 'christmas-music-box',
+    pill: 'NORTH POLE AUDIO TOY',
+    h1: 'FREE CHRISTMAS MUSIC BOX ONLINE',
+    lead: 'Play classic holiday melodies including Jingle Bells, We Wish You a Merry Christmas, and Deck the Halls inside an interactive North Pole music box.',
+    primaryCtaLabel: 'LISTEN IN DEMO GIFT ROOM',
+    primaryCtaTo: '/gift/JOLLY-8K3P9',
+    secondaryCtaLabel: 'SEND MUSIC BOX GIFT',
+    secondaryCtaTo: '/create',
+    highlights: [
+      {
+        emoji: '🎵',
+        title: '3 Classic Holiday Tunes',
+        body: 'Switch between cheerful Web Audio melodies crafted for cozy family evenings and classroom fun.',
+      },
+      {
+        emoji: '🧸',
+        title: 'Kid-Safe & No Sign-Up',
+        body: 'No playlists to manage, no subscriptions, and no app store downloads—just tap a song to play.',
+      },
+      {
+        emoji: '💌',
+        title: 'Pair With a Holiday Postcard',
+        body: 'Wrap the North Pole Music Box with a custom message and share it with nieces, nephews, or students.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Why Families Love an Online Christmas Music Box',
+        text: 'Instant browser audio makes it easy for parents, teachers, and grandparents to bring holiday cheer to any tablet or laptop during December storytime or gift unboxing.',
+      },
+      {
+        heading: 'Combine Music With Daily Advent Surprises',
+        text: 'Visit our 24-Day Advent Chalet to unlock daily illustrated keepsakes while background Christmas melodies play softly.',
+      },
+    ],
+  },
+  'kids-christmas-games': {
+    slug: 'kids-christmas-games',
+    pill: 'FAMILY-FRIENDLY HOLIDAY FUN',
+    h1: 'FREE ONLINE CHRISTMAS GAMES FOR KIDS',
+    lead: 'Catch falling gifts from Santa’s Turbo Sleigh, launch North Pole fireworks, boop Barnaby the Talking Bear, and unwrap 24 Advent doors—100% free in your browser.',
+    primaryCtaLabel: 'OPEN 24-DAY ADVENT CHALET',
+    primaryCtaTo: '/calendar',
+    secondaryCtaLabel: 'CREATE A KIDS GIFT BOX',
+    secondaryCtaTo: '/create',
+    highlights: [
+      {
+        emoji: '🛷',
+        title: 'Santa Turbo Sleigh Catch',
+        body: 'Watch Santa’s sleigh fly across the starry sky and tap falling gift boxes to fill your Sleigh Gift Bag.',
+      },
+      {
+        emoji: '🎆',
+        title: 'Sky Fireworks & Talking Bear',
+        body: 'Launch colorful peppermint fireworks and tap Barnaby Bear for silly North Pole winter jokes.',
+      },
+      {
+        emoji: '🎄',
+        title: '24-Day Advent Chalet',
+        body: 'Open a new illustrated Christmas door every day and unlock blizzard and aurora visual effects.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Safe Browser Christmas Games With No Account Required',
+        text: 'Every activity on JOLLYCO is designed for US families and kids—no login walls, no downloads, and full mobile responsiveness on phones and tablets.',
+      },
+      {
+        heading: 'Turn Holiday Games Into a Shareable Gift',
+        text: 'Instead of a plain text message, pack these interactive toys into a custom gift link with the child’s name and let family members leave cheer notes on their page.',
+      },
+    ],
+  },
+};

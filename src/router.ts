@@ -3,6 +3,7 @@ import HomePage from './pages/HomePage.vue';
 import CreateGiftPage from './pages/CreateGiftPage.vue';
 import GiftRoomPage from './pages/GiftRoomPage.vue';
 import CalendarPage from './pages/CalendarPage.vue';
+import SeoLandingPage from './pages/SeoLandingPage.vue';
 import CountdownPage from './pages/CountdownPage.vue';
 import DoorDetailPage from './pages/DoorDetailPage.vue';
 import ParentsPage from './pages/ParentsPage.vue';
@@ -35,6 +36,24 @@ export const router = createRouter({
       path: '/calendar',
       name: 'calendar',
       component: CalendarPage,
+    },
+    {
+      path: '/virtual-snowglobe',
+      name: 'virtual-snowglobe',
+      component: SeoLandingPage,
+      props: { slug: 'virtual-snowglobe' },
+    },
+    {
+      path: '/christmas-music-box',
+      name: 'christmas-music-box',
+      component: SeoLandingPage,
+      props: { slug: 'christmas-music-box' },
+    },
+    {
+      path: '/kids-christmas-games',
+      name: 'kids-christmas-games',
+      component: SeoLandingPage,
+      props: { slug: 'kids-christmas-games' },
     },
     {
       path: '/door/:day',

@@ -29,6 +29,9 @@ function scrollToTop() {
           <RouterLink to="/christmas-countdown">Christmas Countdown</RouterLink>
           <RouterLink to="/calendar">24-Day Calendar</RouterLink>
           <RouterLink to="/create">Send a Gift</RouterLink>
+          <RouterLink to="/virtual-snowglobe">Virtual Snowglobe</RouterLink>
+          <RouterLink to="/christmas-music-box">Christmas Music Box</RouterLink>
+          <RouterLink to="/kids-christmas-games">Kids Christmas Games</RouterLink>
           <RouterLink to="/door/1">Day 1</RouterLink>
           <RouterLink to="/door/9">Day 9</RouterLink>
           <RouterLink to="/door/24">Day 24</RouterLink>

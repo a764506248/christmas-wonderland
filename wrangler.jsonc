@@ -25,6 +25,9 @@
       "/parents/*",
       "/privacy",
       "/privacy/*",
+      "/virtual-snowglobe",
+      "/christmas-music-box",
+      "/kids-christmas-games",
       "/gift/*",
       "/api/*"
     ]
