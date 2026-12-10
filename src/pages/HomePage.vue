@@ -236,19 +236,19 @@ function openGiftCode() {
         </div>
 
         <article class="seo-editorial-card">
-          <h2>Why Families Love Our Christmas Countdown &amp; 24-Day Virtual Advent Calendar</h2>
+          <h2>Why Families Love ChristmasGiftBox &amp; Our 24-Day Virtual Advent Calendar</h2>
           <p>
-            JOLLYCO (<strong>christmasgiftbox.org</strong>) brings together a live
+            <strong>ChristmasGiftBox</strong> (<strong>christmasgiftbox.org</strong>) brings together a live
             <RouterLink to="/christmas-countdown">Christmas countdown</RouterLink>, a 24-day interactive
             <RouterLink to="/calendar">virtual Advent calendar for kids</RouterLink>, and a free online
-            <RouterLink to="/create">Christmas gift box builder</RouterLink> in one family-friendly browser experience. Whether relatives live across town or across the country, grandparents, aunts, uncles, and parents can send a personalized holiday link in 30 seconds without creating an account or downloading an app.
+            <RouterLink to="/create">Christmas gift box builder</RouterLink> in one family-friendly browser experience. Whether relatives live across town or across the country, grandparents, aunts, uncles, and parents can send a personalized <strong>Christmas gift box</strong> link in 30 seconds without creating an account or downloading an app.
           </p>
           <p>
-            Every daily door from <RouterLink to="/door/1">December 1</RouterLink> through
-            <RouterLink to="/door/24">December 24</RouterLink> reveals an illustrated North Pole keepsake, story card, or winter effect—from swirling snowstorms and northern lights to grand fireworks. When you wrap a custom gift box, kids can unbox playable web toys including a shakeable Crystal Snowglobe, a 3-song North Pole Music Box, a Sky Fireworks Cannon, and Talking Barnaby Bear, while relatives add warm wishes to the child’s private cheer board.
+            Every daily door on <strong>ChristmasGiftBox</strong> from <RouterLink to="/door/1">December 1</RouterLink> through
+            <RouterLink to="/door/24">December 24</RouterLink> reveals an illustrated North Pole keepsake, story card, or winter effect—from swirling snowstorms and northern lights to grand fireworks. When you wrap a custom <strong>Christmas gift box</strong>, kids can unbox playable web toys including a shakeable Crystal Snowglobe, a 3-song North Pole Music Box, a Sky Fireworks Cannon, and Talking Barnaby Bear, while relatives add warm wishes to the child’s private cheer board inside their <strong>Christmas gift box</strong> room.
           </p>
           <p>
-            We design every page with child safety in mind: personal gift rooms use strict <code>noindex</code> privacy protection, no login or email is ever collected, and our free experience is supported only by non-personalized ads. Read our
+            At <strong>christmasgiftbox.org</strong>, we design every <strong>Christmas gift box</strong> page with child safety in mind: personal gift rooms use strict <code>noindex</code> privacy protection, no login or email is ever collected, and our free <strong>Christmas gift box</strong> experience is supported only by non-personalized ads. Read our
             <RouterLink to="/parents">Parents Guide</RouterLink> and
             <RouterLink to="/privacy">Privacy Policy</RouterLink> for full details.
           </p>
