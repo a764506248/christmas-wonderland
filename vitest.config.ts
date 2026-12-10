@@ -1,17 +1,17 @@
-import { defineWorkersConfig } from '@cloudflare/vitest-pool-workers/config';
+import { defineConfig } from 'vitest/config';
+import { cloudflareTest } from '@cloudflare/vitest-plugin';
 
-export default defineWorkersConfig({
+export default defineConfig({
+  plugins: [
+    cloudflareTest({
+      main: './worker/index.ts',
+      miniflare: {
+        compatibilityDate: '2025-09-06',
+        d1Databases: ['DB'],
+      },
+    }),
+  ],
   test: {
     include: ['test/api/**/*.test.ts'],
-    poolOptions: {
-      workers: {
-        main: './worker/index.ts',
-        isolatedStorage: false,
-        miniflare: {
-          compatibilityDate: '2025-09-06',
-          d1Databases: ['DB'],
-        },
-      },
-    },
   },
 });

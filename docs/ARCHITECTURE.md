@@ -149,7 +149,7 @@ npm run dev
 ```
 
 ### 自动化测试
-- **后端 Worker API 集成测试**（Vitest + `@cloudflare/vitest-pool-workers`，位于 `test/api/gifts.test.ts`）：
+- **后端 Worker API 集成测试**（Vitest + `@cloudflare/vitest-plugin`，位于 `test/api/gifts.test.ts`）：
   ```bash
   npm test
   ```
