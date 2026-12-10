@@ -49,7 +49,7 @@ function closeMobile() {
           </svg>
         </span>
         <span class="brand-text">
-          <strong>JOLLYCO</strong>
+          <strong>ChristmasGiftBox</strong>
           <small>NORTH POLE 2026</small>
         </span>
       </RouterLink>

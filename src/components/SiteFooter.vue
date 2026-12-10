@@ -22,8 +22,8 @@ function scrollToTop() {
     </svg>
     <div class="container footer-inner">
       <div>
-        <strong class="footer-brand">HAPPY HOLIDAYS FROM JOLLYCO</strong>
-        <p class="footer-note">2026 North Pole Wonderland · Kid-Safe, Free &amp; Built for Families 🎄✨</p>
+        <strong class="footer-brand">HAPPY HOLIDAYS FROM CHRISTMASGIFTBOX</strong>
+        <p class="footer-note">2026 North Pole Wonderland · Family-Safe, Free &amp; Built for Kids 🎄✨</p>
         <nav class="footer-links" aria-label="Footer navigation">
           <RouterLink to="/">Home</RouterLink>
           <RouterLink to="/christmas-countdown">Christmas Countdown</RouterLink>

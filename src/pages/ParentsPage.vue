@@ -10,9 +10,9 @@ import { ShieldCheck } from 'lucide-vue-next';
           <ShieldCheck :size="15" />
           <span>FOR PARENTS &amp; FAMILIES</span>
         </span>
-        <h1 class="info-h1">Parents Guide &amp; Child Safety</h1>
+        <h1 class="info-h1">Parents Guide &amp; Child Safety — ChristmasGiftBox</h1>
         <p class="info-lead">
-          JOLLYCO (christmasgiftbox.org) is built so parents, grandparents, and relatives can share holiday cheer with kids safely and for free.
+          ChristmasGiftBox (christmasgiftbox.org) is built so parents, grandparents, and relatives can share holiday cheer with kids safely and for free.
         </p>
 
         <h2>1. No Accounts, No Login, No App Download</h2>

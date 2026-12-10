@@ -3,12 +3,12 @@ import { HelpCircle } from 'lucide-vue-next';
 
 const FAQ_ITEMS = [
   {
-    q: 'How can I send free online Christmas gifts to kids with JOLLYCO?',
-    a: 'Unwrap any of the 24 Advent Chalet doors, catch falling presents from Santa’s Turbo Sleigh, write a festive wish on the wall, and tap SHARE to generate a personalized ?share= link or Story Poster you can send straight to kids and family.',
+    q: 'How can I send a free Christmas gift box to kids on ChristmasGiftBox?',
+    a: 'Unwrap any of the 24 Advent Chalet doors, catch falling presents from Santa’s Turbo Sleigh, write a festive wish, and generate a personalized Christmas gift box link you can send straight to kids and family.',
   },
   {
-    q: 'Is JOLLYCO safe for kids? Do we need to sign up or download an app?',
-    a: 'Yes! JOLLYCO is 100% browser-based, family-safe, and uses only non-personalized ads. There is no account sign-up, no login, no app download, and no personal data collected.',
+    q: 'Is ChristmasGiftBox safe for kids? Do we need to sign up or download an app?',
+    a: 'Yes! ChristmasGiftBox is 100% browser-based, family-safe, and uses only non-personalized ads. There is no account sign-up, no login, no app download, and no personal data collected.',
   },
   {
     q: "How does the 24-Day Kids Advent Calendar & Santa's Turbo Sleigh work?",

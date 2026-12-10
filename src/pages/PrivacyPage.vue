@@ -10,7 +10,7 @@ import { Lock } from 'lucide-vue-next';
           <Lock :size="15" />
           <span>PRIVACY &amp; TERMS</span>
         </span>
-        <h1 class="info-h1">Privacy Policy — JOLLYCO</h1>
+        <h1 class="info-h1">Privacy Policy — ChristmasGiftBox</h1>
         <p class="info-lead">Last updated: December 10, 2026 · Domain: christmasgiftbox.org</p>
 
         <h2>1. Information We Store</h2>
@@ -25,7 +25,7 @@ import { Lock } from 'lucide-vue-next';
 
         <h2>3. Advertising (Google AdSense)</h2>
         <p>
-          We use Google AdSense (<code>ca-pub-6953560177820951</code>) to keep JOLLYCO free. Google may use standard cookies for frequency capping and aggregated reporting under non-personalized ad settings.
+          We use Google AdSense (<code>ca-pub-6953560177820951</code>) to keep ChristmasGiftBox free. Google may use standard cookies for frequency capping and aggregated reporting under non-personalized ad settings.
         </p>
 
         <h2>4. Contact</h2>

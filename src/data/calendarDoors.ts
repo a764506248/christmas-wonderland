@@ -134,8 +134,8 @@ export const CALENDAR_DOORS: CalendarDoor[] = [
   },
   {
     id: 9,
-    title: "Today's Special Drop — Dec 9",
-    subtitle: 'Dec 9 · Today’s Featured Surprise',
+    title: 'Turbo Sleigh Flyby Surprise',
+    subtitle: 'Dec 9 · North Pole Sleigh Dispatch',
     type: 'story',
     message:
       'Happy December 9th! Thanks for stopping by today. Don’t forget to launch a Turbo Sleigh Flyby and catch the falling gift rain!',

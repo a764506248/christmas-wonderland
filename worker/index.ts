@@ -1,4 +1,5 @@
 import { CALENDAR_DOORS } from '../src/data/calendarDoors';
+import { getDoorEnrichment, getRelatedDoors } from '../src/data/doorDetails';
 
 interface Env {
   DB: D1Database;
@@ -300,22 +301,86 @@ function renderDoorsListHtml(): string {
   return `<section><h2>24 Days of Christmas Advent Doors</h2><ul>${items}</ul></section>`;
 }
 
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+function renderCountdownSsrHtml(): { html: string; year: number; daysLeft: number } {
+  const now = new Date();
+  let year = now.getUTCFullYear();
+  let xmas = new Date(Date.UTC(year, 11, 25, 0, 0, 0));
+  if (now.getTime() > xmas.getTime()) {
+    year += 1;
+    xmas = new Date(Date.UTC(year, 11, 25, 0, 0, 0));
+  }
+  const eve = new Date(Date.UTC(year, 11, 24, 0, 0, 0));
+  const ny = new Date(Date.UTC(year + 1, 0, 1, 0, 0, 0));
+  const diffMs = Math.max(0, xmas.getTime() - now.getTime());
+  const daysLeft = Math.floor(diffMs / 86400000);
+  const hoursLeft = Math.floor(diffMs / 3600000);
+  const eveDays = Math.max(0, Math.ceil((eve.getTime() - now.getTime()) / 86400000));
+  const nyDays = Math.max(0, Math.ceil((ny.getTime() - now.getTime()) / 86400000));
+  const xmasWeekday = WEEKDAYS[xmas.getUTCDay()];
+
+  const tableRows = Array.from({ length: 25 }, (_, i) => {
+    const day = i + 1;
+    const wd = WEEKDAYS[new Date(Date.UTC(year, 11, day)).getUTCDay()];
+    const left = 25 - day;
+    const door = CALENDAR_DOORS.find((d) => d.id === day);
+    const doorCell = door
+      ? `<a href="/door/${day}">Day ${day}: ${escapeHtml(door.title)}</a>`
+      : 'Merry Christmas!';
+    return `<tr><td>December ${day}, ${year}</td><td>${wd}</td><td>${left === 0 ? 'Christmas Day!' : `${left} days`}</td><td>${doorCell}</td></tr>`;
+  }).join('');
+
+  const html = `<main>
+    <h1>How Many Days Until Christmas ${year}? — Live Christmas Countdown</h1>
+    <p>There are <strong>${daysLeft} days</strong> (${hoursLeft} hours) until Christmas Day on <strong>${xmasWeekday}, December 25, ${year}</strong>. Track the live Christmas countdown in days, hours, minutes, and seconds, explore our December daily countdown table, or unwrap a daily Advent door on ChristmasGiftBox.</p>
+    <section>
+      <h2>Christmas Eve &amp; New Year's Day Countdown</h2>
+      <p>Families celebrate across the whole holiday week. Right now there are <strong>${eveDays} days</strong> until Christmas Eve (Thursday, December 24, ${year}), <strong>${daysLeft} days</strong> until Christmas Day (${xmasWeekday}, December 25, ${year}), and <strong>${nyDays} days</strong> until New Year's Day (January 1, ${year + 1}).</p>
+    </section>
+    <section>
+      <h2>December 1–25 Daily Christmas Countdown Table</h2>
+      <p>Every date in December ${year} with its day of the week, sleeps remaining until Christmas Day, and direct link to that day's Advent surprise:</p>
+      <table><thead><tr><th>Date</th><th>Weekday</th><th>Days Left</th><th>Advent Surprise</th></tr></thead><tbody>${tableRows}</tbody></table>
+    </section>
+    ${renderDoorsListHtml()}
+    <section>
+      <h2>Fun Ways for Kids &amp; Families to Count Down to Christmas</h2>
+      <p>Counting down the days until Christmas is one of the brightest parts of December for children. Instead of waiting passively for December 25, families can pair this live Christmas countdown with small daily rituals that build excitement throughout the month. Opening one digital door each morning takes less than a minute and gives kids a short festive story, collectible artwork, or a playful snowstorm animation right in the browser.</p>
+      <p>For relatives who live in another city or state, sending a personalized online <a href="/create">Christmas gift box</a> on ChristmasGiftBox is an easy way to stay part of a child's holiday countdown. Parents, aunts, uncles, and grandparents can pick interactive toys—such as the Crystal Snowglobe, North Pole Music Box, Sky Fireworks Cannon, and Talking Barnaby Bear—and write a custom holiday postcard without signing up or downloading any app.</p>
+      <p>Whether you are checking how many sleeps remain until Christmas Eve, playing classic carols like Jingle Bells and Silent Night, or catching falling presents from Santa's Turbo Sleigh, every feature on christmasgiftbox.org is free, mobile-friendly, and designed for shared family smiles.</p>
+    </section>
+    <section>
+      <h2>Christmas Countdown FAQ</h2>
+      <article><h3>What day of the week is Christmas ${year}?</h3><p>Christmas Day in ${year} falls on ${xmasWeekday}, December 25, ${year}. Christmas Eve falls on Thursday, December 24, ${year}, making it a long holiday weekend for families and schools across the United States.</p></article>
+      <article><h3>How does the ChristmasGiftBox countdown clock calculate the remaining time?</h3><p>Our countdown clock automatically compares your current local device time against midnight on December 25, updating every second so kids and parents see the exact days, hours, minutes, and seconds left until Christmas morning.</p></article>
+      <article><h3>How many days are there between December 1 and Christmas Day?</h3><p>From the start of December 1 to Christmas Day on December 25, there are 24 full days—which is why traditional Advent calendars feature 24 numbered doors from December 1 through Christmas Eve on December 24.</p></article>
+      <article><h3>When is Christmas Eve and New Year's Day after Christmas?</h3><p>Christmas Eve is always December 24 (one sleep before Christmas Day), and New Year's Day arrives exactly seven days later on January 1. Both milestones are tracked automatically on this page.</p></article>
+      <article><h3>How can kids celebrate each day of the Christmas countdown?</h3><p>Kids can open one illustrated door every day in our <a href="/calendar">24-Day Virtual Advent Calendar</a>, catch falling presents from Santa's Turbo Sleigh, listen to classic holiday music, or open a personalized digital Christmas gift box from relatives.</p></article>
+      <article><h3>Is ChristmasGiftBox free and safe for children to use?</h3><p>Yes. ChristmasGiftBox is 100% free to play in any web browser with no login, no email registration, and no app download required. Personalized gift rooms are hidden from search engines with noindex privacy protection.</p></article>
+      <article><h3>Can grandparents and friends send a gift link from this countdown?</h3><p>Yes! Visit our <a href="/create">Gift Box Builder</a> to pick up to three interactive web toys—such as the Crystal Snowglobe, North Pole Music Box, Fireworks Cannon, and Talking Barnaby Bear—and share a private link in 30 seconds.</p></article>
+    </section>
+    ${SSR_FOOTER_NAV}
+  </main>`;
+
+  return { html, year, daysLeft };
+}
+
 async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
   const { pathname, origin } = url;
   const canonicalOrigin = origin.includes('127.0.0.1') || origin.includes('localhost') ? origin : SITE_ORIGIN;
 
   if (pathname === '/christmas-countdown') {
+    const cd = renderCountdownSsrHtml();
     return {
-      title: 'Christmas Countdown 2026 | ChristmasGiftBox',
-      description:
-        'Track the live Christmas countdown to December 25 in days, hours, minutes, and seconds, plus 24 Advent surprises and free online gift boxes.',
+      title: `How Many Days Until Christmas ${cd.year}? | ChristmasGiftBox`,
+      description: `There are ${cd.daysLeft} days until Christmas ${cd.year} (Dec 25). Track the live Christmas countdown, December daily table, and 24 Advent doors on ChristmasGiftBox.`,
       robots: 'index, follow, max-image-preview:large',
       canonical: `${canonicalOrigin}/christmas-countdown`,
-      ogTitle: 'Christmas Countdown 2026 | ChristmasGiftBox',
-      ogDescription:
-        'Live Christmas countdown clock, 24 daily Advent doors, and free online Christmas gift boxes for kids and families.',
+      ogTitle: `How Many Days Until Christmas ${cd.year}? | ChristmasGiftBox`,
+      ogDescription: `Live Christmas countdown (${cd.daysLeft} days left), December daily table, and 24-day virtual Advent calendar.`,
       ogImage: OG_IMAGE_URL,
-      ssrBodyHtml: `<main><h1>Christmas Countdown 2026 — Days Until Dec 25</h1><p>Track the live Christmas countdown in days, hours, minutes, and seconds until December 25. Explore all 24 daily Advent calendar doors or pack a free personalized online Christmas gift box for kids.</p>${renderDoorsListHtml()}${SSR_FOOTER_NAV}</main>`,
+      ssrBodyHtml: cd.html,
     };
   }
 
@@ -353,10 +418,14 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
   if (doorMatch) {
     const id = Number(doorMatch[1]);
     const door = CALENDAR_DOORS.find((d) => d.id === id) ?? CALENDAR_DOORS[0];
+    const enrichment = getDoorEnrichment(door.id);
+    const related = getRelatedDoors(door)
+      .map((rd) => `<li><a href="/door/${rd.id}">Day ${rd.id}: ${escapeHtml(rd.title)}</a></li>`)
+      .join('');
     const prev = door.id > 1 ? door.id - 1 : 24;
     const next = door.id < 24 ? door.id + 1 : 1;
     const rawTitle = `Day ${door.id}: ${door.title} | ChristmasGiftBox`;
-    const title = rawTitle.length <= 60 ? rawTitle : `Day ${door.id} Christmas Gift Box | ChristmasGiftBox`;
+    const title = rawTitle.length <= 60 ? rawTitle : `Day ${door.id} Christmas Surprise | ChristmasGiftBox`;
     const desc = `${door.subtitle} — ${door.message}`.slice(0, 158);
     return {
       title,
@@ -366,7 +435,7 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
       ogTitle: title,
       ogDescription: desc,
       ogImage: OG_IMAGE_URL,
-      ssrBodyHtml: `<main><h1>Day ${door.id} Christmas Surprise: ${escapeHtml(door.title)}</h1><p><strong>${escapeHtml(door.subtitle)}</strong></p><p>${escapeHtml(door.message)}</p><section><h2>About Day ${door.id} of the ChristmasGiftBox 24-Day Advent Calendar</h2><p>Each day from December 1 through December 24, ChristmasGiftBox (christmasgiftbox.org) unlocks a brand-new illustrated Advent door for kids and families. Day ${door.id} celebrates "${escapeHtml(door.title)}" as part of our live <a href="/christmas-countdown">Christmas countdown</a> leading up to Christmas morning.</p><p>Want to send a personalized <a href="/create">Christmas gift box</a> to a child? You can pack playable North Pole toys—including the Crystal Snowglobe, North Pole Music Box, Sky Fireworks Cannon, and Talking Barnaby Bear—write a custom holiday postcard, and share a private gift link in 30 seconds with no sign-up required.</p></section><p><a href="/door/${prev}">Previous Day (${prev})</a> | <a href="/door/${next}">Next Day (${next})</a></p>${SSR_FOOTER_NAV}</main>`,
+      ssrBodyHtml: `<main><h1>Day ${door.id} Christmas Surprise: ${escapeHtml(door.title)}</h1><p><strong>${escapeHtml(door.subtitle)}</strong> — Part of the ChristmasGiftBox 24-Day Virtual Advent Calendar &amp; <a href="/christmas-countdown">Christmas Countdown</a>.</p><p>${escapeHtml(door.message)}</p><section><h2>How to Play Day ${door.id}</h2><p>${escapeHtml(enrichment.howToPlay)}</p></section><section><h2>North Pole Story</h2><p>${escapeHtml(enrichment.storyExtra)}</p></section><section><h2>Parent Tip</h2><p>${escapeHtml(enrichment.parentNote)}</p></section><section><h2>More ${escapeHtml(door.type)} Doors</h2><ul>${related}</ul></section><p><a href="/door/${prev}">Previous Day (${prev})</a> | <a href="/door/${next}">Next Day (${next})</a></p>${SSR_FOOTER_NAV}</main>`,
     };
   }
 
@@ -381,7 +450,7 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
       ogDescription:
         'Family-safe holiday fun: no sign-up, private kid gift links, and non-personalized advertising.',
       ogImage: OG_IMAGE_URL,
-      ssrBodyHtml: `<main><h1>Parents Guide &amp; Child Safety</h1><p>JOLLYCO (christmasgiftbox.org) is built so parents, grandparents, and relatives can share holiday cheer with kids safely and for free.</p><section><h2>1. No Accounts, No Login, No App Download</h2><p>Neither parents nor children need to create an account, enter an email address, or install an app. Gift boxes open right inside any phone, tablet, or desktop browser.</p></section><section><h2>2. Private Gift Links Are Hidden from Search Engines</h2><p>Every personalized gift room (/gift/JOLLY-XXXXX) is served with noindex, nofollow so search engines never index a child's gift page or family cheer notes.</p></section><section><h2>3. Family-Safe &amp; Non-Personalized Advertising</h2><p>To keep the site 100% free, pages may display Google AdSense slots configured for non-personalized, family-safe ads without interest-based behavioral tracking.</p></section>${SSR_FOOTER_NAV}</main>`,
+      ssrBodyHtml: `<main><h1>Parents Guide &amp; Child Safety — ChristmasGiftBox</h1><p>ChristmasGiftBox (christmasgiftbox.org) is built so parents, grandparents, and relatives can share holiday cheer with kids safely and for free.</p><section><h2>1. No Accounts, No Login, No App Download</h2><p>Neither parents nor children need to create an account, enter an email address, or install an app. Gift boxes open right inside any phone, tablet, or desktop browser.</p></section><section><h2>2. Private Gift Links Are Hidden from Search Engines</h2><p>Every personalized gift room (/gift/JOLLY-XXXXX) is served with noindex, nofollow so search engines never index a child's gift page or family cheer notes.</p></section><section><h2>3. Family-Safe &amp; Non-Personalized Advertising</h2><p>To keep the site 100% free, pages may display Google AdSense slots configured for non-personalized, family-safe ads without interest-based behavioral tracking.</p></section>${SSR_FOOTER_NAV}</main>`,
     };
   }
 
@@ -396,7 +465,7 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
       ogDescription:
         'Privacy policy and non-personalized ad disclosure for christmasgiftbox.org.',
       ogImage: OG_IMAGE_URL,
-      ssrBodyHtml: `<main><h1>Privacy Policy — JOLLYCO</h1><p>Last updated: December 10, 2026 · Domain: christmasgiftbox.org</p><section><h2>1. Information We Store</h2><p>When you create a holiday gift box or leave a family note, we store only the first name/nickname, sender label, selected toys, and holiday message you submit in Cloudflare D1 so your shareable link works. We do not require registration, passwords, or email addresses.</p></section><section><h2>2. Children's Privacy &amp; Search Indexing</h2><p>Personalized gift pages (/gift/*) send noindex, nofollow headers so they are not listed in search results. Parents should avoid entering full legal names, street addresses, or phone numbers in public notes.</p></section><section><h2>3. Advertising (Google AdSense)</h2><p>We use Google AdSense (ca-pub-6953560177820951) to keep JOLLYCO free. Google may use standard cookies for frequency capping and aggregated reporting under non-personalized ad settings.</p></section><section><h2>4. Contact</h2><p>Questions or removal requests for any gift code? Email us at <a href="mailto:764506248@qq.com">764506248@qq.com</a>.</p></section>${SSR_FOOTER_NAV}</main>`,
+      ssrBodyHtml: `<main><h1>Privacy Policy — ChristmasGiftBox</h1><p>Last updated: December 10, 2026 · Domain: christmasgiftbox.org</p><section><h2>1. Information We Store</h2><p>When you create a holiday gift box or leave a family note, we store only the first name/nickname, sender label, selected toys, and holiday message you submit in Cloudflare D1 so your shareable link works. We do not require registration, passwords, or email addresses.</p></section><section><h2>2. Children's Privacy &amp; Search Indexing</h2><p>Personalized gift pages (/gift/*) send noindex, nofollow headers so they are not listed in search results. Parents should avoid entering full legal names, street addresses, or phone numbers in public notes.</p></section><section><h2>3. Advertising (Google AdSense)</h2><p>We use Google AdSense (ca-pub-6953560177820951) to keep ChristmasGiftBox free. Google may use standard cookies for frequency capping and aggregated reporting under non-personalized ad settings.</p></section><section><h2>4. Contact</h2><p>Questions or removal requests for any gift code? Email us at <a href="mailto:764506248@qq.com">764506248@qq.com</a>.</p></section>${SSR_FOOTER_NAV}</main>`,
     };
   }
 
@@ -410,7 +479,7 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
     const child = row?.child_name || 'You';
     const sender = row?.sender_name || 'North Pole Friends';
     return {
-      title: `Merry Christmas, ${child}! | JOLLYCO Gift Box`,
+      title: `Merry Christmas, ${child}! | ChristmasGiftBox`,
       description: `Unwrap your personalized North Pole toy box from ${sender}!`,
       robots: 'noindex, nofollow',
       canonical: `${canonicalOrigin}/gift/${code}`,
@@ -422,16 +491,16 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
   }
 
   return {
-    title: 'Christmas Gift Box — Free Online Gifts | ChristmasGiftBox',
+    title: 'Christmas Countdown & 24-Day Advent | ChristmasGiftBox',
     description:
-      'Send a free online Christmas gift box for kids! Pack playable North Pole toys, unwrap 24 Advent doors & share a private gift link—no sign-up needed.',
+      'Live Christmas countdown 2026, 24-day virtual Advent calendar & free online Christmas gift boxes for kids—family-friendly, no sign-up needed.',
     robots: 'index, follow, max-image-preview:large',
     canonical: `${canonicalOrigin}/`,
-    ogTitle: 'Christmas Gift Box — Free Online Gifts | ChristmasGiftBox',
+    ogTitle: 'Christmas Countdown & 24-Day Advent | ChristmasGiftBox',
     ogDescription:
-      'Send a free online Christmas gift box for kids! Pack playable North Pole toys & unwrap 24 Advent doors—no sign-up needed.',
+      'Live Christmas countdown 2026, 24-day virtual Advent calendar & free online gift boxes for kids—no sign-up needed.',
     ogImage: OG_IMAGE_URL,
-    ssrBodyHtml: `<main><h1>Christmas Gift Box — Free Online Gifts for Kids</h1><p>Create and send a free online Christmas gift box for kids, unwrap 24 interactive Advent calendar doors right on the home screen, and track the live Christmas countdown to December 25.</p>${SSR_HOME_EDITORIAL}${renderDoorsListHtml()}${SSR_FOOTER_NAV}</main>`,
+    ssrBodyHtml: `<main><h1>Christmas Countdown &amp; 24-Day Virtual Advent Calendar</h1><p>Track the live Christmas countdown to December 25, unwrap 24 interactive Advent calendar doors right on the home screen, and send a free personalized online Christmas gift box for kids.</p>${SSR_HOME_EDITORIAL}${renderDoorsListHtml()}${SSR_FOOTER_NAV}</main>`,
   };
 }
 

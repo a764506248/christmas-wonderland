@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { ArrowLeft, ArrowRight, Calendar, Gift, Sparkles } from 'lucide-vue-next';
 import { CALENDAR_DOORS } from '../data/calendarDoors';
+import { getDoorEnrichment, getRelatedDoors } from '../data/doorDetails';
 import { useCelebration } from '../composables/useCelebration';
 import { playDoorOpenChime } from '../utils/sound';
 
@@ -16,6 +17,8 @@ const dayNum = computed(() => {
 });
 
 const door = computed(() => CALENDAR_DOORS.find((d) => d.id === dayNum.value) ?? CALENDAR_DOORS[0]);
+const enrichment = computed(() => getDoorEnrichment(door.value.id));
+const relatedDoors = computed(() => getRelatedDoors(door.value));
 const prevDay = computed(() => (dayNum.value > 1 ? dayNum.value - 1 : 24));
 const nextDay = computed(() => (dayNum.value < 24 ? dayNum.value + 1 : 1));
 
@@ -41,6 +44,36 @@ function celebrateDoor(e: MouseEvent) {
         <div class="door-emoji" aria-hidden="true">{{ door.sticker }}</div>
         <h1 class="door-h1">Day {{ door.id }} Christmas Surprise: {{ door.title }}</h1>
         <p class="door-msg">{{ door.message }}</p>
+
+        <div class="door-details-grid">
+          <section class="door-detail-box">
+            <h2>How to Play Day {{ door.id }}</h2>
+            <p>{{ enrichment.howToPlay }}</p>
+          </section>
+          <section class="door-detail-box">
+            <h2>North Pole Story</h2>
+            <p>{{ enrichment.storyExtra }}</p>
+          </section>
+          <section class="door-detail-box">
+            <h2>Parent Tip</h2>
+            <p>{{ enrichment.parentNote }}</p>
+          </section>
+        </div>
+
+        <section v-if="relatedDoors.length" class="related-doors">
+          <h2>More {{ door.type }} Doors in This Series</h2>
+          <div class="related-grid">
+            <RouterLink
+              v-for="rd in relatedDoors"
+              :key="rd.id"
+              :to="`/door/${rd.id}`"
+              class="related-chip"
+            >
+              <span>{{ rd.sticker }}</span>
+              <span>Day {{ rd.id }}: {{ rd.title }}</span>
+            </RouterLink>
+          </div>
+        </section>
 
         <div class="door-actions">
           <button type="button" class="btn-3d btn-3d--primary" @click="celebrateDoor">
@@ -142,5 +175,75 @@ function celebrateDoor(e: MouseEvent) {
 
 .pager-link:hover {
   text-decoration: underline;
+}
+
+.door-details-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  text-align: left;
+  margin-bottom: 1.4rem;
+}
+
+@media (min-width: 720px) {
+  .door-details-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.door-detail-box {
+  padding: 0.95rem 1rem;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid rgba(92, 46, 31, 0.16);
+}
+
+.door-detail-box h2 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--ink-dark);
+}
+
+.door-detail-box p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #4b3526;
+}
+
+.related-doors {
+  text-align: left;
+  margin-bottom: 1.25rem;
+}
+
+.related-doors h2 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.5rem;
+}
+
+.related-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1.5px solid rgba(92, 46, 31, 0.18);
+  color: var(--ink-dark);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.related-chip:hover {
+  border-color: var(--accent-red);
 }
 </style>

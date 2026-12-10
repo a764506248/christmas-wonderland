@@ -95,7 +95,7 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
   test('/calendar opens a door modal', async ({ page }) => {
     await page.goto('/calendar');
     await page.locator('.door-slot').nth(8).click();
-    await expect(page.getByText(/Today's Special Drop — Dec 9/i)).toBeVisible();
+    await expect(page.getByText(/Turbo Sleigh Flyby Surprise/i)).toBeVisible();
   });
 
   test('home first-screen advent door & gift code lookup work end-to-end', async ({ page }) => {
@@ -103,7 +103,7 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
 
     // 1. Open Day 9 door directly from the home first screen
     await page.locator('.door-slot').nth(8).click();
-    await expect(page.getByText(/Today's Special Drop — Dec 9/i)).toBeVisible();
+    await expect(page.getByText(/Turbo Sleigh Flyby Surprise/i)).toBeVisible();
     await page.getByRole('button', { name: /Close/i }).first().click().catch(() => page.keyboard.press('Escape'));
 
     // 2. Lookup seeded gift code JOLLY-8K3P9 from home
@@ -144,7 +144,7 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
     expect(slashRedirect.status()).toBe(301);
 
     const homeHtml = await (await request.get('/')).text();
-    expect(homeHtml).toContain('<title>Christmas Gift Box — Free Online Gifts | ChristmasGiftBox</title>');
+    expect(homeHtml).toContain('<title>Christmas Countdown &amp; 24-Day Advent | ChristmasGiftBox</title>');
     expect(homeHtml).toContain('https://christmasgiftbox.org/hero-north-pole.png');
     expect(homeHtml).toContain('/door/24');
     expect(homeHtml.toLowerCase()).not.toContain('ad-free');
@@ -154,7 +154,7 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
     expect(createHtml).toContain('index, follow');
 
     const countdownHtml = await (await request.get('/christmas-countdown')).text();
-    expect(countdownHtml).toContain('Christmas Countdown 2026');
+    expect(countdownHtml).toContain('How Many Days Until Christmas 2026');
     expect(countdownHtml).toContain('index, follow');
 
     const doorHtml = await (await request.get('/door/9')).text();
