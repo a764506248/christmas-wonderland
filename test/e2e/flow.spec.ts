@@ -144,13 +144,13 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
     expect(slashRedirect.status()).toBe(301);
 
     const homeHtml = await (await request.get('/')).text();
-    expect(homeHtml).toContain('<title>Christmas Countdown &amp; Free Online Gift Box | JOLLYCO</title>');
+    expect(homeHtml).toContain('<title>Christmas Gift Box — Free Online Gifts | ChristmasGiftBox</title>');
     expect(homeHtml).toContain('https://christmasgiftbox.org/hero-north-pole.png');
     expect(homeHtml).toContain('/door/24');
     expect(homeHtml.toLowerCase()).not.toContain('ad-free');
 
     const createHtml = await (await request.get('/create')).text();
-    expect(createHtml).toContain('Send a Free Online Christmas Gift Box | JOLLYCO');
+    expect(createHtml).toContain('Send a Free Online Christmas Gift Box | ChristmasGiftBox');
     expect(createHtml).toContain('index, follow');
 
     const countdownHtml = await (await request.get('/christmas-countdown')).text();

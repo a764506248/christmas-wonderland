@@ -306,12 +306,12 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
 
   if (pathname === '/christmas-countdown') {
     return {
-      title: 'Christmas Countdown 2026 — Days Until Dec 25 | JOLLYCO',
+      title: 'Christmas Countdown 2026 | ChristmasGiftBox',
       description:
         'Track the live Christmas countdown to December 25 in days, hours, minutes, and seconds, plus 24 Advent surprises and free online gift boxes.',
       robots: 'index, follow, max-image-preview:large',
       canonical: `${canonicalOrigin}/christmas-countdown`,
-      ogTitle: 'Christmas Countdown 2026 — Days Until Dec 25 | JOLLYCO',
+      ogTitle: 'Christmas Countdown 2026 | ChristmasGiftBox',
       ogDescription:
         'Live Christmas countdown clock, 24 daily Advent doors, and free online Christmas gift boxes for kids and families.',
       ogImage: OG_IMAGE_URL,
@@ -321,12 +321,12 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
 
   if (pathname === '/create') {
     return {
-      title: 'Send a Free Online Christmas Gift Box | JOLLYCO',
+      title: 'Send a Free Online Christmas Gift Box | ChristmasGiftBox',
       description:
-        'Pack playable North Pole toys, write a holiday postcard, and send a free online Christmas gift link in 30 seconds. No login required.',
+        'Pack playable North Pole toys, write a holiday postcard, and send a free online Christmas gift box link in 30 seconds. No login required.',
       robots: 'index, follow, max-image-preview:large',
       canonical: `${canonicalOrigin}/create`,
-      ogTitle: 'Send a Free Online Christmas Gift Box | JOLLYCO',
+      ogTitle: 'Send a Free Online Christmas Gift Box | ChristmasGiftBox',
       ogDescription:
         'Pick playable North Pole toys, write a holiday card, and send a custom unboxing link to your favorite kid in 30 seconds!',
       ogImage: OG_IMAGE_URL,
@@ -336,12 +336,12 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
 
   if (pathname === '/calendar') {
     return {
-      title: '24-Day Virtual Advent Calendar for Kids | JOLLYCO',
+      title: '24-Day Christmas Gift Box Advent Calendar | ChristmasGiftBox',
       description:
-        'Open 24 illustrated Christmas Advent doors, unlock free digital keepsakes, and explore daily holiday surprises from December 1 to 24.',
+        'Open 24 illustrated Christmas gift box Advent doors, unlock free digital keepsakes, and explore daily holiday surprises from Dec 1 to 24.',
       robots: 'index, follow, max-image-preview:large',
       canonical: `${canonicalOrigin}/calendar`,
-      ogTitle: '24-Day Virtual Advent Calendar for Kids | JOLLYCO',
+      ogTitle: '24-Day Christmas Gift Box Advent Calendar | ChristmasGiftBox',
       ogDescription:
         'Open 24 illustrated Advent calendar doors and collect free digital North Pole keepsakes from December 1 to 24.',
       ogImage: OG_IMAGE_URL,
@@ -355,8 +355,8 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
     const door = CALENDAR_DOORS.find((d) => d.id === id) ?? CALENDAR_DOORS[0];
     const prev = door.id > 1 ? door.id - 1 : 24;
     const next = door.id < 24 ? door.id + 1 : 1;
-    const rawTitle = `Day ${door.id}: ${door.title} | JOLLYCO`;
-    const title = rawTitle.length <= 60 ? rawTitle : `Day ${door.id} Christmas Surprise | JOLLYCO`;
+    const rawTitle = `Day ${door.id}: ${door.title} | ChristmasGiftBox`;
+    const title = rawTitle.length <= 60 ? rawTitle : `Day ${door.id} Christmas Gift Box | ChristmasGiftBox`;
     const desc = `${door.subtitle} — ${door.message}`.slice(0, 158);
     return {
       title,
@@ -372,12 +372,12 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
 
   if (pathname === '/parents') {
     return {
-      title: 'Parents Guide & Child Safety | JOLLYCO',
+      title: 'Parents Guide & Child Safety | ChristmasGiftBox',
       description:
-        'Learn how JOLLYCO keeps online Christmas gift boxes safe for kids: no login, private noindex gift links, and non-personalized family-safe ads.',
+        'Learn how ChristmasGiftBox keeps online Christmas gift boxes safe for kids: no login, private noindex gift links, and non-personalized ads.',
       robots: 'index, follow, max-image-preview:large',
       canonical: `${canonicalOrigin}/parents`,
-      ogTitle: 'Parents Guide & Child Safety | JOLLYCO',
+      ogTitle: 'Parents Guide & Child Safety | ChristmasGiftBox',
       ogDescription:
         'Family-safe holiday fun: no sign-up, private kid gift links, and non-personalized advertising.',
       ogImage: OG_IMAGE_URL,
@@ -387,12 +387,12 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
 
   if (pathname === '/privacy') {
     return {
-      title: 'Privacy Policy | JOLLYCO',
+      title: 'Privacy Policy | ChristmasGiftBox',
       description:
-        'Read the JOLLYCO privacy policy for christmasgiftbox.org: minimal gift data storage, private kid links, and non-personalized Google AdSense ads.',
+        'Read the ChristmasGiftBox privacy policy for christmasgiftbox.org: minimal gift data storage, private kid links, and non-personalized AdSense ads.',
       robots: 'index, follow, max-image-preview:large',
       canonical: `${canonicalOrigin}/privacy`,
-      ogTitle: 'Privacy Policy | JOLLYCO',
+      ogTitle: 'Privacy Policy | ChristmasGiftBox',
       ogDescription:
         'Privacy policy and non-personalized ad disclosure for christmasgiftbox.org.',
       ogImage: OG_IMAGE_URL,
@@ -422,16 +422,16 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
   }
 
   return {
-    title: 'Christmas Countdown & Free Online Gift Box | JOLLYCO',
+    title: 'Christmas Gift Box — Free Online Gifts | ChristmasGiftBox',
     description:
-      'Live Christmas countdown, 24-day virtual Advent calendar & free online Christmas gift boxes for kids—family-friendly, no sign-up required.',
+      'Send a free online Christmas gift box for kids! Pack playable North Pole toys, unwrap 24 Advent doors & share a private gift link—no sign-up needed.',
     robots: 'index, follow, max-image-preview:large',
     canonical: `${canonicalOrigin}/`,
-    ogTitle: 'Christmas Countdown & Free Online Gift Box | JOLLYCO',
+    ogTitle: 'Christmas Gift Box — Free Online Gifts | ChristmasGiftBox',
     ogDescription:
-      'Live Christmas countdown, 24-day virtual Advent calendar & free online Christmas gift boxes for kids.',
+      'Send a free online Christmas gift box for kids! Pack playable North Pole toys & unwrap 24 Advent doors—no sign-up needed.',
     ogImage: OG_IMAGE_URL,
-    ssrBodyHtml: `<main><h1>Christmas Countdown &amp; 24-Day Online Gift Box</h1><p>Track the live Christmas countdown to December 25, unwrap 24 interactive Advent calendar doors right on the home screen, or pack a free personalized online Christmas gift box with playable digital toys for kids and family.</p>${SSR_HOME_EDITORIAL}${renderDoorsListHtml()}${SSR_FOOTER_NAV}</main>`,
+    ssrBodyHtml: `<main><h1>Christmas Gift Box — Free Online Gifts for Kids</h1><p>Create and send a free online Christmas gift box for kids, unwrap 24 interactive Advent calendar doors right on the home screen, and track the live Christmas countdown to December 25.</p>${SSR_HOME_EDITORIAL}${renderDoorsListHtml()}${SSR_FOOTER_NAV}</main>`,
   };
 }
 
