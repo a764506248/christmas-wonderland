@@ -355,8 +355,9 @@ function openGiftCode() {
 }
 
 .home-first-screen {
-  padding-top: 5.5rem;
-  padding-bottom: 1.5rem;
+  min-height: 100svh;
+  padding-top: 5.25rem;
+  padding-bottom: 2.5rem;
 }
 
 .first-screen-grid {
@@ -367,6 +368,13 @@ function openGiftCode() {
 }
 
 @media (min-width: 960px) {
+  .home-first-screen {
+    display: flex;
+    align-items: center;
+    padding-top: 5.5rem;
+    padding-bottom: 2.5rem;
+  }
+
   .first-screen-grid {
     grid-template-columns: 1.35fr 0.85fr;
   }
