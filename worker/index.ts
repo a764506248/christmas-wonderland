@@ -444,46 +444,46 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
 
   if (pathname === '/virtual-snowglobe') {
     return {
-      title: 'Virtual Snowglobe Online for Kids | ChristmasGiftBox',
+      title: 'Virtual Snowglobe Online | ChristmasGiftBox',
       description:
-        'Shake a magical virtual snowglobe online in your browser! Swirling snowflakes, North Pole cabin lights & festive chimes—100% free for kids.',
+        'Shake a magical virtual snowglobe inside your ChristmasGiftBox! Swirling snowflakes, North Pole cabin lights & festive chimes—100% free for kids.',
       robots: 'index, follow, max-image-preview:large',
       canonical: `${canonicalOrigin}/virtual-snowglobe`,
-      ogTitle: 'Virtual Snowglobe Online for Kids | ChristmasGiftBox',
+      ogTitle: 'Virtual Snowglobe Online | ChristmasGiftBox',
       ogDescription:
-        'Shake an enchanted North Pole crystal snowglobe right in your browser—100% free with no app download.',
+        'Shake an enchanted North Pole crystal snowglobe inside your ChristmasGiftBox—100% free with no app download.',
       ogImage: OG_IMAGE_URL,
-      ssrBodyHtml: `<main><h1>Virtual Snowglobe Online for Kids</h1><p>Shake an enchanted North Pole crystal snowglobe right in your browser—swirling snow, cozy cabin lights, and festive chimes, 100% free with no app download.</p><section><h2>How to Play the Virtual Snowglobe Online</h2><p>Open any gift room on ChristmasGiftBox or try Leo's demo gift box, then tap Shake Snowglobe to swirl animated snow and trigger festive bell chimes.</p></section>${SSR_FOOTER_NAV}</main>`,
+      ssrBodyHtml: `<main><h1>Virtual Snowglobe Online — ChristmasGiftBox</h1><p>Shake an enchanted North Pole crystal snowglobe inside your ChristmasGiftBox—swirling snow, cozy cabin lights, and festive chimes, 100% free with no app download.</p><section><h2>How to Play the Virtual Snowglobe Online</h2><p>Open any gift room on ChristmasGiftBox or try Leo's demo gift box, then tap Shake Snowglobe to swirl animated snow and trigger festive bell chimes.</p></section>${SSR_FOOTER_NAV}</main>`,
     };
   }
 
   if (pathname === '/christmas-music-box') {
     return {
-      title: 'Free Christmas Music Box Online for Kids | ChristmasGiftBox',
+      title: 'Free Christmas Music Box | ChristmasGiftBox',
       description:
-        'Play Jingle Bells, We Wish You a Merry Christmas & Deck the Halls in our free online Christmas music box—kid-safe with no sign-up required.',
+        'Play Jingle Bells, We Wish You a Merry Christmas & Deck the Halls inside your ChristmasGiftBox music box—kid-safe with no sign-up required.',
       robots: 'index, follow, max-image-preview:large',
       canonical: `${canonicalOrigin}/christmas-music-box`,
-      ogTitle: 'Free Christmas Music Box Online | ChristmasGiftBox',
+      ogTitle: 'Free Christmas Music Box | ChristmasGiftBox',
       ogDescription:
-        'Play classic holiday melodies inside an interactive North Pole music box—free and kid-safe.',
+        'Play classic holiday melodies inside your ChristmasGiftBox North Pole music box—free and kid-safe.',
       ogImage: OG_IMAGE_URL,
-      ssrBodyHtml: `<main><h1>Free Christmas Music Box Online</h1><p>Play classic holiday melodies including Jingle Bells, We Wish You a Merry Christmas, and Deck the Halls inside an interactive North Pole music box.</p><section><h2>Why Families Love an Online Christmas Music Box</h2><p>Instant browser audio makes it easy for parents, teachers, and grandparents to bring holiday cheer to any tablet or laptop.</p></section>${SSR_FOOTER_NAV}</main>`,
+      ssrBodyHtml: `<main><h1>Free Christmas Music Box — ChristmasGiftBox</h1><p>Play classic holiday melodies including Jingle Bells, We Wish You a Merry Christmas, and Deck the Halls inside your ChristmasGiftBox North Pole music box.</p><section><h2>Why Families Love an Online Christmas Music Box</h2><p>Instant browser audio makes it easy for parents, teachers, and grandparents to bring holiday cheer to any tablet or laptop.</p></section>${SSR_FOOTER_NAV}</main>`,
     };
   }
 
   if (pathname === '/kids-christmas-games') {
     return {
-      title: 'Free Online Christmas Games for Kids | ChristmasGiftBox',
+      title: 'Free Kids Christmas Games | ChristmasGiftBox',
       description:
-        'Play free online Christmas games for kids: catch gifts from Santa’s Turbo Sleigh, launch fireworks, boop Barnaby Bear & open 24 Advent doors.',
+        'Play free online kids Christmas games on ChristmasGiftBox: catch gifts from Santa’s Turbo Sleigh, launch fireworks, boop Barnaby Bear & open 24 Advent doors.',
       robots: 'index, follow, max-image-preview:large',
       canonical: `${canonicalOrigin}/kids-christmas-games`,
-      ogTitle: 'Free Online Christmas Games for Kids | ChristmasGiftBox',
+      ogTitle: 'Free Kids Christmas Games | ChristmasGiftBox',
       ogDescription:
-        'Catch falling gifts from Santa’s Turbo Sleigh, launch North Pole fireworks, and unwrap 24 Advent doors.',
+        'Catch falling gifts from Santa’s Turbo Sleigh, launch North Pole fireworks, and unwrap 24 Advent doors on ChristmasGiftBox.',
       ogImage: OG_IMAGE_URL,
-      ssrBodyHtml: `<main><h1>Free Online Christmas Games for Kids</h1><p>Catch falling gifts from Santa’s Turbo Sleigh, launch North Pole fireworks, boop Barnaby the Talking Bear, and unwrap 24 Advent doors—100% free in your browser.</p><section><h2>Safe Browser Christmas Games With No Account Required</h2><p>Every activity on ChristmasGiftBox is designed for families and kids with no login walls and no app downloads.</p></section>${SSR_FOOTER_NAV}</main>`,
+      ssrBodyHtml: `<main><h1>Kids Christmas Games — ChristmasGiftBox</h1><p>Catch falling gifts from Santa’s Turbo Sleigh, launch North Pole fireworks, boop Barnaby the Talking Bear, and unwrap 24 Advent doors on ChristmasGiftBox.</p><section><h2>Safe Browser Christmas Games With No Account Required</h2><p>Every activity on ChristmasGiftBox is designed for families and kids with no login walls and no app downloads.</p></section>${SSR_FOOTER_NAV}</main>`,
     };
   }
 

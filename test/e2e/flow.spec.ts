@@ -165,15 +165,15 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
     expect(doorHtml).toContain('index, follow');
 
     const snowglobeHtml = await (await request.get('/virtual-snowglobe')).text();
-    expect(snowglobeHtml).toContain('Virtual Snowglobe Online for Kids');
+    expect(snowglobeHtml).toContain('Virtual Snowglobe Online | ChristmasGiftBox');
     expect(snowglobeHtml).toContain('index, follow');
 
     const musicBoxHtml = await (await request.get('/christmas-music-box')).text();
-    expect(musicBoxHtml).toContain('Free Christmas Music Box Online');
+    expect(musicBoxHtml).toContain('Free Christmas Music Box | ChristmasGiftBox');
     expect(musicBoxHtml).toContain('index, follow');
 
     const gamesHtml = await (await request.get('/kids-christmas-games')).text();
-    expect(gamesHtml).toContain('Free Online Christmas Games for Kids');
+    expect(gamesHtml).toContain('Free Kids Christmas Games | ChristmasGiftBox');
     expect(gamesHtml).toContain('index, follow');
 
     const giftHtml = await (await request.get('/gift/JOLLY-8K3P9')).text();

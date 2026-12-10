@@ -21,9 +21,9 @@ export interface SeoLandingConfig {
 export const SEO_LANDING_PAGES: Record<SeoLandingConfig['slug'], SeoLandingConfig> = {
   'virtual-snowglobe': {
     slug: 'virtual-snowglobe',
-    pill: 'INTERACTIVE DIGITAL TOY',
-    h1: 'VIRTUAL SNOWGLOBE ONLINE FOR KIDS',
-    lead: 'Shake an enchanted North Pole crystal snowglobe right in your browser—swirling snow, cozy cabin lights, and festive chimes, 100% free with no app download.',
+    pill: 'CHRISTMASGIFTBOX DIGITAL TOY',
+    h1: 'VIRTUAL SNOWGLOBE ONLINE — CHRISTMASGIFTBOX',
+    lead: 'Shake an enchanted North Pole crystal snowglobe inside your ChristmasGiftBox—swirling snow, cozy cabin lights, and festive chimes, 100% free with no app download.',
     primaryCtaLabel: 'PLAY DEMO SNOWGLOBE NOW',
     primaryCtaTo: '/gift/JOLLY-8K3P9',
     secondaryCtaLabel: 'PACK IN A GIFT BOX',
@@ -58,9 +58,9 @@ export const SEO_LANDING_PAGES: Record<SeoLandingConfig['slug'], SeoLandingConfi
   },
   'christmas-music-box': {
     slug: 'christmas-music-box',
-    pill: 'NORTH POLE AUDIO TOY',
-    h1: 'FREE CHRISTMAS MUSIC BOX ONLINE',
-    lead: 'Play classic holiday melodies including Jingle Bells, We Wish You a Merry Christmas, and Deck the Halls inside an interactive North Pole music box.',
+    pill: 'CHRISTMASGIFTBOX AUDIO TOY',
+    h1: 'FREE CHRISTMAS MUSIC BOX — CHRISTMASGIFTBOX',
+    lead: 'Play classic holiday melodies including Jingle Bells, We Wish You a Merry Christmas, and Deck the Halls inside your ChristmasGiftBox North Pole music box.',
     primaryCtaLabel: 'LISTEN IN DEMO GIFT ROOM',
     primaryCtaTo: '/gift/JOLLY-8K3P9',
     secondaryCtaLabel: 'SEND MUSIC BOX GIFT',
@@ -95,9 +95,9 @@ export const SEO_LANDING_PAGES: Record<SeoLandingConfig['slug'], SeoLandingConfi
   },
   'kids-christmas-games': {
     slug: 'kids-christmas-games',
-    pill: 'FAMILY-FRIENDLY HOLIDAY FUN',
-    h1: 'FREE ONLINE CHRISTMAS GAMES FOR KIDS',
-    lead: 'Catch falling gifts from Santa’s Turbo Sleigh, launch North Pole fireworks, boop Barnaby the Talking Bear, and unwrap 24 Advent doors—100% free in your browser.',
+    pill: 'CHRISTMASGIFTBOX HOLIDAY FUN',
+    h1: 'KIDS CHRISTMAS GAMES — CHRISTMASGIFTBOX',
+    lead: 'Catch falling gifts from Santa’s Turbo Sleigh, launch North Pole fireworks, boop Barnaby the Talking Bear, and unwrap 24 Advent doors on ChristmasGiftBox.',
     primaryCtaLabel: 'OPEN 24-DAY ADVENT CHALET',
     primaryCtaTo: '/calendar',
     secondaryCtaLabel: 'CREATE A KIDS GIFT BOX',
