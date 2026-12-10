@@ -381,7 +381,7 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
       ogDescription:
         'Family-safe holiday fun: no sign-up, private kid gift links, and non-personalized advertising.',
       ogImage: OG_IMAGE_URL,
-      ssrBodyHtml: `<main><h1>Parents Guide &amp; Child Safety at JOLLYCO</h1><p>JOLLYCO is browser-based and requires no sign-up, login, or app download. Private gift rooms use noindex, nofollow so search engines never list a child’s gift page, and ads are configured as non-personalized.</p>${SSR_FOOTER_NAV}</main>`,
+      ssrBodyHtml: `<main><h1>Parents Guide &amp; Child Safety</h1><p>JOLLYCO (christmasgiftbox.org) is built so parents, grandparents, and relatives can share holiday cheer with kids safely and for free.</p><section><h2>1. No Accounts, No Login, No App Download</h2><p>Neither parents nor children need to create an account, enter an email address, or install an app. Gift boxes open right inside any phone, tablet, or desktop browser.</p></section><section><h2>2. Private Gift Links Are Hidden from Search Engines</h2><p>Every personalized gift room (/gift/JOLLY-XXXXX) is served with noindex, nofollow so search engines never index a child's gift page or family cheer notes.</p></section><section><h2>3. Family-Safe &amp; Non-Personalized Advertising</h2><p>To keep the site 100% free, pages may display Google AdSense slots configured for non-personalized, family-safe ads without interest-based behavioral tracking.</p></section>${SSR_FOOTER_NAV}</main>`,
     };
   }
 
@@ -396,7 +396,7 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
       ogDescription:
         'Privacy policy and non-personalized ad disclosure for christmasgiftbox.org.',
       ogImage: OG_IMAGE_URL,
-      ssrBodyHtml: `<main><h1>Privacy Policy — JOLLYCO (christmasgiftbox.org)</h1><p>We store only the first name or nickname, sender label, and holiday message you submit to power shareable gift links. Gift rooms are marked noindex, nofollow, and Google AdSense is configured for non-personalized ads.</p>${SSR_FOOTER_NAV}</main>`,
+      ssrBodyHtml: `<main><h1>Privacy Policy — JOLLYCO</h1><p>Last updated: December 10, 2026 · Domain: christmasgiftbox.org</p><section><h2>1. Information We Store</h2><p>When you create a holiday gift box or leave a family note, we store only the first name/nickname, sender label, selected toys, and holiday message you submit in Cloudflare D1 so your shareable link works. We do not require registration, passwords, or email addresses.</p></section><section><h2>2. Children's Privacy &amp; Search Indexing</h2><p>Personalized gift pages (/gift/*) send noindex, nofollow headers so they are not listed in search results. Parents should avoid entering full legal names, street addresses, or phone numbers in public notes.</p></section><section><h2>3. Advertising (Google AdSense)</h2><p>We use Google AdSense (ca-pub-6953560177820951) to keep JOLLYCO free. Google may use standard cookies for frequency capping and aggregated reporting under non-personalized ad settings.</p></section><section><h2>4. Contact</h2><p>Questions or removal requests for any gift code? Email us at <a href="mailto:764506248@qq.com">764506248@qq.com</a>.</p></section>${SSR_FOOTER_NAV}</main>`,
     };
   }
 
