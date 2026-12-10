@@ -9,6 +9,10 @@ import { createKidGiftApi } from '../utils/api';
 import { renderPosterToDataUrl } from '../utils/posterGenerator';
 import { playWishBell } from '../utils/sound';
 
+defineProps<{
+  embedded?: boolean;
+}>();
+
 const router = useRouter();
 const { theme, setTheme, fireBurst, showToast } = useCelebration();
 
@@ -146,14 +150,16 @@ function openGiftRoomNow() {
 </script>
 
 <template>
-  <div class="create-page">
+  <div class="create-page" :class="{ 'create-page--embedded': embedded }">
     <div class="container">
       <div class="page-head">
         <span class="section-pill">
           <ShieldCheck :size="15" />
           <span>FREE KID-SAFE DIGITAL GIFT BUILDER</span>
         </span>
-        <h1 class="section-title text-3d-extrude">PACK A MAGICAL GIFT BOX</h1>
+        <component :is="embedded ? 'h2' : 'h1'" class="section-title text-3d-extrude">
+          PACK A MAGICAL GIFT BOX
+        </component>
         <p class="section-desc">
           Pick playable North Pole toys, write a holiday card, and send a custom unboxing link to your favorite kid in 30 seconds!
         </p>
@@ -361,6 +367,10 @@ function openGiftRoomNow() {
 .create-page {
   padding-top: 6.2rem;
   padding-bottom: 3rem;
+}
+
+.create-page--embedded {
+  padding-top: 2.5rem;
 }
 
 .page-head {

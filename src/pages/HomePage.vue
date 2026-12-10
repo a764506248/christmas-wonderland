@@ -3,6 +3,7 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { ArrowRight, Gift, Search, Sparkles } from 'lucide-vue-next';
 import HeroStage from '../components/HeroStage.vue';
+import CreateGiftPage from './CreateGiftPage.vue';
 import AdBanner from '../components/AdBanner.vue';
 import FaqSection from '../components/FaqSection.vue';
 
@@ -25,7 +26,10 @@ function openGiftCode() {
   <div>
     <HeroStage @open-gift-bag="emit('openGiftBag')" />
 
-    <!-- How It Works in 3 Easy Steps + Open Gift Code Bar -->
+    <!-- Direct Gift Builder right on Home Page -->
+    <CreateGiftPage embedded />
+
+    <!-- Quick Open Existing Gift Code -->
     <section class="section-block scroll-reveal">
       <div class="container">
         <div class="section-header">
