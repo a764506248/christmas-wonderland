@@ -366,7 +366,7 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
       ogTitle: title,
       ogDescription: desc,
       ogImage: OG_IMAGE_URL,
-      ssrBodyHtml: `<main><h1>Day ${door.id} Christmas Surprise: ${escapeHtml(door.title)}</h1><p><strong>${escapeHtml(door.subtitle)}</strong></p><p>${escapeHtml(door.message)}</p><p><a href="/door/${prev}">Previous Day (${prev})</a> | <a href="/door/${next}">Next Day (${next})</a></p>${SSR_FOOTER_NAV}</main>`,
+      ssrBodyHtml: `<main><h1>Day ${door.id} Christmas Surprise: ${escapeHtml(door.title)}</h1><p><strong>${escapeHtml(door.subtitle)}</strong></p><p>${escapeHtml(door.message)}</p><section><h2>About Day ${door.id} of the ChristmasGiftBox 24-Day Advent Calendar</h2><p>Each day from December 1 through December 24, ChristmasGiftBox (christmasgiftbox.org) unlocks a brand-new illustrated Advent door for kids and families. Day ${door.id} celebrates "${escapeHtml(door.title)}" as part of our live <a href="/christmas-countdown">Christmas countdown</a> leading up to Christmas morning.</p><p>Want to send a personalized <a href="/create">Christmas gift box</a> to a child? You can pack playable North Pole toys—including the Crystal Snowglobe, North Pole Music Box, Sky Fireworks Cannon, and Talking Barnaby Bear—write a custom holiday postcard, and share a private gift link in 30 seconds with no sign-up required.</p></section><p><a href="/door/${prev}">Previous Day (${prev})</a> | <a href="/door/${next}">Next Day (${next})</a></p>${SSR_FOOTER_NAV}</main>`,
     };
   }
 
