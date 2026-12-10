@@ -1,6 +1,12 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('JOLLYCO 4-Page E2E & SEO', () => {
+  test.beforeEach(async ({ context }) => {
+    await context.route('https://pagead2.googlesyndication.com/**', (route) =>
+      route.fulfill({ status: 200, contentType: 'application/javascript', body: '' })
+    );
+  });
+
   test('home loads with no console errors', async ({ page }) => {
     const errors: string[] = [];
     page.on('console', (msg) => {
@@ -11,6 +17,51 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
     await page.goto('/');
     await expect(page.locator('h1')).toBeVisible();
     expect(errors).toEqual([]);
+  });
+
+  test('main flow from home: create gift, copy share link, receive in new tab, play toy & persist note', async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/');
+
+    await page.getByLabel("Child's First Name").fill('Chloe');
+    await page.getByLabel('From').fill('Grandpa Joe');
+    await page.getByLabel('Holiday postcard message').fill('Have a magical Christmas morning!');
+    await page.getByRole('button', { name: /WRAP & CREATE GIFT LINK/i }).click();
+
+    await expect(page.getByText(/Gift Box wrapped for Chloe!/i)).toBeVisible({ timeout: 10_000 });
+    const linkInput = page.getByLabel('Dedicated gift link');
+    await expect(linkInput).toHaveValue(/\/gift\/JOLLY-[A-Z0-9]{5}$/);
+    const giftUrl = await linkInput.inputValue();
+
+    await page.getByRole('button', { name: /COPY GIFT LINK/i }).click();
+    await expect(page.getByRole('button', { name: /LINK COPIED!/i })).toBeVisible();
+    const copiedUrl = await page.evaluate(() => navigator.clipboard.readText());
+    expect(copiedUrl).toBe(giftUrl);
+
+    const receiverPage = await context.newPage();
+    await receiverPage.goto(copiedUrl);
+    await expect(receiverPage.getByRole('heading', { name: /MERRY CHRISTMAS, CHLOE!/i })).toBeVisible();
+    await expect(receiverPage.getByText(/Wrapped with love by Grandpa Joe/i)).toBeVisible();
+    await expect(receiverPage.getByText(/Have a magical Christmas morning!/i)).toBeVisible();
+
+    await receiverPage.getByRole('button', { name: /REPLAY UNBOXING/i }).click();
+    await receiverPage.getByRole('button', { name: /SHAKE SNOWGLOBE/i }).click();
+    await expect(receiverPage.getByText(/Swirling enchanted snow for Chloe/i)).toBeVisible();
+
+    await receiverPage.getByPlaceholder('Your Name (e.g. Grandma Rose)').fill('Auntie May');
+    await receiverPage
+      .getByPlaceholder('Write a cheerful note for Chloe...')
+      .fill('Have the best winter break!');
+    await receiverPage.getByRole('button', { name: /POST CARD/i }).click();
+
+    await expect(receiverPage.getByText('Have the best winter break!')).toBeVisible();
+
+    await receiverPage.reload();
+    await expect(receiverPage.getByText('Have the best winter break!')).toBeVisible();
+    await receiverPage.close();
   });
 
   test('parent creates a gift on /create, kid unboxes, plays toy, and family note persists across reload', async ({
