@@ -100,6 +100,34 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
     await expect(page.getByText(/Today's Special Drop — Dec 9/i)).toBeVisible();
   });
 
+  test('home first-screen advent door & gift code lookup work end-to-end', async ({ page }) => {
+    await page.goto('/');
+
+    // 1. Open Day 9 door directly from the home first screen
+    await page.locator('.door-slot').nth(8).click();
+    await expect(page.getByText(/Today's Special Drop — Dec 9/i)).toBeVisible();
+    await page.getByRole('button', { name: /Close/i }).first().click().catch(() => page.keyboard.press('Escape'));
+
+    // 2. Lookup seeded gift code JOLLY-8K3P9 from home
+    await page.getByLabel('Enter gift code').fill('JOLLY-8K3P9');
+    await page.getByRole('button', { name: /^OPEN$/i }).click();
+    await expect(page).toHaveURL(/\/gift\/JOLLY-8K3P9$/);
+    await expect(page.getByRole('heading', { name: /MERRY CHRISTMAS, LEO!/i })).toBeVisible();
+
+    // 3. Play Fireworks Cannon & Music Box toys
+    await page.getByRole('button', { name: /LAUNCH FIREWORKS/i }).click();
+    await expect(page.getByText(/Boom! North Pole Fireworks for Leo!/i)).toBeVisible();
+  });
+
+  test('/ads.txt and AdSense verification meta are served', async ({ request }) => {
+    const adsRes = await request.get('/ads.txt');
+    expect(adsRes.status()).toBe(200);
+    expect(await adsRes.text()).toContain('pub-6953560177820951');
+
+    const homeHtml = await (await request.get('/')).text();
+    expect(homeHtml).toContain('ca-pub-6953560177820951');
+  });
+
   test('/sitemap.xml and server-side SEO meta tags match rules', async ({ request }) => {
     const sitemapRes = await request.get('/sitemap.xml');
     expect(sitemapRes.status()).toBe(200);
