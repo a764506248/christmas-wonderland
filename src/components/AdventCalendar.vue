@@ -77,8 +77,8 @@ function triggerMilestone(kind: 'blizzard' | 'aurora' | 'fireworks', threshold: 
 </script>
 
 <template>
-  <section id="advent-calendar" class="section-block scroll-reveal">
-    <div class="container">
+  <section id="advent-calendar" :class="compact ? 'chalet-compact' : 'section-block scroll-reveal'">
+    <div :class="compact ? '' : 'container'">
       <div v-if="!compact" class="section-header">
         <span class="section-pill">
           <Sparkles :size="15" />

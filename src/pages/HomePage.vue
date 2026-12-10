@@ -1,13 +1,17 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { ArrowRight, Gift, Search, Sparkles } from 'lucide-vue-next';
+import { ArrowRight, Check, Copy, Gift, Search, Sparkles } from 'lucide-vue-next';
 import HeroStage from '../components/HeroStage.vue';
 import AdventCalendar from '../components/AdventCalendar.vue';
 import CreateGiftPage from './CreateGiftPage.vue';
 import AdBanner from '../components/AdBanner.vue';
 import FaqSection from '../components/FaqSection.vue';
 import type { CalendarDoor } from '../data/calendarDoors';
+import { THEME_OPTIONS } from '../data/brandData';
+import { useCelebration } from '../composables/useCelebration';
+import { createKidGiftApi } from '../utils/api';
+import { playWishBell } from '../utils/sound';
 
 defineProps<{
   openedIds?: number[];
@@ -19,8 +23,55 @@ const emit = defineEmits<{
 }>();
 
 const router = useRouter();
+const { theme, setTheme, fireBurst, showToast } = useCelebration();
+
+const quickChildName = ref('');
+const quickSenderName = ref('');
+const quickCreating = ref(false);
+const quickGiftUrl = ref('');
+const quickCopied = ref(false);
+
 const codeInput = ref('');
 const topAdSlot = (import.meta.env.VITE_ADSENSE_SLOT_TOP as string | undefined) || '';
+
+async function handleQuickCreate(e: Event) {
+  quickCreating.value = true;
+  const child = quickChildName.value.trim() || 'Leo';
+  const sender = quickSenderName.value.trim() || 'Santa & Family';
+  const res = await createKidGiftApi({
+    childName: child,
+    senderName: sender,
+    theme: theme.value,
+    toys: ['snowglobe', 'musicbox', 'fireworks'],
+    sticker: '🦌',
+    note: `Merry Christmas, ${child}! Tap all your North Pole toys below to play!`,
+    includeCalendar: true,
+  });
+  quickCreating.value = false;
+  if (res) {
+    quickGiftUrl.value = res.giftUrl;
+    playWishBell();
+    const rect = (e.target as HTMLElement).getBoundingClientRect();
+    fireBurst(rect.left + rect.width / 2, rect.top, 'confetti');
+    showToast(`Gift link ready for ${res.gift.childName}! Code: ${res.code} 🎁`);
+  } else {
+    showToast('Could not connect to server—try again in a moment!');
+  }
+}
+
+async function copyQuickUrl() {
+  if (!quickGiftUrl.value) return;
+  try {
+    await navigator.clipboard.writeText(quickGiftUrl.value);
+    quickCopied.value = true;
+    showToast('Gift link copied! Send it to open their gift 🎄');
+    window.setTimeout(() => {
+      quickCopied.value = false;
+    }, 2000);
+  } catch {
+    showToast(`Copy link: ${quickGiftUrl.value}`);
+  }
+}
 
 function openGiftCode() {
   const code = codeInput.value.trim().toUpperCase();
@@ -31,19 +82,119 @@ function openGiftCode() {
 
 <template>
   <div>
-    <!-- First Screen: 24-Day Advent Chalet -->
-    <div class="home-chalet-top">
-      <AdventCalendar
-        compact
-        :opened-ids="openedIds ?? [1, 2, 3, 4]"
-        @open-door="(d) => emit('openDoor', d)"
-      />
-    </div>
+    <!-- First Screen: Two-Column Advent Chalet + Quick Gift Builder -->
+    <section class="home-first-screen">
+      <div class="container">
+        <div class="first-screen-grid">
+          <div class="first-screen-left">
+            <AdventCalendar
+              compact
+              :opened-ids="openedIds ?? [1, 2, 3, 4]"
+              @open-door="(d) => emit('openDoor', d)"
+            />
+          </div>
+
+          <aside class="quick-card">
+            <p class="quick-lead">
+              Tap any gift door on the left, switch the chalet style, or create a free personalized gift link for a child in seconds—no sign-up needed.
+            </p>
+
+            <form class="quick-form" @submit.prevent="handleQuickCreate">
+              <label class="quick-label">
+                <span>Child's name (shown on gift box)</span>
+                <input
+                  v-model="quickChildName"
+                  type="text"
+                  maxlength="24"
+                  placeholder="e.g. Chloe or Leo"
+                  aria-label="Quick child name"
+                  class="quick-input"
+                />
+              </label>
+
+              <label class="quick-label">
+                <span>Your name (From)</span>
+                <input
+                  v-model="quickSenderName"
+                  type="text"
+                  maxlength="32"
+                  placeholder="e.g. Grandpa Joe"
+                  aria-label="Quick sender name"
+                  class="quick-input"
+                />
+              </label>
+
+              <div class="quick-style-block">
+                <span class="quick-style-title">Style</span>
+                <div class="quick-style-pills" role="group" aria-label="Chalet style switcher">
+                  <button
+                    v-for="t in THEME_OPTIONS"
+                    :key="t.id"
+                    type="button"
+                    class="style-pill"
+                    :class="{ 'style-pill--active': theme === t.id }"
+                    @click="setTheme(t.id)"
+                  >
+                    <span>{{ t.emoji }}</span>
+                    <span>{{ t.label }}</span>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-3d btn-3d--primary quick-submit" :disabled="quickCreating">
+                <Gift :size="17" />
+                <span>{{ quickCreating ? 'Creating...' : 'Create my gift link' }}</span>
+              </button>
+            </form>
+
+            <div v-if="quickGiftUrl" class="quick-result">
+              <input :value="quickGiftUrl" readonly aria-label="Quick gift link" class="quick-url" />
+              <div class="quick-result-actions">
+                <button type="button" class="btn-3d btn-3d--mint quick-mini-btn" @click="copyQuickUrl">
+                  <Check v-if="quickCopied" :size="14" />
+                  <Copy v-else :size="14" />
+                  <span>{{ quickCopied ? 'Copied!' : 'Copy link' }}</span>
+                </button>
+                <a :href="quickGiftUrl" class="btn-3d btn-3d--gold quick-mini-btn">
+                  <span>Open</span>
+                  <ArrowRight :size="14" />
+                </a>
+              </div>
+            </div>
+
+            <a href="#gift-builder" class="quick-customize-link">
+              Want to pick specific toys &amp; write a postcard? Customize below ↓
+            </a>
+
+            <div class="quick-divider"></div>
+
+            <div class="quick-lookup-wrap">
+              <span class="quick-lookup-hint">Got a gift link or code from a friend?</span>
+              <form class="code-lookup" @submit.prevent="openGiftCode">
+                <input
+                  v-model="codeInput"
+                  type="text"
+                  placeholder="Enter code (e.g. JOLLY-8K3P9)"
+                  aria-label="Enter gift code"
+                  class="code-input"
+                />
+                <button type="submit" class="btn-3d btn-3d--mint code-go-btn">
+                  <Search :size="16" />
+                  <span>OPEN</span>
+                </button>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
 
     <HeroStage @open-gift-bag="emit('openGiftBag')" />
 
     <!-- Direct Gift Builder right on Home Page -->
-    <CreateGiftPage embedded />
+    <div id="gift-builder">
+      <CreateGiftPage embedded />
+    </div>
 
     <!-- Quick Open Existing Gift Code -->
     <section class="section-block scroll-reveal">
@@ -88,20 +239,6 @@ function openGiftCode() {
             <Sparkles :size="18" />
             <span>TRY DEMO GIFT ROOM (LEO)</span>
           </RouterLink>
-
-          <form class="code-lookup" @submit.prevent="openGiftCode">
-            <input
-              v-model="codeInput"
-              type="text"
-              placeholder="Have a gift code? e.g. JOLLY-8K3P9"
-              aria-label="Enter gift code"
-              class="code-input"
-            />
-            <button type="submit" class="btn-3d btn-3d--mint code-go-btn">
-              <Search :size="16" />
-              <span>OPEN</span>
-            </button>
-          </form>
         </div>
       </div>
     </section>
@@ -204,7 +341,176 @@ function openGiftCode() {
   padding: 0.68rem 1.15rem;
 }
 
-.home-chalet-top {
+.home-first-screen {
   padding-top: 5.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.first-screen-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .first-screen-grid {
+    grid-template-columns: 1.35fr 0.85fr;
+  }
+}
+
+.first-screen-left {
+  min-width: 0;
+}
+
+.quick-card {
+  background: var(--card-cream);
+  color: var(--ink-dark);
+  border: 3px solid var(--accent-gold);
+  border-radius: 24px;
+  padding: 1.25rem;
+  box-shadow: 0 20px 44px rgba(4, 10, 28, 0.45);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.quick-lead {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #3d2c20;
+  font-weight: 600;
+}
+
+.quick-form {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.quick-label {
+  display: grid;
+  gap: 0.28rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #4b3526;
+}
+
+.quick-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.62rem 0.85rem;
+  border-radius: 12px;
+  border: 2px solid rgba(92, 46, 31, 0.22);
+  background: #ffffff;
+  color: var(--ink-dark);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.quick-style-block {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.quick-style-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #4b3526;
+}
+
+.quick-style-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.style-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.72rem;
+  border-radius: 999px;
+  border: 2px solid rgba(92, 46, 31, 0.2);
+  background: #ffffff;
+  color: var(--ink-dark);
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.style-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-red);
+}
+
+.style-pill--active {
+  background: var(--ink-dark);
+  color: #fff6e5;
+  border-color: var(--accent-red);
+}
+
+.quick-submit {
+  width: 100%;
+  justify-content: center;
+  padding: 0.78rem 1.1rem;
+  font-size: 0.94rem;
+}
+
+.quick-result {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.7rem;
+  border-radius: 14px;
+  background: rgba(20, 58, 82, 0.08);
+  border: 1.5px dashed rgba(20, 58, 82, 0.35);
+}
+
+.quick-url {
+  width: 100%;
+  min-width: 0;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(20, 58, 82, 0.25);
+  background: #ffffff;
+  color: var(--ink-dark);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.quick-result-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.quick-mini-btn {
+  flex: 1;
+  justify-content: center;
+  padding: 0.48rem 0.75rem;
+  font-size: 0.78rem;
+}
+
+.quick-customize-link {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--accent-red);
+  text-decoration: underline;
+}
+
+.quick-divider {
+  height: 1px;
+  background: rgba(92, 46, 31, 0.16);
+}
+
+.quick-lookup-wrap {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.quick-lookup-hint {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #4b3526;
 }
 </style>
