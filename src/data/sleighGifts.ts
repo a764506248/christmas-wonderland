@@ -66,19 +66,17 @@ export const SLEIGH_GIFT_POOL: SleighGiftItem[] = [
   },
   {
     id: 'code-10',
-    name: '$10 Off Drop Code',
+    name: 'Golden North Pole Ticket',
     emoji: '🎟️',
     rarity: 'rare',
-    desc: 'Take $10 off any Limited Holiday Drop in the JollyCo shop!',
-    promoCode: 'SLEIGH10',
+    desc: 'A shiny digital North Pole Express ticket for your Sleigh Gift Bag!',
   },
   {
     id: 'vip-25',
-    name: 'VIP 25% Off Aurora Pass',
+    name: 'VIP Aurora Star Pass',
     emoji: '🌟',
     rarity: 'legendary',
-    desc: 'Ultra-rare golden ticket for 25% off your entire holiday haul!',
-    promoCode: 'AURORA25',
+    desc: 'Ultra-rare golden North Pole VIP pass—100% free digital keepsake!',
   },
   {
     id: 'crown',

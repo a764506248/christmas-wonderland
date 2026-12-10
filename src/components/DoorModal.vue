@@ -220,7 +220,7 @@ onBeforeUnmount(() => {
           >
             <Check v-if="isAlreadyClaimed" :size="17" />
             <Gift v-else :size="17" />
-            <span>{{ isAlreadyClaimed ? 'UNLOCKED IN HOLIDAY DROPS ✓' : 'CLAIM & UNLOCK IN SHOP' }}</span>
+            <span>{{ isAlreadyClaimed ? 'COLLECTED FREE KEEPSAKE ✓' : 'CLAIM FREE KEEPSAKE' }}</span>
           </button>
         </div>
 
