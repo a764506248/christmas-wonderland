@@ -153,7 +153,7 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
     expect(slashRedirect.status()).toBe(301);
 
     const homeHtml = await (await request.get('/')).text();
-    expect(homeHtml).toContain('<title>Christmas Countdown &amp; 24-Day Advent | ChristmasGiftBox</title>');
+    expect(homeHtml).toContain('<title>Virtual Advent Calendar &amp; Online Gift Box | ChristmasGiftBox</title>');
     expect(homeHtml).toContain('"@type": "Organization"');
     expect(homeHtml).toContain('"@type": "WebSite"');
     expect(homeHtml).toContain('"@type": "Offer"');

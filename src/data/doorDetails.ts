@@ -206,5 +206,8 @@ export function getDoorEnrichment(id: number): DoorEnrichment {
 }
 
 export function getRelatedDoors(door: CalendarDoor): CalendarDoor[] {
-  return CALENDAR_DOORS.filter((d) => d.type === door.type && d.id !== door.id).slice(0, 4);
+  const pool = CALENDAR_DOORS.filter((d) => d.type === door.type && d.id !== door.id);
+  if (pool.length <= 2) return pool;
+  const start = door.id % pool.length;
+  return [pool[start], pool[(start + 1) % pool.length]];
 }

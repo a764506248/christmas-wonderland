@@ -5,6 +5,7 @@ import { CALENDAR_DOORS } from '../data/calendarDoors';
 
 interface CountdownState {
   days: string;
+  ceilDays: number;
   hours: string;
   mins: string;
   secs: string;
@@ -13,6 +14,10 @@ interface CountdownState {
   newYearDays: number;
   targetYear: number;
   christmasWeekday: string;
+}
+
+function formatDays(n: number): string {
+  return n === 1 ? '1 day' : `${n} days`;
 }
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -36,6 +41,7 @@ function computeCountdown(): CountdownState {
   const pad = (n: number) => String(n).padStart(2, '0');
   return {
     days: String(d),
+    ceilDays: Math.max(0, Math.ceil(diff / 86400000)),
     hours: pad(h),
     mins: pad(m),
     secs: pad(s),
@@ -119,8 +125,8 @@ onUnmounted(() => {
           HOW MANY DAYS UNTIL CHRISTMAS {{ countdown.targetYear }}?
         </h1>
         <p class="page-lead">
-          There are <strong>{{ countdown.days }} days</strong> (about <strong>{{ countdown.totalHours.toLocaleString() }} hours</strong>) until Christmas Day on
-          <strong>{{ countdown.christmasWeekday }}, December 25, {{ countdown.targetYear }}</strong>. Watch the live seconds tick down, check our December countdown table, or unwrap a daily Advent door!
+          There are <strong>{{ formatDays(countdown.ceilDays) }}</strong> ({{ countdown.days }} days, {{ countdown.hours }} hours remaining) until Christmas Day on
+          <strong>{{ countdown.christmasWeekday }}, December 25, {{ countdown.targetYear }}</strong>. Watch the live clock update automatically every day and second, check our December countdown table, or unwrap a daily Advent door!
         </p>
 
         <div class="countdown-board" aria-label="Live countdown to December 25">
@@ -164,15 +170,15 @@ onUnmounted(() => {
         </p>
         <div class="mini-milestones">
           <div class="milestone-box">
-            <strong>{{ countdown.eveDays }} Days</strong>
+            <strong>{{ formatDays(countdown.eveDays) }}</strong>
             <span>Until Christmas Eve (Thu, Dec 24, {{ countdown.targetYear }})</span>
           </div>
           <div class="milestone-box">
-            <strong>{{ countdown.days }} Days</strong>
+            <strong>{{ formatDays(countdown.ceilDays) }}</strong>
             <span>Until Christmas Day (Fri, Dec 25, {{ countdown.targetYear }})</span>
           </div>
           <div class="milestone-box">
-            <strong>{{ countdown.newYearDays }} Days</strong>
+            <strong>{{ formatDays(countdown.newYearDays) }}</strong>
             <span>Until New Year’s Day (Fri, Jan 1, {{ countdown.targetYear + 1 }})</span>
           </div>
         </div>
@@ -197,7 +203,7 @@ onUnmounted(() => {
               <tr v-for="row in decemberRows" :key="row.day">
                 <td>{{ row.dateLabel }}</td>
                 <td>{{ row.weekday }}</td>
-                <td>{{ row.daysLeft === 0 ? 'Christmas Day!' : `${row.daysLeft} days` }}</td>
+                <td>{{ row.daysLeft === 0 ? 'Christmas Day!' : formatDays(row.daysLeft) }}</td>
                 <td>
                   <RouterLink v-if="row.door" :to="`/door/${row.day}`" class="table-door-link">
                     {{ row.door.sticker }} Day {{ row.day }}: {{ row.door.title }}

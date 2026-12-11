@@ -309,7 +309,11 @@ function renderDoorsListHtml(): string {
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-function renderCountdownSsrHtml(): { html: string; year: number; daysLeft: number } {
+function formatDays(n: number): string {
+  return n === 1 ? '1 day' : `${n} days`;
+}
+
+function renderCountdownSsrHtml(): { html: string; year: number; ceilDays: number } {
   const now = new Date();
   let year = now.getUTCFullYear();
   let xmas = new Date(Date.UTC(year, 11, 25, 0, 0, 0));
@@ -320,8 +324,9 @@ function renderCountdownSsrHtml(): { html: string; year: number; daysLeft: numbe
   const eve = new Date(Date.UTC(year, 11, 24, 0, 0, 0));
   const ny = new Date(Date.UTC(year + 1, 0, 1, 0, 0, 0));
   const diffMs = Math.max(0, xmas.getTime() - now.getTime());
-  const daysLeft = Math.floor(diffMs / 86400000);
-  const hoursLeft = Math.floor(diffMs / 3600000);
+  const wholeDays = Math.floor(diffMs / 86400000);
+  const remHours = Math.floor((diffMs % 86400000) / 3600000);
+  const ceilDays = Math.max(0, Math.ceil(diffMs / 86400000));
   const eveDays = Math.max(0, Math.ceil((eve.getTime() - now.getTime()) / 86400000));
   const nyDays = Math.max(0, Math.ceil((ny.getTime() - now.getTime()) / 86400000));
   const xmasWeekday = WEEKDAYS[xmas.getUTCDay()];
@@ -334,15 +339,15 @@ function renderCountdownSsrHtml(): { html: string; year: number; daysLeft: numbe
     const doorCell = door
       ? `<a href="/door/${day}">Day ${day}: ${escapeHtml(door.title)}</a>`
       : 'Merry Christmas!';
-    return `<tr><td>December ${day}, ${year}</td><td>${wd}</td><td>${left === 0 ? 'Christmas Day!' : `${left} days`}</td><td>${doorCell}</td></tr>`;
+    return `<tr><td>December ${day}, ${year}</td><td>${wd}</td><td>${left === 0 ? 'Christmas Day!' : formatDays(left)}</td><td>${doorCell}</td></tr>`;
   }).join('');
 
   const html = `<main>
     <h1>How Many Days Until Christmas ${year}? — Live Christmas Countdown</h1>
-    <p>There are <strong>${daysLeft} days</strong> (${hoursLeft} hours) until Christmas Day on <strong>${xmasWeekday}, December 25, ${year}</strong>. Track the live Christmas countdown in days, hours, minutes, and seconds, explore our December daily countdown table, or unwrap a daily Advent door on ChristmasGiftBox.</p>
+    <p>There are <strong>${formatDays(ceilDays)}</strong> (${wholeDays} days, ${remHours} hours remaining) until Christmas Day on <strong>${xmasWeekday}, December 25, ${year}</strong>. This clock recalculates automatically every day on our edge server and every second in your browser.</p>
     <section>
       <h2>Christmas Eve &amp; New Year's Day Countdown</h2>
-      <p>Families celebrate across the whole holiday week. Right now there are <strong>${eveDays} days</strong> until Christmas Eve (Thursday, December 24, ${year}), <strong>${daysLeft} days</strong> until Christmas Day (${xmasWeekday}, December 25, ${year}), and <strong>${nyDays} days</strong> until New Year's Day (January 1, ${year + 1}).</p>
+      <p>Families celebrate across the whole holiday week. Right now there are <strong>${formatDays(eveDays)}</strong> until Christmas Eve (Thursday, December 24, ${year}), <strong>${formatDays(ceilDays)}</strong> until Christmas Day (${xmasWeekday}, December 25, ${year}), and <strong>${formatDays(nyDays)}</strong> until New Year's Day (January 1, ${year + 1}).</p>
     </section>
     <section>
       <h2>December 1–25 Daily Christmas Countdown Table</h2>
@@ -369,7 +374,7 @@ function renderCountdownSsrHtml(): { html: string; year: number; daysLeft: numbe
     ${SSR_FOOTER_NAV}
   </main>`;
 
-  return { html, year, daysLeft };
+  return { html, year, ceilDays };
 }
 
 async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
@@ -380,11 +385,11 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
     const cd = renderCountdownSsrHtml();
     return {
       title: `How Many Days Until Christmas ${cd.year}? | ChristmasGiftBox`,
-      description: `There are ${cd.daysLeft} days until Christmas ${cd.year} (Dec 25). Track the live Christmas countdown, December daily table, and 24 Advent doors on ChristmasGiftBox.`,
+      description: `There are ${formatDays(cd.ceilDays)} until Christmas ${cd.year} (Dec 25). Track the live Christmas countdown, December daily table, and 24 Advent doors.`,
       robots: 'index, follow, max-image-preview:large',
       canonical: `${canonicalOrigin}/christmas-countdown`,
       ogTitle: `How Many Days Until Christmas ${cd.year}? | ChristmasGiftBox`,
-      ogDescription: `Live Christmas countdown (${cd.daysLeft} days left), December daily table, and 24-day virtual Advent calendar.`,
+      ogDescription: `Live Christmas countdown (${formatDays(cd.ceilDays)} left), December daily table, and 24-day virtual Advent calendar.`,
       ogImage: OG_IMAGE_URL,
       ssrBodyHtml: cd.html,
     };
@@ -609,16 +614,16 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
   }
 
   return {
-    title: 'Christmas Countdown & 24-Day Advent | ChristmasGiftBox',
+    title: 'Virtual Advent Calendar & Online Gift Box | ChristmasGiftBox',
     description:
-      'Live Christmas countdown 2026, 24-day virtual Advent calendar & free online Christmas gift boxes for kids—family-friendly, no sign-up needed.',
+      'Open a 24-day virtual Advent calendar for kids and send a free online Christmas gift box with playable toys—no sign-up needed.',
     robots: 'index, follow, max-image-preview:large',
     canonical: `${canonicalOrigin}/`,
-    ogTitle: 'Christmas Countdown & 24-Day Advent | ChristmasGiftBox',
+    ogTitle: 'Virtual Advent Calendar & Online Gift Box | ChristmasGiftBox',
     ogDescription:
-      'Live Christmas countdown 2026, 24-day virtual Advent calendar & free online gift boxes for kids—no sign-up needed.',
+      'Open a 24-day virtual Advent calendar for kids and send a free online Christmas gift box with playable toys—no sign-up needed.',
     ogImage: OG_IMAGE_URL,
-    ssrBodyHtml: `<main><h1>Christmas Countdown &amp; 24-Day Virtual Advent Calendar</h1><p>Track the live Christmas countdown to December 25, unwrap 24 interactive Advent calendar doors right on the home screen, and send a free personalized online Christmas gift box for kids.</p>${SSR_HOME_EDITORIAL}${renderDoorsListHtml()}${SSR_FOOTER_NAV}</main>`,
+    ssrBodyHtml: `<main><h1>Virtual Advent Calendar &amp; Online Gift Box</h1><p>Open 24 interactive Advent calendar doors right on the home screen, play with North Pole web toys, and send a free personalized online Christmas gift box to kids and family.</p>${SSR_HOME_EDITORIAL}${renderDoorsListHtml()}${SSR_FOOTER_NAV}</main>`,
   };
 }
 
