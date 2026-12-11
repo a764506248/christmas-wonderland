@@ -4,6 +4,8 @@ import CreateGiftPage from './pages/CreateGiftPage.vue';
 import GiftRoomPage from './pages/GiftRoomPage.vue';
 import CalendarPage from './pages/CalendarPage.vue';
 import SeoLandingPage from './pages/SeoLandingPage.vue';
+import BlogIndexPage from './pages/BlogIndexPage.vue';
+import BlogArticlePage from './pages/BlogArticlePage.vue';
 import CountdownPage from './pages/CountdownPage.vue';
 import DoorDetailPage from './pages/DoorDetailPage.vue';
 import ParentsPage from './pages/ParentsPage.vue';
@@ -54,6 +56,41 @@ export const router = createRouter({
       name: 'kids-christmas-games',
       component: SeoLandingPage,
       props: { slug: 'kids-christmas-games' },
+    },
+    {
+      path: '/blog',
+      name: 'blog',
+      component: BlogIndexPage,
+    },
+    {
+      path: '/christmas-gift-box-for-kids-online',
+      name: 'blog-kids-online',
+      component: BlogArticlePage,
+      props: { slug: 'christmas-gift-box-for-kids-online' },
+    },
+    {
+      path: '/virtual-christmas-gift-box-ideas',
+      name: 'blog-virtual-ideas',
+      component: BlogArticlePage,
+      props: { slug: 'virtual-christmas-gift-box-ideas' },
+    },
+    {
+      path: '/free-online-christmas-gift-box-no-signup',
+      name: 'blog-no-signup',
+      component: BlogArticlePage,
+      props: { slug: 'free-online-christmas-gift-box-no-signup' },
+    },
+    {
+      path: '/christmas-gift-box-advent-calendar-guide',
+      name: 'blog-advent-guide',
+      component: BlogArticlePage,
+      props: { slug: 'christmas-gift-box-advent-calendar-guide' },
+    },
+    {
+      path: '/diy-digital-christmas-gift-box-with-postcard',
+      name: 'blog-diy-postcard',
+      component: BlogArticlePage,
+      props: { slug: 'diy-digital-christmas-gift-box-with-postcard' },
     },
     {
       path: '/door/:day',

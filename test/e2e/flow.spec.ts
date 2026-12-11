@@ -176,13 +176,38 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
     expect(gamesHtml).toContain('Free Kids Christmas Games | ChristmasGiftBox');
     expect(gamesHtml).toContain('index, follow');
 
+    const blogHtml = await (await request.get('/blog')).text();
+    expect(blogHtml).toContain('ChristmasGiftBox Guides &amp; Holiday Ideas | ChristmasGiftBox');
+    expect(blogHtml).toContain('index, follow');
+
+    const articleSlugs = [
+      'christmas-gift-box-for-kids-online',
+      'virtual-christmas-gift-box-ideas',
+      'free-online-christmas-gift-box-no-signup',
+      'christmas-gift-box-advent-calendar-guide',
+      'diy-digital-christmas-gift-box-with-postcard',
+    ];
+    for (const slug of articleSlugs) {
+      expect(sitemap).toContain(`https://christmasgiftbox.org/${slug}`);
+      const html = await (await request.get(`/${slug}`)).text();
+      expect(html).toContain('ChristmasGiftBox');
+      expect(html).toContain('index, follow');
+    }
+
     const giftHtml = await (await request.get('/gift/JOLLY-8K3P9')).text();
     expect(giftHtml).toContain('noindex, nofollow');
     expect(giftHtml).toContain('Leo');
   });
 
   test('no horizontal overflow across all 4 pages', async ({ page }) => {
-    for (const route of ['/', '/create', '/calendar', '/gift/JOLLY-8K3P9']) {
+    for (const route of [
+      '/',
+      '/create',
+      '/calendar',
+      '/gift/JOLLY-8K3P9',
+      '/blog',
+      '/christmas-gift-box-for-kids-online',
+    ]) {
       await page.goto(route);
       await page.waitForLoadState('networkidle');
       const overflow = await page.evaluate(() => {

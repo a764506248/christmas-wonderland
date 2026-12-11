@@ -1,5 +1,6 @@
 import { CALENDAR_DOORS } from '../src/data/calendarDoors';
 import { getDoorEnrichment, getRelatedDoors } from '../src/data/doorDetails';
+import { BLOG_ARTICLES, BLOG_ARTICLE_LIST, type BlogSlug } from '../src/data/blogArticles';
 
 interface Env {
   DB: D1Database;
@@ -276,7 +277,8 @@ const SSR_FOOTER_NAV = `
     <a href="/privacy">Privacy Policy</a> |
     <a href="/virtual-snowglobe">Virtual Snowglobe</a> |
     <a href="/christmas-music-box">Christmas Music Box</a> |
-    <a href="/kids-christmas-games">Kids Christmas Games</a>
+    <a href="/kids-christmas-games">Kids Christmas Games</a> |
+    <a href="/blog">Holiday Guides</a>
   </nav>
 `;
 
@@ -484,6 +486,58 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
         'Catch falling gifts from Santa’s Turbo Sleigh, launch North Pole fireworks, and unwrap 24 Advent doors on ChristmasGiftBox.',
       ogImage: OG_IMAGE_URL,
       ssrBodyHtml: `<main><h1>Kids Christmas Games — ChristmasGiftBox</h1><p>Catch falling gifts from Santa’s Turbo Sleigh, launch North Pole fireworks, boop Barnaby the Talking Bear, and unwrap 24 Advent doors on ChristmasGiftBox.</p><section><h2>Safe Browser Christmas Games With No Account Required</h2><p>Every activity on ChristmasGiftBox is designed for families and kids with no login walls and no app downloads.</p></section>${SSR_FOOTER_NAV}</main>`,
+    };
+  }
+
+  if (pathname === '/blog') {
+    const listHtml = BLOG_ARTICLE_LIST.map(
+      (a) =>
+        `<article><h2><a href="/${a.slug}">${escapeHtml(a.h1)}</a></h2><p>${escapeHtml(a.intro)}</p></article>`
+    ).join('');
+    return {
+      title: 'ChristmasGiftBox Guides & Holiday Ideas | ChristmasGiftBox',
+      description:
+        'Explore free ChristmasGiftBox guides: how to send an online Christmas gift box for kids, virtual gift ideas, Advent calendar tips & DIY postcards.',
+      robots: 'index, follow, max-image-preview:large',
+      canonical: `${canonicalOrigin}/blog`,
+      ogTitle: 'ChristmasGiftBox Guides & Holiday Ideas | ChristmasGiftBox',
+      ogDescription:
+        'Guides and ideas for sending free online Christmas gift boxes and 24-day Advent surprises to kids.',
+      ogImage: OG_IMAGE_URL,
+      ssrBodyHtml: `<main><h1>ChristmasGiftBox Guides &amp; Holiday Ideas</h1><p>Explore free guides for sending personalized online Christmas gift boxes and 24-day Advent surprises to kids.</p>${listHtml}${SSR_FOOTER_NAV}</main>`,
+    };
+  }
+
+  const blogSlug = pathname.slice(1) as BlogSlug;
+  if (Object.prototype.hasOwnProperty.call(BLOG_ARTICLES, blogSlug)) {
+    const art = BLOG_ARTICLES[blogSlug];
+    const sectionsHtml = art.sections
+      .map((s) => {
+        const ps = s.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+        const lis = s.bullets?.length
+          ? `<ul>${s.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`
+          : '';
+        return `<section><h2>${escapeHtml(s.heading)}</h2>${ps}${lis}</section>`;
+      })
+      .join('');
+    const faqsHtml = art.faqs
+      .map((f) => `<article><h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p></article>`)
+      .join('');
+    const relatedHtml = art.relatedSlugs
+      .map((rs) => {
+        const rel = BLOG_ARTICLES[rs];
+        return `<li><a href="/${rel.slug}">${escapeHtml(rel.h1)}</a></li>`;
+      })
+      .join('');
+    return {
+      title: art.metaTitle,
+      description: art.metaDescription,
+      robots: 'index, follow, max-image-preview:large',
+      canonical: `${canonicalOrigin}/${art.slug}`,
+      ogTitle: art.metaTitle,
+      ogDescription: art.metaDescription,
+      ogImage: OG_IMAGE_URL,
+      ssrBodyHtml: `<main><h1>${escapeHtml(art.h1)}</h1><p>${escapeHtml(art.intro)}</p>${sectionsHtml}<section><h2>Frequently Asked Questions</h2>${faqsHtml}</section><section><h2>Related ChristmasGiftBox Guides</h2><ul>${relatedHtml}</ul></section><p><a href="${art.ctaTo}">${escapeHtml(art.ctaLabel)}</a></p>${SSR_FOOTER_NAV}</main>`,
     };
   }
 
