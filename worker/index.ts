@@ -672,6 +672,27 @@ function applySeoRewriter(res: Response, meta: SeoMeta): Response {
     .transform(res);
 }
 
+const KNOWN_STATIC_ROUTES = new Set([
+  '/',
+  '/christmas-countdown',
+  '/create',
+  '/calendar',
+  '/parents',
+  '/privacy',
+  '/virtual-snowglobe',
+  '/christmas-music-box',
+  '/kids-christmas-games',
+  '/blog',
+  ...Object.keys(BLOG_ARTICLES).map((s) => `/${s}`),
+]);
+
+function isKnownSpaRoute(pathname: string): boolean {
+  if (KNOWN_STATIC_ROUTES.has(pathname)) return true;
+  if (/^\/door\/([1-9]|1[0-9]|2[0-4])$/.test(pathname)) return true;
+  if (/^\/gift\/[^/]+$/.test(pathname)) return true;
+  return false;
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -682,8 +703,31 @@ export default {
       return Response.redirect(`${url.origin}${pathname.slice(0, -1)}${url.search}`, 301);
     }
 
-    // 1. Dynamic Server-Side SEO HTMLRewriter for SPA routes
+    // 1. Static assets & Dynamic Server-Side SEO HTMLRewriter for known SPA routes
     if (!pathname.startsWith('/api/')) {
+      const isStaticAsset =
+        pathname.startsWith('/assets/') ||
+        pathname.startsWith('/@') ||
+        pathname.startsWith('/src/') ||
+        pathname.startsWith('/node_modules/') ||
+        /\.[a-z0-9]+$/i.test(pathname);
+      if (isStaticAsset) {
+        return env.ASSETS.fetch(request);
+      }
+
+      if (!isKnownSpaRoute(pathname)) {
+        return new Response(
+          '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>404 Not Found | ChristmasGiftBox</title></head><body style="font-family:system-ui,sans-serif;background:#09122c;color:#fff6e5;padding:3rem;text-align:center;"><h1>404 — Page Not Found</h1><p>This ChristmasGiftBox page does not exist.</p><p><a href="/" style="color:#ffc83d;">Return Home</a></p></body></html>',
+          {
+            status: 404,
+            headers: {
+              'Content-Type': 'text/html; charset=utf-8',
+              'Cache-Control': 'no-store',
+            },
+          }
+        );
+      }
+
       const assetReq = new Request(new URL('/', url.origin), {
         method: request.method,
         headers: request.headers,

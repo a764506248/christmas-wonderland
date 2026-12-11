@@ -11,32 +11,8 @@
   },
   "assets": {
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
-    "run_worker_first": [
-      "/",
-      "/christmas-countdown",
-      "/christmas-countdown/*",
-      "/create",
-      "/create/*",
-      "/calendar",
-      "/calendar/*",
-      "/door/*",
-      "/parents",
-      "/parents/*",
-      "/privacy",
-      "/privacy/*",
-      "/virtual-snowglobe",
-      "/christmas-music-box",
-      "/kids-christmas-games",
-      "/blog",
-      "/christmas-gift-box-for-kids-online",
-      "/virtual-christmas-gift-box-ideas",
-      "/free-online-christmas-gift-box-no-signup",
-      "/christmas-gift-box-advent-calendar-guide",
-      "/diy-digital-christmas-gift-box-with-postcard",
-      "/gift/*",
-      "/api/*"
-    ]
+    "not_found_handling": "none",
+    "run_worker_first": true
   },
   "d1_databases": [
     {

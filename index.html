@@ -76,11 +76,33 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "https://christmasgiftbox.org/#organization",
+            "name": "ChristmasGiftBox",
+            "url": "https://christmasgiftbox.org/",
+            "logo": "https://christmasgiftbox.org/hero-north-pole.png"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://christmasgiftbox.org/#website",
+            "name": "ChristmasGiftBox",
+            "url": "https://christmasgiftbox.org/",
+            "publisher": {
+              "@id": "https://christmasgiftbox.org/#organization"
+            }
+          },
+          {
             "@type": "WebApplication",
             "name": "ChristmasGiftBox — Christmas Countdown & 24-Day Virtual Advent Calendar",
+            "url": "https://christmasgiftbox.org/",
             "applicationCategory": "GameApplication",
             "operatingSystem": "Web Browser",
             "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
             "audience": {
               "@type": "PeopleAudience",
               "suggestedMinAge": 3,

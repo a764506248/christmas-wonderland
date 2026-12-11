@@ -148,9 +148,15 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
 
     const homeHtml = await (await request.get('/')).text();
     expect(homeHtml).toContain('<title>Christmas Countdown &amp; 24-Day Advent | ChristmasGiftBox</title>');
+    expect(homeHtml).toContain('"@type": "Organization"');
+    expect(homeHtml).toContain('"@type": "WebSite"');
+    expect(homeHtml).toContain('"@type": "Offer"');
     expect(homeHtml).toContain('https://christmasgiftbox.org/hero-north-pole.png');
     expect(homeHtml).toContain('/door/24');
     expect(homeHtml.toLowerCase()).not.toContain('ad-free');
+
+    const missingRes = await request.get('/non-existent-seo-check-404');
+    expect(missingRes.status()).toBe(404);
 
     const createHtml = await (await request.get('/create')).text();
     expect(createHtml).toContain('Send a Free Online Christmas Gift Box | ChristmasGiftBox');
