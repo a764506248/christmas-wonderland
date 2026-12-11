@@ -1,5 +1,5 @@
 export interface SeoLandingConfig {
-  slug: 'virtual-snowglobe' | 'christmas-music-box' | 'kids-christmas-games';
+  slug: 'virtual-snowglobe' | 'christmas-music-box' | 'kids-christmas-games' | 'friends-advent-calendar';
   pill: string;
   h1: string;
   lead: string;
@@ -127,6 +127,43 @@ export const SEO_LANDING_PAGES: Record<SeoLandingConfig['slug'], SeoLandingConfi
       {
         heading: 'Turn Holiday Games Into a Shareable Gift',
         text: 'Instead of a plain text message, pack these interactive toys into a custom gift link with the child’s name and let family members leave cheer notes on their page.',
+      },
+    ],
+  },
+  'friends-advent-calendar': {
+    slug: 'friends-advent-calendar',
+    pill: 'CHRISTMASGIFTBOX FRIENDS EDITION',
+    h1: 'FRIENDS ADVENT CALENDAR ONLINE — CHRISTMASGIFTBOX',
+    lead: 'Create a free friends advent calendar & personalized ChristmasGiftBox link—unwrap 24 illustrated doors together, leave cheer notes, and play festive web toys.',
+    primaryCtaLabel: 'OPEN 24-DAY ADVENT CHALET',
+    primaryCtaTo: '/calendar',
+    secondaryCtaLabel: 'CREATE SHAREABLE GIFT LINK',
+    secondaryCtaTo: '/create',
+    highlights: [
+      {
+        emoji: '🎁',
+        title: 'Share One Link With Friends',
+        body: 'Generate a private ChristmasGiftBox link in seconds and send it in group chats or family texts.',
+      },
+      {
+        emoji: '💌',
+        title: 'Group Cheer & Wishes',
+        body: 'Friends and relatives can post holiday notes inside the gift room while everyone counts down to Dec 25.',
+      },
+      {
+        emoji: '✨',
+        title: '24 Interactive Doors',
+        body: 'Unlock daily keepsakes, blizzard mode, aurora skies, and fireworks—100% free with no app.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'How to Share a Friends Advent Calendar on ChristmasGiftBox',
+        text: 'Pick a chalet theme on the home page or open the Gift Builder, pack up to 3 playable toys, and copy your JOLLY-XXXXX link. Friends can open daily doors or add cheer cards on your page.',
+      },
+      {
+        heading: 'Why Online Friends Advent Calendars Are Trending',
+        text: 'Even when friends and family live miles apart, a shared virtual Advent calendar gives everyone a fun daily reason to check in, play Christmas music, and celebrate December together.',
       },
     ],
   },

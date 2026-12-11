@@ -58,6 +58,12 @@ export const router = createRouter({
       props: { slug: 'kids-christmas-games' },
     },
     {
+      path: '/friends-advent-calendar',
+      name: 'friends-advent-calendar',
+      component: SeoLandingPage,
+      props: { slug: 'friends-advent-calendar' },
+    },
+    {
       path: '/blog',
       name: 'blog',
       component: BlogIndexPage,

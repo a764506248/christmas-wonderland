@@ -32,6 +32,7 @@ function scrollToTop() {
           <RouterLink to="/virtual-snowglobe">Virtual Snowglobe</RouterLink>
           <RouterLink to="/christmas-music-box">Christmas Music Box</RouterLink>
           <RouterLink to="/kids-christmas-games">Kids Christmas Games</RouterLink>
+          <RouterLink to="/friends-advent-calendar">Friends Advent Calendar</RouterLink>
           <RouterLink to="/blog">Holiday Guides</RouterLink>
           <RouterLink to="/door/1">Day 1</RouterLink>
           <RouterLink to="/door/9">Day 9</RouterLink>

@@ -5,6 +5,12 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
     await context.route('https://pagead2.googlesyndication.com/**', (route) =>
       route.fulfill({ status: 200, contentType: 'application/javascript', body: '' })
     );
+    await context.route('https://fonts.googleapis.com/**', (route) =>
+      route.fulfill({ status: 200, contentType: 'text/css', body: '' })
+    );
+    await context.route('https://fonts.gstatic.com/**', (route) =>
+      route.fulfill({ status: 200, contentType: 'font/woff2', body: '' })
+    );
   });
 
   test('home loads with no console errors', async ({ page }) => {
@@ -181,6 +187,11 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
     const gamesHtml = await (await request.get('/kids-christmas-games')).text();
     expect(gamesHtml).toContain('Free Kids Christmas Games | ChristmasGiftBox');
     expect(gamesHtml).toContain('index, follow');
+
+    const friendsHtml = await (await request.get('/friends-advent-calendar')).text();
+    expect(friendsHtml).toContain('Friends Advent Calendar Online | ChristmasGiftBox');
+    expect(friendsHtml).toContain('index, follow');
+    expect(sitemap).toContain('https://christmasgiftbox.org/friends-advent-calendar');
 
     const blogHtml = await (await request.get('/blog')).text();
     expect(blogHtml).toContain('ChristmasGiftBox Guides &amp; Holiday Ideas | ChristmasGiftBox');

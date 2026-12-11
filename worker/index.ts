@@ -278,6 +278,7 @@ const SSR_FOOTER_NAV = `
     <a href="/virtual-snowglobe">Virtual Snowglobe</a> |
     <a href="/christmas-music-box">Christmas Music Box</a> |
     <a href="/kids-christmas-games">Kids Christmas Games</a> |
+    <a href="/friends-advent-calendar">Friends Advent Calendar</a> |
     <a href="/blog">Holiday Guides</a>
   </nav>
 `;
@@ -489,6 +490,21 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
     };
   }
 
+  if (pathname === '/friends-advent-calendar') {
+    return {
+      title: 'Friends Advent Calendar Online | ChristmasGiftBox',
+      description:
+        'Create a free friends advent calendar & personalized ChristmasGiftBox link—unwrap 24 illustrated doors together, leave cheer notes & play festive web toys.',
+      robots: 'index, follow, max-image-preview:large',
+      canonical: `${canonicalOrigin}/friends-advent-calendar`,
+      ogTitle: 'Friends Advent Calendar Online | ChristmasGiftBox',
+      ogDescription:
+        'Share a free 24-day friends advent calendar and interactive ChristmasGiftBox link with friends and family.',
+      ogImage: OG_IMAGE_URL,
+      ssrBodyHtml: `<main><h1>Friends Advent Calendar Online — ChristmasGiftBox</h1><p>Create a free friends advent calendar and personalized ChristmasGiftBox link—unwrap 24 illustrated doors together, leave cheer notes, and play festive web toys.</p><section><h2>How to Share a Friends Advent Calendar on ChristmasGiftBox</h2><p>Pick a chalet theme, pack up to 3 playable toys, and copy your JOLLY-XXXXX link so friends can open daily doors and add cheer notes.</p></section>${SSR_FOOTER_NAV}</main>`,
+    };
+  }
+
   if (pathname === '/blog') {
     const listHtml = BLOG_ARTICLE_LIST.map(
       (a) =>
@@ -682,6 +698,7 @@ const KNOWN_STATIC_ROUTES = new Set([
   '/virtual-snowglobe',
   '/christmas-music-box',
   '/kids-christmas-games',
+  '/friends-advent-calendar',
   '/blog',
   ...Object.keys(BLOG_ARTICLES).map((s) => `/${s}`),
 ]);
