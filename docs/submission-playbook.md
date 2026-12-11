@@ -56,6 +56,7 @@
 | HighRankDirectory | `https://www.highrankdirectory.com/submit.php` | CAPTCHA 字段 | 免费档审核 2–3 月 | ⏭️ 跳过 | 不绕验证码 |
 | BotW / idmoz / DirJournal / OpenDirectoryProject | — | — | — | ⏭️ 跳过 | 403 / 429 / 404 |
 | SoMuch / Pegasus | — | — | — | ⏭️ 跳过 | 表单无可用字段 |
+| **MCBBS 纪念版** | `https://www.mcbbs.co/portal.php` | 注册安全问答（secqaa）+ 邮箱验证 | 免费 | ⛔ **ineligible** | 见下节「需注册账号型站点」判定 |
 
 ---
 
@@ -80,6 +81,28 @@ curl -X POST https://promoteindex.com/api/v1/projects \
 
 ### C. 有验证码 / 需登录型
 - Turnstile / reCAPTCHA / CAPTCHA 字段 / Google 登录 → 一律跳过或转人工，**不绕过**。
+
+### 需注册账号型站点的判定（新增）
+
+用户给过一条线索：`游戏：rd 39 https://www.mcbbs.co/portal.php 注册就可以发送`。
+实测（2026-12-11 16:56）与判定：
+
+| 检查项 | 实测结果 |
+|---|---|
+| 站点 | Discuz! X3.5，`MCBBS纪念版 - Minecraft(我的世界)中文社区`，门户/论坛/注册页均 200 |
+| robots.txt | 有 `Disallow: /*?mod=misc*`、`/*?mod=attachment*`、`/*mobile=yes*` 及大量路径限制，**没有 `Disallow: /*`**（不是全站禁抓） |
+| 注册表单 | 必填 Email（字段名随机化 `YYVwOY`）、`agreebbrule` 条款勾选、`formhash`；页面明示「注册需要验证邮箱，请务必填写正确的邮箱，提交后请及时查收邮件」 |
+| 注册安全问答 | `updatesecqaa('qSkIUoFu', ...)` 动态加载，接口 `/misc.php?mod=secqaa` 直接请求返回 `Access Denied` —— **属于需人工回答的验证问答** |
+| 发帖权限 | 未登录不可发帖；论坛有「广告（整活）」等板块，Discuz 社区普遍对新账号/外链有审核与权限门槛 |
+
+**判定 `ineligible`，本轮不投**，四条理由：
+
+1. **触发「不绕验证码」边界**：注册要邮箱激活 + 安全问答，都是需要真人接管的验证环节。按 `docs/backlink-plan.md` 的授权矩阵，CAPTCHA 与邮箱验证应排成人工队列，不代为绕过。
+2. **受众完全错配**：中文 Minecraft 游戏论坛 vs 本站面向美国家庭/儿童的圣诞礼物盒，与「AI/Agent 工程岗」无关、与节日亲子站也无关。命中 `backlink-plan.md` 第一节「渠道错配」的排除项。
+3. **不是导航/目录站**：这是论坛发帖，不是可索引的 listing 页；链接大概率 `nofollow` + 需版主审核，外链价值与「获取 Google SEO 流量的导航站」目标不符。
+4. **该域名是纪念版/镜像站性质**，不是原 MCBBS 主域，权重与收录存疑。
+
+**如果以后仍要投这类站**，需用户先明确授权并提供：可用的注册邮箱（能收激活邮件，站点隐私页的 QQ 邮箱不等于可用注册邮箱）、注册账号名、以及人工回答安全问答/验证码；且只能发与板块主题真实相关的回复，不能发纯外链广告。在此之前一律记为 `ineligible`。
 
 ---
 
