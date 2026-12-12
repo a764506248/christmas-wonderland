@@ -99,6 +99,36 @@ export const router = createRouter({
       props: { slug: 'diy-digital-christmas-gift-box-with-postcard' },
     },
     {
+      path: '/non-chocolate-advent-calendar-for-kids',
+      name: 'blog-non-chocolate-advent',
+      component: BlogArticlePage,
+      props: { slug: 'non-chocolate-advent-calendar-for-kids' },
+    },
+    {
+      path: '/christmas-gifts-for-grandchildren-far-away',
+      name: 'blog-grandchildren-far-away',
+      component: BlogArticlePage,
+      props: { slug: 'christmas-gifts-for-grandchildren-far-away' },
+    },
+    {
+      path: '/last-minute-christmas-gifts-for-kids',
+      name: 'blog-last-minute-gifts',
+      component: BlogArticlePage,
+      props: { slug: 'last-minute-christmas-gifts-for-kids' },
+    },
+    {
+      path: '/christmas-gifts-for-nieces-and-nephews',
+      name: 'blog-nieces-nephews',
+      component: BlogArticlePage,
+      props: { slug: 'christmas-gifts-for-nieces-and-nephews' },
+    },
+    {
+      path: '/classroom-christmas-countdown-activities',
+      name: 'blog-classroom-countdown',
+      component: BlogArticlePage,
+      props: { slug: 'classroom-christmas-countdown-activities' },
+    },
+    {
       path: '/door/:day',
       name: 'door-detail',
       component: DoorDetailPage,

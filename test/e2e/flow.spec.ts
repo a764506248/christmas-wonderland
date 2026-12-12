@@ -203,6 +203,11 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
       'free-online-christmas-gift-box-no-signup',
       'christmas-gift-box-advent-calendar-guide',
       'diy-digital-christmas-gift-box-with-postcard',
+      'non-chocolate-advent-calendar-for-kids',
+      'christmas-gifts-for-grandchildren-far-away',
+      'last-minute-christmas-gifts-for-kids',
+      'christmas-gifts-for-nieces-and-nephews',
+      'classroom-christmas-countdown-activities',
     ];
     for (const slug of articleSlugs) {
       expect(sitemap).toContain(`https://christmasgiftbox.org/${slug}`);
