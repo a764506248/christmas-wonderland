@@ -6,8 +6,13 @@ const props = defineProps<{
   adSlot?: string;
 }>();
 
-const adClient = import.meta.env.VITE_ADSENSE_CLIENT as string | undefined;
-const resolvedSlot = props.adSlot || (import.meta.env.VITE_ADSENSE_SLOT_TOP as string | undefined) || '';
+const DEFAULT_AD_CLIENT = 'ca-pub-7364989598245798';
+const DEFAULT_AD_SLOT = '3524709702';
+
+const adClient =
+  (import.meta.env.VITE_ADSENSE_CLIENT as string | undefined) || DEFAULT_AD_CLIENT;
+const resolvedSlot =
+  props.adSlot || (import.meta.env.VITE_ADSENSE_SLOT_TOP as string | undefined) || DEFAULT_AD_SLOT;
 const isConfigured = Boolean(adClient && adClient.startsWith('ca-pub-') && resolvedSlot);
 const adContainerRef = ref<HTMLElement | null>(null);
 

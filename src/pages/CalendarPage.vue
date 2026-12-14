@@ -15,7 +15,8 @@ const emit = defineEmits<{
 }>();
 
 const { caughtGifts } = useCelebration();
-const bottomAdSlot = (import.meta.env.VITE_ADSENSE_SLOT_BOTTOM as string | undefined) || '';
+const bottomAdSlot =
+  (import.meta.env.VITE_ADSENSE_SLOT_BOTTOM as string | undefined) || '3524709702';
 </script>
 
 <template>

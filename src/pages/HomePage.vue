@@ -31,7 +31,8 @@ const quickGiftUrl = ref('');
 const quickCopied = ref(false);
 
 const codeInput = ref('');
-const topAdSlot = (import.meta.env.VITE_ADSENSE_SLOT_TOP as string | undefined) || '';
+const topAdSlot =
+  (import.meta.env.VITE_ADSENSE_SLOT_TOP as string | undefined) || '3524709702';
 
 async function handleQuickCreate(e: Event) {
   quickCreating.value = true;
