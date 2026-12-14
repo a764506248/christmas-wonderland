@@ -1,4 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router';
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
+import { BLOG_ARTICLE_LIST } from './data/blogArticles';
 import HomePage from './pages/HomePage.vue';
 import CreateGiftPage from './pages/CreateGiftPage.vue';
 import GiftRoomPage from './pages/GiftRoomPage.vue';
@@ -68,66 +69,14 @@ export const router = createRouter({
       name: 'blog',
       component: BlogIndexPage,
     },
-    {
-      path: '/christmas-gift-box-for-kids-online',
-      name: 'blog-kids-online',
-      component: BlogArticlePage,
-      props: { slug: 'christmas-gift-box-for-kids-online' },
-    },
-    {
-      path: '/virtual-christmas-gift-box-ideas',
-      name: 'blog-virtual-ideas',
-      component: BlogArticlePage,
-      props: { slug: 'virtual-christmas-gift-box-ideas' },
-    },
-    {
-      path: '/free-online-christmas-gift-box-no-signup',
-      name: 'blog-no-signup',
-      component: BlogArticlePage,
-      props: { slug: 'free-online-christmas-gift-box-no-signup' },
-    },
-    {
-      path: '/christmas-gift-box-advent-calendar-guide',
-      name: 'blog-advent-guide',
-      component: BlogArticlePage,
-      props: { slug: 'christmas-gift-box-advent-calendar-guide' },
-    },
-    {
-      path: '/diy-digital-christmas-gift-box-with-postcard',
-      name: 'blog-diy-postcard',
-      component: BlogArticlePage,
-      props: { slug: 'diy-digital-christmas-gift-box-with-postcard' },
-    },
-    {
-      path: '/non-chocolate-advent-calendar-for-kids',
-      name: 'blog-non-chocolate-advent',
-      component: BlogArticlePage,
-      props: { slug: 'non-chocolate-advent-calendar-for-kids' },
-    },
-    {
-      path: '/christmas-gifts-for-grandchildren-far-away',
-      name: 'blog-grandchildren-far-away',
-      component: BlogArticlePage,
-      props: { slug: 'christmas-gifts-for-grandchildren-far-away' },
-    },
-    {
-      path: '/last-minute-christmas-gifts-for-kids',
-      name: 'blog-last-minute-gifts',
-      component: BlogArticlePage,
-      props: { slug: 'last-minute-christmas-gifts-for-kids' },
-    },
-    {
-      path: '/christmas-gifts-for-nieces-and-nephews',
-      name: 'blog-nieces-nephews',
-      component: BlogArticlePage,
-      props: { slug: 'christmas-gifts-for-nieces-and-nephews' },
-    },
-    {
-      path: '/classroom-christmas-countdown-activities',
-      name: 'blog-classroom-countdown',
-      component: BlogArticlePage,
-      props: { slug: 'classroom-christmas-countdown-activities' },
-    },
+    ...BLOG_ARTICLE_LIST.map(
+      (article): RouteRecordRaw => ({
+        path: `/${article.slug}`,
+        name: `blog-${article.slug}`,
+        component: BlogArticlePage,
+        props: { slug: article.slug },
+      }),
+    ),
     {
       path: '/door/:day',
       name: 'door-detail',

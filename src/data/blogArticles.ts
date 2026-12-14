@@ -8,7 +8,17 @@ export type BlogSlug =
   | 'christmas-gifts-for-grandchildren-far-away'
   | 'last-minute-christmas-gifts-for-kids'
   | 'christmas-gifts-for-nieces-and-nephews'
-  | 'classroom-christmas-countdown-activities';
+  | 'classroom-christmas-countdown-activities'
+  | 'free-friends-advent-calendar-no-signup'
+  | 'friends-advent-calendar-group-chat'
+  | 'advent-calendar-for-friends-long-distance'
+  | 'adventwithfriends-alternative'
+  | 'how-to-make-friends-advent-calendar-online'
+  | 'friends-advent-calendar-with-notes'
+  | 'adventwithfriends-free-online-calendar'
+  | 'friends-advent-calendar-ideas'
+  | 'virtual-advent-calendar-with-friends'
+  | 'adventwithfriends-no-signup-calendar';
 
 export interface BlogSection {
   heading: string;
@@ -711,6 +721,792 @@ export const BLOG_ARTICLES: Record<BlogSlug, BlogArticle> = {
     ctaLabel: 'OPEN THE CHALET ON YOUR BOARD',
     ctaTo: '/calendar',
     relatedSlugs: ['non-chocolate-advent-calendar-for-kids', 'christmas-gift-box-advent-calendar-guide'],
+  },
+  'free-friends-advent-calendar-no-signup': {
+    slug: 'free-friends-advent-calendar-no-signup',
+    metaTitle: 'Free Friends Advent Calendar, No Sign-Up | ChristmasGiftBox',
+    metaDescription:
+      'A free friends advent calendar with no sign-up, no email and no app. Open 24 illustrated doors, leave notes and share one link with your group.',
+    h1: 'Free Friends Advent Calendar With No Sign-Up',
+    keywordBadge: 'NO ACCOUNT NEEDED',
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro:
+      'Most people looking for a free friends advent calendar with no sign-up are not trying to avoid one more password. They are trying to get a link into a group chat before December starts, without making six people create accounts first. This guide covers what a no-account calendar can and cannot do, and how to get one running in about a minute.',
+    sections: [
+      {
+        heading: 'Why the sign-up step kills most calendars',
+        paragraphs: [
+          'A friends calendar only works if everyone joins. Every extra field between a friend and a door is a place where the group loses someone — usually the person you most wanted to hear from. Accounts also mean a reset email, a password to remember, and a profile nobody wanted for a December tradition.',
+          'The alternative is a calendar that runs on a shared link. One person creates it, everyone else opens the same address, and there is nothing to install. The trade-off is real: a link-based calendar has less structure than an account-based one, so you cannot quietly edit what somebody else wrote a week later.',
+        ],
+      },
+      {
+        heading: 'What you can actually do without an account',
+        paragraphs: [
+          'ChristmasGiftBox keeps the public calendar completely open. The 24 doors, the illustrated keepsakes and the daily effects all work for an anonymous visitor. Inside a gift room, relatives can leave short cheer notes for the child who receives it, again without logging in.',
+          'What you give up is persistence across devices for the organizer. Bookmark the link you create and keep it somewhere you will find it again; there is no account page that will list it for you later.',
+        ],
+        bullets: [
+          'Open any of the 24 doors for the current date, or preview all 24',
+          'Add a cheer note to a private gift room with no login',
+          'Use the countdown and the mini games on the same site',
+          'Share by link, or by the short JOLLY-XXXXX code',
+          'No email address is collected anywhere in the public flow',
+        ],
+      },
+      {
+        heading: 'Start a calendar in four steps',
+        paragraphs: ['This is the whole setup. It works the same on a phone, tablet, or laptop.'],
+        bullets: [
+          '1. Open the friends advent calendar page and choose a chalet style.',
+          '2. Pack up to three playable toys — the snowglobe, music box, fireworks cannon, or talking bear.',
+          '3. Copy the JOLLY-XXXXX link or download the gift ticket.',
+          '4. Paste it into the group chat once, and let people add their notes.',
+        ],
+      },
+      {
+        heading: 'The privacy detail most calendars skip',
+        paragraphs: [
+          'A friends calendar is a small, private collection of messages. That is exactly the kind of content that should not show up in a search result. ChristmasGiftBox marks personal gift rooms with noindex, nofollow, so a note written for one child does not become a public page.',
+          'The site is supported by non-personalized advertising, and the Parents Guide and Privacy Policy spell out what is and is not stored. Read those two pages before you hand any calendar to a group that includes children.',
+        ],
+      },
+      {
+        heading: 'When a no-sign-up calendar is the wrong choice',
+        paragraphs: [
+          'If you need to moderate contributions, edit other people’s notes, or keep a private member list, an account-based tool will serve you better. A link calendar assumes everyone who has the link is welcome.',
+          'It is also a poor fit for anything with real money or sensitive information behind a door. Keep those in a channel you control.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is a friends advent calendar really free with no sign-up?',
+        answer:
+          'On ChristmasGiftBox, yes. The 24 doors, the keepsakes, and the gift-room notes are all free and need no account, email address, or app download. The site carries non-personalized ads to stay free.',
+      },
+      {
+        question: 'Can friends add notes without creating an account?',
+        answer:
+          'They can. Anyone with the gift link can write a short cheer note in the room. Personal gift rooms are set to noindex, so those notes are not intended for search engines.',
+      },
+      {
+        question: 'What happens if I lose the link?',
+        answer:
+          'Without an account there is no recovery page, so treat the link like an invitation. Save it in your notes or messages when you create it, because the same calendar cannot be looked up later by name.',
+      },
+    ],
+    ctaLabel: 'OPEN THE FRIENDS CALENDAR',
+    ctaTo: '/friends-advent-calendar',
+    relatedSlugs: [
+      'friends-advent-calendar-group-chat',
+      'adventwithfriends-no-signup-calendar',
+      'free-online-christmas-gift-box-no-signup',
+    ],
+  },
+  'friends-advent-calendar-group-chat': {
+    slug: 'friends-advent-calendar-group-chat',
+    metaTitle: 'Friends Advent Calendar for Group Chats | ChristmasGiftBox',
+    metaDescription:
+      'Run a friends advent calendar in a group chat with one link and 24 doors. No accounts, no downloads — instructions, note ideas and the pitfalls to avoid.',
+    h1: 'Friends Advent Calendar for a Group Chat: One Link, 24 Doors',
+    keywordBadge: 'GROUP CHAT PLAYBOOK',
+    readTime: '6 min read',
+    updatedAt: '2026-12-14',
+    intro:
+      'A friends advent calendar lives or dies in the group chat. The tool matters less than whether anyone actually opens the link, picks a door, and writes something worth reading on December 17th. Here is a practical way to run one without turning it into another chore.',
+    sections: [
+      {
+        heading: 'Send one link, not twelve instructions',
+        paragraphs: [
+          'The first message sets the tone. Keep it short: what the calendar is, what you want people to add, and when to do it. A wall of rules in a family chat gets ignored, and a link with no context gets lost between two other conversations.',
+          'Give people a reason to open it immediately. On ChristmasGiftBox the link opens a room with playable toys and a 24-day chalet, so the first click is a small treat rather than a form to fill in.',
+        ],
+        bullets: [
+          'One message, one link, one deadline',
+          'Say what kind of note you would like — a memory, a thank-you, a joke',
+          'Tell people they can open without installing anything',
+          'Pin the message if the chat supports it',
+        ],
+      },
+      {
+        heading: 'What to write behind each door',
+        paragraphs: [
+          'The blank page is the real barrier. A useful nudge is to assign themes loosely rather than assign days strictly: the early doors can be small and silly, the middle ones can be a shared memory, and the last few can carry the warmer messages.',
+          'Short notes beat long ones in a group setting. A few honest lines read better than a paragraph that was clearly drafted and edited twice.',
+        ],
+        bullets: [
+          'Days 1–8: a small joke, a nickname, an in-group reference',
+          'Days 9–16: a memory from the year that only this group shares',
+          'Days 17–23: a thank-you or something you appreciate about the person',
+          'Day 24: one sentence they will want to keep',
+        ],
+      },
+      {
+        heading: 'Keep the group from collapsing on day three',
+        paragraphs: [
+          'Most shared calendars are enthusiastic on December 1st and quiet by the 5th. A gentle mid-month nudge in the chat works better than a reminder sent every morning. One message on the 10th and one on the 20th is usually enough.',
+          'It also helps to say up front that filling all 24 doors is not the goal. A calendar with nine real notes is a better experience than one where someone rushed twenty-four blank ones.',
+        ],
+      },
+      {
+        heading: 'Practical rules for a mixed-age chat',
+        paragraphs: [
+          'If children are in the group, keep the interior of each door suitable for them and avoid anything you would not want read aloud at the breakfast table. Personal gift rooms are private by design and carry noindex, which keeps them out of search results, but they are still visible to anyone holding the link.',
+          'That last point is the one people forget: treat the link like a key. Share it with the group you intend, not in a public story or a forwards chain.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can everyone in the group add notes without an account?',
+        answer:
+          'Yes. Send the gift link to the chat and anyone who opens it can leave a short cheer note. No login, email, or app download is required for participants.',
+      },
+      {
+        question: 'How do I remind people without nagging?',
+        answer:
+          'Two messages are enough: one around December 10th and one around the 20th. Keep each one short and link back to the same calendar rather than reposting instructions.',
+      },
+      {
+        question: 'Is the calendar visible to search engines?',
+        answer:
+          'Personal gift rooms are set to noindex, nofollow for privacy. The public guide pages are indexable, but the notes inside a private room are not meant to be searchable.',
+      },
+    ],
+    ctaLabel: 'CREATE THE CALENDAR LINK',
+    ctaTo: '/friends-advent-calendar',
+    relatedSlugs: [
+      'friends-advent-calendar-with-notes',
+      'friends-advent-calendar-ideas',
+      'virtual-advent-calendar-with-friends',
+    ],
+  },
+  'advent-calendar-for-friends-long-distance': {
+    slug: 'advent-calendar-for-friends-long-distance',
+    metaTitle: 'Advent Calendar for Long-Distance Friends | ChristmasGiftBox',
+    metaDescription:
+      'An advent calendar for long-distance friends that needs no shipping and no sign-up. Ideas for time zones, notes and small surprises that survive the month.',
+    h1: 'Advent Calendar for Long-Distance Friends',
+    keywordBadge: 'FAR APART, STILL TOGETHER',
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro:
+      'An advent calendar for long-distance friends solves a specific problem: everyone wants to share the countdown, but nobody can put a chocolate in a mailbox twelve times. A link-based calendar removes the shipping entirely and gives the group something to open at the same time of day, wherever they are.',
+    sections: [
+      {
+        heading: 'What distance actually changes',
+        paragraphs: [
+          'A physical calendar arrives once and then sits in one place. A remote one has to be opened deliberately, every day, by someone who is not in the room. That means the ritual has to be short enough to fit into an ordinary morning and obvious enough that nobody needs instructions on day eleven.',
+          'It also means the contents need to travel well. A printed note or a small object works in a box; across time zones, a short message, a song link, or a playable web toy travels better.',
+        ],
+      },
+      {
+        heading: 'Run it across time zones without confusion',
+        paragraphs: [
+          'The simplest rule is to let each door open on the recipient’s local date and let people write whenever they like. Trying to synchronize an exact hour across six cities adds a scheduling problem to a holiday tradition.',
+          'If the group spans a large distance, say so in the first message: “open your door whenever your morning starts.” Nobody then feels they missed the moment.',
+        ],
+        bullets: [
+          'Agree on local dates rather than a shared opening hour',
+          'Allow notes to be added on any day, including after the fact',
+          'Keep the first message short enough to read on a phone',
+          'Use one link for the whole month — do not repost new ones',
+        ],
+      },
+      {
+        heading: 'Ideas that do not need a courier',
+        paragraphs: [
+          'ChristmasGiftBox lets the organizer pack a room with up to three playable web toys — a crystal snowglobe, a three-song music box, a fireworks cannon, or a talking bear — and then hand over one private link. The recipient gets something to interact with, not just a text message.',
+          'For the doors themselves, mix short forms: a voice-note-style sentence, a photo of something from your own December, a recommendation for a film, or a line from a song. Specific beats sentimental; “remember the train station in 2019” lands better than “miss you loads.”',
+        ],
+      },
+      {
+        heading: 'What the calendar cannot replace',
+        paragraphs: [
+          'It will not replace a physical gift, and pretending otherwise usually disappoints both sides. It works best as the thing that keeps the group in contact through the month, with the real present arriving separately.',
+          'For families, the same pattern holds: a virtual door in the evening and a physical present under the tree are complementary, not competing.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Do all friends need to be in the same country?',
+        answer:
+          'No. The calendar is a web link, so the only shared requirement is an internet connection and a browser. People can open their door on their own local date.',
+      },
+      {
+        question: 'Does it cost anything to send across borders?',
+        answer:
+          'A link-based calendar has no shipping cost and no per-person fee on ChristmasGiftBox. The site is free to use and supported by non-personalized advertising.',
+      },
+      {
+        question: 'Can several people contribute to one calendar?',
+        answer:
+          'Yes. Share the same private link with the group and each person can add a short note. Keep the link within the group, since anyone holding it can open the room.',
+      },
+    ],
+    ctaLabel: 'SEND A CALENDAR LINK',
+    ctaTo: '/friends-advent-calendar',
+    relatedSlugs: [
+      'christmas-gifts-for-grandchildren-far-away',
+      'friends-advent-calendar-group-chat',
+      'virtual-advent-calendar-with-friends',
+    ],
+  },
+  'adventwithfriends-alternative': {
+    slug: 'adventwithfriends-alternative',
+    metaTitle: 'AdventWithFriends Alternative | ChristmasGiftBox',
+    metaDescription:
+      'Looking for an AdventWithFriends alternative? Compare what matters in a shared advent calendar — sign-up, link sharing, notes, privacy — and try a free option.',
+    h1: 'Looking for an AdventWithFriends Alternative?',
+    keywordBadge: 'HOW TO CHOOSE',
+    readTime: '6 min read',
+    updatedAt: '2026-12-14',
+    intro:
+      'If you searched for AdventWithFriends and ended up here, this is not that product. ChristmasGiftBox is an independent, free holiday site. This page is a straightforward guide to what to check when you are comparing shared advent calendar tools, and what our own calendar does differently.',
+    sections: [
+      {
+        heading: 'Why people look for another option',
+        paragraphs: [
+          'The usual reasons are practical rather than dramatic: a friend group wants a different style of door, someone hit a sign-up wall, a calendar filled with letters when the group wanted small games, or a participant wanted something that works on a school laptop.',
+          'There is no single best calendar. The right one is the one your group will actually open on the 14th of December, when the novelty has worn off.',
+        ],
+      },
+      {
+        heading: 'Five things worth comparing',
+        paragraphs: [
+          'Ignore the marketing copy and test these five points with the device your friends will really use. Most disappointments trace back to one of them.',
+        ],
+        bullets: [
+          'Does a participant need an account, email address, or app?',
+          'Can one link be shared in a group chat without re-inviting people?',
+          'What can go behind a door — text only, or images and playable items?',
+          'Are private notes excluded from search engines?',
+          'What happens after December 24th — can anything be saved or printed?',
+        ],
+      },
+      {
+        heading: 'What ChristmasGiftBox offers instead',
+        paragraphs: [
+          'Our friends calendar is a free, no-account page with 24 illustrated doors. Alongside it, an organizer can build a private gift room with up to three playable web toys and a short note area, then share one JOLLY-XXXXX link. There is nothing to download and no email address to provide.',
+          'Personal gift rooms are marked noindex, nofollow, and the site is supported by non-personalized advertising. The Parents Guide and Privacy Policy describe exactly what is stored before you share anything with a group that includes children.',
+        ],
+        bullets: [
+          'Free, no sign-up, no app to install',
+          '24 doors with illustrations and short North Pole stories',
+          'Playable toys inside a private gift room',
+          'Works on phones, tablets and desktop browsers',
+        ],
+      },
+      {
+        heading: 'Where this option falls short',
+        paragraphs: [
+          'Without accounts there is no member list, no moderation panel, and no way to recover a lost calendar by logging in. If your group wants to edit each other’s contributions or keep a permanent private archive, a different tool may fit better.',
+          'The toys are deliberately small. This is a countdown ritual, not a replacement for a physical present or a long letter-writing project.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is ChristmasGiftBox the same as AdventWithFriends?',
+        answer:
+          'No. They are separate sites. If you came here looking for that specific product, this page is a general comparison guide and an alternative you can try; it is not their official page.',
+      },
+      {
+        question: 'Does the alternative require an account?',
+        answer:
+          'No. The public calendar, the 24 doors, and the cheer notes inside a gift room all work without an account, email address, or app download.',
+      },
+      {
+        question: 'Can I try it without committing the whole month?',
+        answer:
+          'Yes. Open the calendar and the demo gift room first. Nothing needs to be created before you decide whether the style fits your group.',
+      },
+    ],
+    ctaLabel: 'TRY THE FREE CALENDAR',
+    ctaTo: '/friends-advent-calendar',
+    relatedSlugs: [
+      'adventwithfriends-free-online-calendar',
+      'adventwithfriends-no-signup-calendar',
+      'friends-advent-calendar-ideas',
+    ],
+  },
+  'how-to-make-friends-advent-calendar-online': {
+    slug: 'how-to-make-friends-advent-calendar-online',
+    metaTitle: 'Make a Friends Advent Calendar Online (Free) | ChristmasGiftBox',
+    metaDescription:
+      'How to make a friends advent calendar online in six steps — choose a format, fill 24 doors, share one link and keep the group coming back all month.',
+    h1: 'How to Make a Friends Advent Calendar Online (Free)',
+    keywordBadge: 'SIX-STEP SETUP',
+    readTime: '7 min read',
+    updatedAt: '2026-12-14',
+    intro:
+      'Making a friends advent calendar online is less about technology and more about deciding what the group will find behind each door. This walkthrough covers the six steps that matter, from choosing a format to keeping people engaged after the first week.',
+    sections: [
+      {
+        heading: 'Step 1: choose what a “door” contains',
+        paragraphs: [
+          'Before picking a site, decide whether your doors hold words, small surprises, or activities. A notes-only calendar is easy to run but depends entirely on people writing; one with playable items gives participants something to open even on a quiet day.',
+          'A mix works best in practice: a few warm notes, a few silly ones, and a couple of small interactive surprises spread across the month.',
+        ],
+      },
+      {
+        heading: 'Step 2: pick an online format that needs no install',
+        paragraphs: [
+          'Check the participant experience, not just the organizer dashboard. If a friend has to download an app or create a profile, participation will drop. A browser link that works on a phone is the lowest-friction option.',
+          'ChristmasGiftBox runs in the browser with no sign-up. An organizer can pack a gift room with up to three playable toys and add a note, then share the link with the group.',
+        ],
+      },
+      {
+        heading: 'Step 3: build the calendar',
+        paragraphs: ['On ChristmasGiftBox the setup takes about a minute.'],
+        bullets: [
+          'Open the friends advent calendar page and pick a chalet style',
+          'Choose up to three toys: snowglobe, music box, fireworks cannon, or talking bear',
+          'Write a short postcard so the room feels personal',
+          'Copy the JOLLY-XXXXX link or download the gift ticket',
+        ],
+      },
+      {
+        heading: 'Step 4: write the doors before you invite anyone',
+        paragraphs: [
+          'An empty calendar shared on December 1st looks promising for about two days. Fill at least the first week before sending the link, so early visitors see something already open.',
+          'Keep each note short and specific. The best lines are the ones that could only come from your group.',
+        ],
+      },
+      {
+        heading: 'Step 5: share the link once, then remind twice',
+        paragraphs: [
+          'Post the link in the group with one clear sentence about what to add. Pin it if you can. Then send a single nudge around the 10th and another around the 20th; daily reminders turn a ritual into spam.',
+        ],
+      },
+      {
+        heading: 'Step 6: check privacy before children join',
+        paragraphs: [
+          'A calendar with children in it deserves a quick review of what the site stores. On ChristmasGiftBox there is no login and no email collection in the public flow, personal gift rooms are noindex, nofollow, and the ads are non-personalized. The Parents Guide and Privacy Policy are short enough to actually read.',
+          'Also remind the group that the link itself is the invitation: anyone holding it can open the room.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How long does it take to make a friends advent calendar online?',
+        answer:
+          'About a minute to create the link on ChristmasGiftBox. Writing good notes for all 24 doors takes longer, so many people fill the first week and let friends add the rest.',
+      },
+      {
+        question: 'Do I need to pay or install anything?',
+        answer:
+          'No. The calendar and gift rooms are free, browser-based, and need no app or account. The site carries non-personalized advertising to stay free.',
+      },
+      {
+        question: 'Can friends contribute from their phones?',
+        answer:
+          'Yes. The pages are designed for phones, tablets and desktop browsers, so nobody needs to be at a computer to add a note.',
+      },
+    ],
+    ctaLabel: 'BUILD YOUR CALENDAR',
+    ctaTo: '/friends-advent-calendar',
+    relatedSlugs: [
+      'friends-advent-calendar-with-notes',
+      'free-friends-advent-calendar-no-signup',
+      'christmas-gift-box-advent-calendar-guide',
+    ],
+  },
+  'friends-advent-calendar-with-notes': {
+    slug: 'friends-advent-calendar-with-notes',
+    metaTitle: 'Friends Advent Calendar With Notes: 24 Prompts | ChristmasGiftBox',
+    metaDescription:
+      'A friends advent calendar with notes needs good prompts. Get 24 short ideas — funny, warm and specific — plus tips for writing ones people actually keep.',
+    h1: 'Friends Advent Calendar With Notes: 24 Prompts That Work',
+    keywordBadge: '24 NOTE IDEAS',
+    readTime: '7 min read',
+    updatedAt: '2026-12-14',
+    intro:
+      'A friends advent calendar with notes only works when the notes say something. “Merry Christmas” written twenty-four times is technically a calendar, but nobody keeps it. Here are 24 prompts that produce short, specific messages people actually reread — and a few rules about how to write them.',
+    sections: [
+      {
+        heading: 'Why prompts beat a blank door',
+        paragraphs: [
+          'Most people do not struggle to write a kind sentence; they struggle to start one. A prompt removes the decision and leaves only the memory. In group calendars, prompts also stop twenty-four people from writing the same generic greeting.',
+          'The best prompts are narrow enough to recall one moment. “Something I still laugh about” is far easier to answer than “a happy memory.”',
+        ],
+      },
+      {
+        heading: 'Twelve light prompts for the first half',
+        paragraphs: ['Use these for doors 1–12, when the mood should be easy and the commitment small.'],
+        bullets: [
+          'The funniest thing that happened to us this year',
+          'A nickname you think deserves a comeback',
+          'A song that reminds you of this group',
+          'Something you pretended to understand and did not',
+          'The best snack from a shared trip orlate night',
+          'A photo you still keep but never post',
+          'A word you use too much',
+          'The first thing you noticed about this person',
+          'A tiny complaint that is really a compliment',
+          'A prediction for next year, however silly',
+          'Something you learned from them without meaning to',
+          'The most ridiculous thing we ever queued up for',
+        ],
+      },
+      {
+        heading: 'Twelve warmer prompts for the second half',
+        paragraphs: ['Doors 13–24 can carry a little more weight without turning into a speech.'],
+        bullets: [
+          'A moment you were glad this person was there',
+          'Something they did that they probably forgot',
+          'A thank-you for something small and specific',
+          'The thing you would keep from this year',
+          'A quality you hope they never lose',
+          'A line from a conversation you still think about',
+          'Someone you wish could have joined us',
+          'A place you would go back to with this group',
+          'What “home” means to you, in one sentence',
+          'A promise for next December that is realistic',
+          'The best advice you got this year',
+          'One sentence they can keep on their desk',
+        ],
+      },
+      {
+        heading: 'How to write a note people keep',
+        paragraphs: [
+          'Three rules do most of the work. Be specific, be short, and be honest in a way that suits the relationship. A note the length of a text message is more likely to be opened again than a paragraph that reads like a card.',
+          'On ChristmasGiftBox, relatives can leave cheer notes inside a private gift room without logging in. The room is marked noindex, nofollow, so those messages stay out of search results — but they remain visible to anyone holding the link, which is exactly why the link should stay within the group.',
+        ],
+        bullets: [
+          'Name the moment, not the feeling',
+          'One idea per note; stop before you explain it',
+          'Write as you speak to that person',
+          'Read it once out loud before sending',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How long should a note behind a door be?',
+        answer:
+          'Two to four sentences is enough. Short notes get opened again and are easier to read on a phone, which is where most people will find them.',
+      },
+      {
+        question: 'Can everyone add notes without an account?',
+        answer:
+          'Yes. In a ChristmasGiftBox gift room anyone with the link can add a short cheer note. There is no login, email address, or app download involved.',
+      },
+      {
+        question: 'Are the notes private?',
+        answer:
+          'Personal gift rooms are set to noindex, nofollow so they are not intended for search engines. They are not secret from people who have the link, so share the link only with the group you mean to include.',
+      },
+    ],
+    ctaLabel: 'OPEN A GIFT ROOM',
+    ctaTo: '/create',
+    relatedSlugs: [
+      'friends-advent-calendar-group-chat',
+      'friends-advent-calendar-ideas',
+      'virtual-advent-calendar-with-friends',
+    ],
+  },
+  'adventwithfriends-free-online-calendar': {
+    slug: 'adventwithfriends-free-online-calendar',
+    metaTitle: 'Free Advent With Friends Calendar Online | ChristmasGiftBox',
+    metaDescription:
+      'Looking for an adventwithfriends-style free online calendar? Learn how shared doors work, what to check before sharing, and how to start one with no sign-up.',
+    h1: 'Advent With Friends: A Free Online Calendar That Needs No Sign-Up',
+    keywordBadge: 'FREE ONLINE CALENDAR',
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro:
+      'Searches for adventwithfriends usually mean one of two things: a free online calendar where friends fill the doors, or a specific product with that name. This guide covers the general format — how it works, what should be free, and how to start one without asking anyone to register.',
+    sections: [
+      {
+        heading: 'What “advent with friends” means in practice',
+        paragraphs: [
+          'A traditional advent calendar is made by one person for one recipient. The friends version flips it: the recipient sets up an empty 24-door calendar and invites other people to put something behind each door. The surprise comes from not knowing who wrote what.',
+          'That inversion is why the format took off in group chats. It turns a daily countdown into a small social ritual that needs no physical box and no shipping.',
+        ],
+      },
+      {
+        heading: 'What should actually be free',
+        paragraphs: [
+          'The core — creating a calendar, sharing a link, filling doors and opening them — should cost nothing. If a tool charges for the basic flow or forces an upgrade before day one, it is worth checking an alternative.',
+          'On ChristmasGiftBox the 24 doors, the keepsakes, and the cheer notes inside a private room are all free. The site is supported by non-personalized advertising instead of subscriptions.',
+        ],
+        bullets: [
+          'No payment to create or open a calendar',
+          'No account or email address required',
+          'No app to install on a child’s device',
+          'No paid upgrade to read what friends wrote',
+        ],
+      },
+      {
+        heading: 'Start one in a few minutes',
+        paragraphs: ['The setup is deliberately short so that people still have time to write the doors.'],
+        bullets: [
+          '1. Open the friends advent calendar page.',
+          '2. Pick a style and, optionally, pack a few playable toys.',
+          '3. Copy the JOLLY-XXXXX link.',
+          '4. Send it to the group with one sentence explaining what to add.',
+        ],
+      },
+      {
+        heading: 'Two limits worth knowing',
+        paragraphs: [
+          'A link-based calendar has no login, so there is no way to recover a lost link by signing in. Save it the moment you create it.',
+          'And because anyone with the link can open the room, keep it out of public posts. Personal rooms carry noindex, nofollow so they stay out of search results, but link privacy is still your responsibility.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is there a completely free advent-with-friends calendar?',
+        answer:
+          'Yes. ChristmasGiftBox offers 24 illustrated doors and private gift-room notes for free, with no sign-up, no email, and no app. Advertising is non-personalized.',
+      },
+      {
+        question: 'Do my friends need the same link every day?',
+        answer:
+          'Yes. One link serves the whole month. Doors open by date, so people can come back on their own device without new invitations.',
+      },
+      {
+        question: 'Can I see the notes from last year?',
+        answer:
+          'A no-account calendar does not keep a personal history you can log back into. If you want to keep the notes, save them yourself at the end of December.',
+      },
+    ],
+    ctaLabel: 'START A FREE CALENDAR',
+    ctaTo: '/friends-advent-calendar',
+    relatedSlugs: [
+      'adventwithfriends-alternative',
+      'adventwithfriends-no-signup-calendar',
+      'free-friends-advent-calendar-no-signup',
+    ],
+  },
+  'friends-advent-calendar-ideas': {
+    slug: 'friends-advent-calendar-ideas',
+    metaTitle: 'Friends Advent Calendar Ideas for 24 Doors | ChristmasGiftBox',
+    metaDescription:
+      'Friends advent calendar ideas that are cheap, quick and actually fun — notes, mini gifts, challenges and digital doors for groups of any size.',
+    h1: 'Friends Advent Calendar Ideas for All 24 Doors',
+    keywordBadge: 'IDEAS THAT SCALE',
+    readTime: '6 min read',
+    updatedAt: '2026-12-14',
+    intro:
+      'The hard part of a friends advent calendar is not the first five doors. It is finding twenty-four things that do not repeat, cost a fortune, or feel like an obligation. These ideas are grouped by effort so you can mix them without designing a whole month from scratch.',
+    sections: [
+      {
+        heading: 'Keep most doors weightless',
+        paragraphs: [
+          'A calendar where every door holds a handwritten letter is exhausting for the group. A better ratio is roughly two light doors for every one meaningful one. The light doors keep the habit alive; the heavier ones become the entries people remember.',
+          'Weightless does not mean empty. It means a single sentence, a link, or a tiny action that takes under a minute to write and under a minute to enjoy.',
+        ],
+        bullets: [
+          'A song link with no explanation',
+          'One "you know you grew up when…" line',
+          'A screenshot of something funny from the year',
+          'A challenge for the day — wear the ugly jumper, make a hot drink',
+          'A recommendation for a short video or a recipe',
+        ],
+      },
+      {
+        heading: 'Six low-cost mini gifts that travel',
+        paragraphs: [
+          'If the group insists on objects, keep them small and unbreakable. Anything that needs shipping defeats the point of a shared calendar in December.',
+        ],
+        bullets: [
+          'A printed photo with a handwritten date on the back',
+          'A tea sachet or a small spice packet',
+          'A paper fortune folded into an envelope',
+          'A bookmark you made yourself',
+          'A coupon for something you will actually do in January',
+          'A single sheet of nice wrapping paper to reuse',
+        ],
+      },
+      {
+        heading: 'Digital doors when nobody can meet',
+        paragraphs: [
+          'For a dispersed group, a browser-based door is the easiest format. ChristmasGiftBox has 24 illustrated doors with short stories and full-screen effects — blizzards, aurora, and fireworks — plus a private room where an organizer can pack up to three playable toys.',
+          'Because it all runs in a browser, nobody has to install anything, and the same link works on a phone, tablet, or laptop.',
+        ],
+      },
+      {
+        heading: 'A simple plan that survives the month',
+        paragraphs: [
+          'Decide the ratio, fill the first week yourself, invite the group once, and send two reminders. That is the entire project. The most common failure is not a lack of ideas — it is over-planning in November and having no energy left by December 8th.',
+          'Leave a couple of doors intentionally blank for spontaneous additions. A calendar with room for something unplanned feels more alive than one that was finished too early.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What should I put in a friends advent calendar on a budget?',
+        answer:
+          'Mostly notes and small challenges. A song, a memory, or a one-line joke costs nothing and is often better received than a rushed purchase.',
+      },
+      {
+        question: 'Can a whole group contribute to one calendar?',
+        answer:
+          'Yes. Share the same link and let people add their own notes or doors. Keep the link inside the group, since anyone holding it can open the room.',
+      },
+      {
+        question: 'Is the digital version free?',
+        answer:
+          'The ChristmasGiftBox calendar and gift rooms are free, with no sign-up or app download. The site uses non-personalized advertising to stay free.',
+      },
+    ],
+    ctaLabel: 'TRY DIGITAL DOORS',
+    ctaTo: '/calendar',
+    relatedSlugs: [
+      'friends-advent-calendar-with-notes',
+      'friends-advent-calendar-group-chat',
+      'virtual-advent-calendar-with-friends',
+    ],
+  },
+  'virtual-advent-calendar-with-friends': {
+    slug: 'virtual-advent-calendar-with-friends',
+    metaTitle: 'Virtual Advent Calendar With Friends | ChristmasGiftBox',
+    metaDescription:
+      'A virtual advent calendar with friends, explained: how shared doors work, what to put in them, and how to run the whole month from one free link.',
+    h1: 'Virtual Advent Calendar With Friends: A 24-Day Plan',
+    keywordBadge: 'ONE LINK, 24 DAYS',
+    readTime: '6 min read',
+    updatedAt: '2026-12-14',
+    intro:
+      'A virtual advent calendar with friends is a shared countdown where other people fill the surprise behind each door. It needs no shopping, no wrapping, and no shipping — but it does need a plan for keeping twenty-four days interesting.',
+    sections: [
+      {
+        heading: 'How shared virtual doors work',
+        paragraphs: [
+          'One person creates the calendar and shares a link. Friends open the same link, choose a date, and leave something behind — a note, a photo, a song, or a small surprise. From December 1st to 24th, one door opens each day for the person the calendar was made for.',
+          'The creator is the recipient. That is the detail people miss: the group contributes, one person unwraps.',
+        ],
+      },
+      {
+        heading: 'Choose the right mix of content',
+        paragraphs: [
+          'A month of text-only doors works, but it can start to feel the same after a week. Mixing formats keeps the ritual fresh without raising the effort much.',
+        ],
+        bullets: [
+          'Eight short notes — jokes, nicknames, in-group references',
+          'Six links — a song, a video, a recipe, an article',
+          'Four challenges — something small the recipient does that day',
+          'Four memories — specific moments from the year',
+          'Two playable surprises — a toy or a small game in a linked room',
+        ],
+      },
+      {
+        heading: 'Set it up on ChristmasGiftBox',
+        paragraphs: [
+          'Open the friends advent calendar page for the 24-door chalet. If you want a personal surprise alongside it, build a gift room with up to three browser toys — a shakable snowglobe, a music box with three songs, a fireworks cannon, or a talking bear — and add a postcard.',
+          'Copy the JOLLY-XXXXX link and send it to the group. No one needs an account, an email address, or an app.',
+        ],
+      },
+      {
+        heading: 'Keep it safe for a mixed group',
+        paragraphs: [
+          'Personal gift rooms are marked noindex, nofollow so the notes inside do not appear in search results. The site collects no email in the public flow and uses non-personalized advertising; the Parents Guide and Privacy Policy explain the rest.',
+          'The link is the invitation, so share it only with people you want in the room. For children, keep the tone of every door suitable to be read aloud.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can friends in different cities take part?',
+        answer:
+          'Yes. A virtual calendar is just a link, so anyone with a browser can add a door or open one. People can use their own local date rather than a shared opening hour.',
+      },
+      {
+        question: 'Does it need an app or an account?',
+        answer:
+          'No. ChristmasGiftBox runs in the browser with no sign-up, no email address, and no download for either the creator or the friends.',
+      },
+      {
+        question: 'Can I open all the doors early?',
+        answer:
+          'The calendar follows the date from December 1st to 24th, and there is a preview option if you want to look ahead before the month starts.',
+      },
+    ],
+    ctaLabel: 'OPEN THE VIRTUAL CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: [
+      'friends-advent-calendar-ideas',
+      'friends-advent-calendar-with-notes',
+      'advent-calendar-for-friends-long-distance',
+    ],
+  },
+  'adventwithfriends-no-signup-calendar': {
+    slug: 'adventwithfriends-no-signup-calendar',
+    metaTitle: 'Advent With Friends, No Sign-Up | ChristmasGiftBox',
+    metaDescription:
+      'An advent-with-friends calendar without sign-up: what to check before you invite people, how link-based calendars work, and when an account is actually needed.',
+    h1: 'Advent With Friends Without Sign-Up: Before You Invite Anyone',
+    keywordBadge: 'LINK-BASED CALENDARS',
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro:
+      'An advent-with-friends calendar without sign-up removes the most common reason people never join: the account form. Before you send the link, it is worth knowing what a no-account calendar can guarantee and what it cannot.',
+    sections: [
+      {
+        heading: 'Why no sign-up changes participation',
+        paragraphs: [
+          'In a group of ten, one account requirement can cost you three participants. The pattern is predictable: people intend to sign up later, the message scrolls away, and the door stays empty. A calendar that opens straight from a link avoids that entire failure mode.',
+          'It also matters for children. No login means no password to share, no profile to manage, and no personal email address attached to a December tradition.',
+        ],
+      },
+      {
+        heading: 'What to check before sharing',
+        paragraphs: [
+          'A short checklist takes less than a minute and prevents most of the awkward messages later in the month.',
+        ],
+        bullets: [
+          'Does every participant really open it without an account?',
+          'Is there one link for the whole month, or a new one each day?',
+          'Are private notes excluded from search engines?',
+          'What is stored, and where is the privacy policy?',
+          'Does it work on the phones your friends actually use?',
+        ],
+      },
+      {
+        heading: 'How ChristmasGiftBox handles it',
+        paragraphs: [
+          'The public calendar and the private gift rooms work without an account. An organizer can create a room with up to three playable toys and a postcard, then share one JOLLY-XXXXX link. Relatives add short cheer notes from their own devices.',
+          'Personal rooms are marked noindex, nofollow, and the public flow collects no email address. Advertising is non-personalized, which matters on a site children visit.',
+        ],
+      },
+      {
+        heading: 'When you should still use accounts',
+        paragraphs: [
+          'If you need to remove a comment, verify who contributed, or recover a calendar after losing the link, account-based tools are the right choice. A link-based calendar deliberately trades those controls for instant access.',
+          'For most friend groups, that is a good trade. Save the link once, keep it in the group chat, and the month runs itself.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is a no-sign-up advent calendar safe for kids?',
+        answer:
+          'It removes passwords and email collection from the flow, which helps. Also check that private rooms are not indexed and that ads are non-personalized; ChristmasGiftBox documents both in its Parents Guide and Privacy Policy.',
+      },
+      {
+        question: 'What if someone loses the link?',
+        answer:
+          'Ask them to get it from another person in the group. There is no account recovery on a no-sign-up calendar, so keeping the original message pinned in the chat is the simplest safeguard.',
+      },
+      {
+        question: 'Can I change a note after sending it?',
+        answer:
+          'Treat notes as final. A no-account calendar has no edit history or moderation panel, so read each note once before adding it to a door.',
+      },
+    ],
+    ctaLabel: 'START WITHOUT SIGN-UP',
+    ctaTo: '/friends-advent-calendar',
+    relatedSlugs: [
+      'adventwithfriends-alternative',
+      'adventwithfriends-free-online-calendar',
+      'free-friends-advent-calendar-no-signup',
+    ],
   },
 };
 
