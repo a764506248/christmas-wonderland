@@ -1,6 +1,11 @@
 import { CALENDAR_DOORS } from '../src/data/calendarDoors';
 import { getDoorEnrichment, getRelatedDoors } from '../src/data/doorDetails';
-import { BLOG_ARTICLES, BLOG_ARTICLE_LIST, type BlogSlug } from '../src/data/blogArticles';
+import {
+  BLOG_ARTICLES,
+  BLOG_ARTICLE_LIST,
+  FOOTER_LINK_GROUPS,
+  type BlogSlug,
+} from '../src/data/blogArticles';
 
 interface Env {
   DB: D1Database;
@@ -267,21 +272,12 @@ function escapeHtml(str: string): string {
     .replace(/"/g, '&quot;');
 }
 
-const SSR_FOOTER_NAV = `
-  <nav aria-label="Site navigation">
-    <a href="/">Home</a> |
-    <a href="/christmas-countdown">Christmas Countdown</a> |
-    <a href="/calendar">24-Day Advent Calendar</a> |
-    <a href="/create">Send a Free Gift Box</a> |
-    <a href="/parents">For Parents</a> |
-    <a href="/privacy">Privacy Policy</a> |
-    <a href="/virtual-snowglobe">Virtual Snowglobe</a> |
-    <a href="/christmas-music-box">Christmas Music Box</a> |
-    <a href="/kids-christmas-games">Kids Christmas Games</a> |
-    <a href="/friends-advent-calendar">Friends Advent Calendar</a> |
-    <a href="/blog">Holiday Guides</a>
-  </nav>
-`;
+const SSR_FOOTER_NAV = `<nav aria-label="ChristmasGiftBox guides and site navigation">${FOOTER_LINK_GROUPS.map(
+  (group) =>
+    `<section><h3>${escapeHtml(group.heading)}</h3><ul>${group.links
+      .map((link) => `<li><a href="${link.to}">${escapeHtml(link.label)}</a></li>`)
+      .join('')}</ul></section>`
+).join('')}</nav>`;
 
 const SSR_HOME_EDITORIAL = `
   <section>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ArrowUp, Rocket } from 'lucide-vue-next';
 import { useCelebration } from '../composables/useCelebration';
+import { FOOTER_LINK_GROUPS } from '../data/blogArticles';
 
 const { triggerTurboFlyby } = useCelebration();
 
@@ -24,21 +25,13 @@ function scrollToTop() {
       <div>
         <strong class="footer-brand">HAPPY HOLIDAYS FROM CHRISTMASGIFTBOX</strong>
         <p class="footer-note">2026 North Pole Wonderland · Family-Safe, Free &amp; Built for Kids 🎄✨</p>
-        <nav class="footer-links" aria-label="Footer navigation">
-          <RouterLink to="/">Home</RouterLink>
-          <RouterLink to="/christmas-countdown">Christmas Countdown</RouterLink>
-          <RouterLink to="/calendar">24-Day Calendar</RouterLink>
-          <RouterLink to="/create">Send a Gift</RouterLink>
-          <RouterLink to="/virtual-snowglobe">Virtual Snowglobe</RouterLink>
-          <RouterLink to="/christmas-music-box">Christmas Music Box</RouterLink>
-          <RouterLink to="/kids-christmas-games">Kids Christmas Games</RouterLink>
-          <RouterLink to="/friends-advent-calendar">Friends Advent Calendar</RouterLink>
-          <RouterLink to="/blog">Holiday Guides</RouterLink>
-          <RouterLink to="/door/1">Day 1</RouterLink>
-          <RouterLink to="/door/9">Day 9</RouterLink>
-          <RouterLink to="/door/24">Day 24</RouterLink>
-          <RouterLink to="/parents">For Parents</RouterLink>
-          <RouterLink to="/privacy">Privacy Policy</RouterLink>
+        <nav class="footer-links" aria-label="ChristmasGiftBox guides and site navigation">
+          <section v-for="group in FOOTER_LINK_GROUPS" :key="group.heading" class="footer-link-group">
+            <h3>{{ group.heading }}</h3>
+            <RouterLink v-for="link in group.links" :key="link.to" :to="link.to">
+              {{ link.label }}
+            </RouterLink>
+          </section>
         </nav>
       </div>
       <div class="footer-actions">
@@ -100,10 +93,27 @@ function scrollToTop() {
 }
 
 .footer-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem 2rem;
+  max-width: 1000px;
+  margin-top: 1.1rem;
+  text-align: left;
+}
+
+.footer-link-group {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.1rem;
-  margin-top: 0.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.footer-link-group h3 {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  letter-spacing: 0.03em;
+  color: var(--accent-gold);
 }
 
 .footer-links a {
@@ -116,5 +126,12 @@ function scrollToTop() {
 .footer-links a:hover {
   color: var(--accent-gold);
   text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .footer-links {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
 }
 </style>

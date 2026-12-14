@@ -1511,3 +1511,77 @@ export const BLOG_ARTICLES: Record<BlogSlug, BlogArticle> = {
 };
 
 export const BLOG_ARTICLE_LIST: BlogArticle[] = Object.values(BLOG_ARTICLES);
+
+export interface FooterLink {
+  label: string;
+  to: string;
+}
+
+export interface FooterLinkGroup {
+  heading: string;
+  links: FooterLink[];
+}
+
+/**
+ * Single source of truth for the footer link mesh.
+ * Both the Vue footer and the Worker SSR footer render from this list, so
+ * crawlers and visitors see the same themed internal-link structure on every page.
+ */
+export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
+  {
+    heading: 'Explore ChristmasGiftBox',
+    links: [
+      { label: 'Home', to: '/' },
+      { label: 'Christmas Countdown', to: '/christmas-countdown' },
+      { label: '24-Day Advent Calendar', to: '/calendar' },
+      { label: 'Send a Free Gift Box', to: '/create' },
+      { label: 'Friends Advent Calendar', to: '/friends-advent-calendar' },
+      { label: 'All Holiday Guides', to: '/blog' },
+    ],
+  },
+  {
+    heading: 'Friends Advent Calendar Guides',
+    links: [
+      { label: 'Free Friends Calendar, No Sign-Up', to: '/free-friends-advent-calendar-no-signup' },
+      { label: 'Calendar for Group Chats', to: '/friends-advent-calendar-group-chat' },
+      { label: 'Long-Distance Friends Calendar', to: '/advent-calendar-for-friends-long-distance' },
+      { label: 'AdventWithFriends Alternative', to: '/adventwithfriends-alternative' },
+      { label: 'How to Make One Online', to: '/how-to-make-friends-advent-calendar-online' },
+      { label: '24 Note Ideas for Friends', to: '/friends-advent-calendar-with-notes' },
+      { label: 'Free Advent With Friends Calendar', to: '/adventwithfriends-free-online-calendar' },
+      { label: 'Friends Calendar Ideas', to: '/friends-advent-calendar-ideas' },
+      { label: 'Virtual Calendar With Friends', to: '/virtual-advent-calendar-with-friends' },
+      { label: 'AdventWithFriends Without Sign-Up', to: '/adventwithfriends-no-signup-calendar' },
+    ],
+  },
+  {
+    heading: 'Gift Box Ideas',
+    links: [
+      { label: 'Virtual Gift for Kids', to: '/christmas-gift-box-for-kids-online' },
+      { label: '7 Virtual Gift Ideas', to: '/virtual-christmas-gift-box-ideas' },
+      { label: 'No-Sign-Up Gift Box', to: '/free-online-christmas-gift-box-no-signup' },
+      { label: 'DIY Card & Gift in 30s', to: '/diy-digital-christmas-gift-box-with-postcard' },
+      { label: 'Last-Minute Gifts for Kids', to: '/last-minute-christmas-gifts-for-kids' },
+      { label: 'Gifts for Nieces & Nephews', to: '/christmas-gifts-for-nieces-and-nephews' },
+    ],
+  },
+  {
+    heading: 'Advent & Family Guides',
+    links: [
+      { label: 'Virtual Advent Calendar Guide', to: '/christmas-gift-box-advent-calendar-guide' },
+      { label: 'Non-Chocolate Advent Calendar', to: '/non-chocolate-advent-calendar-for-kids' },
+      { label: 'Grandchildren Far Away', to: '/christmas-gifts-for-grandchildren-far-away' },
+      { label: 'Classroom Countdown Activities', to: '/classroom-christmas-countdown-activities' },
+      { label: 'Virtual Snowglobe', to: '/virtual-snowglobe' },
+      { label: 'Christmas Music Box', to: '/christmas-music-box' },
+      { label: 'Kids Christmas Games', to: '/kids-christmas-games' },
+    ],
+  },
+  {
+    heading: 'Trust & Safety',
+    links: [
+      { label: 'For Parents', to: '/parents' },
+      { label: 'Privacy Policy', to: '/privacy' },
+    ],
+  },
+];
