@@ -16,6 +16,9 @@ worker-configuration.d.ts
 # Design artifacts (kept local)
 .stitch/
 
+# Agent working notes (not project content)
+.workbuddy/
+
 # Editor / OS
 .DS_Store
 *.log
