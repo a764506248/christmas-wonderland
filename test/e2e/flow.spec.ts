@@ -126,10 +126,10 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
   test('/ads.txt and AdSense verification meta are served', async ({ request }) => {
     const adsRes = await request.get('/ads.txt');
     expect(adsRes.status()).toBe(200);
-    expect(await adsRes.text()).toContain('pub-6953560177820951');
+    expect(await adsRes.text()).toContain('pub-7364989598245798');
 
     const homeHtml = await (await request.get('/')).text();
-    expect(homeHtml).toContain('ca-pub-6953560177820951');
+    expect(homeHtml).toContain('ca-pub-7364989598245798');
   });
 
   test('/sitemap.xml, /robots.txt, and server-side SEO meta tags match rules', async ({ request }) => {
