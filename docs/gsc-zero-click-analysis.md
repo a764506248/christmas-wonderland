@@ -163,7 +163,71 @@ christmas countdown calendar printable / diy / felt / with chocolate
 
 ---
 
-## 六、复用方式
+## 七、改进空间（按优先级，2026-12-14 代码 + 线上复检）
+
+复检范围：`worker/index.ts` 的 HTMLRewriter、`index.html` 的 JSON-LD、`src/data/blogArticles.ts` 全部 46 篇 metaTitle、`public/robots.txt`、dist 产物体积、4 个线上路由的可见正文与结构化数据。
+
+### P0｜全站共用一份 JSON-LD，非首页的 FAQ 是「不可见声明」（明确的合规问题）
+
+`applySeoRewriter()` 只替换 `title / description / robots / canonical / og:* / twitter:* / div#app`，**不碰 `<script type="application/ld+json">`**。因此首页 `index.html` 里那组 `@graph`（`Organization` / `WebSite` / `WebApplication` / `FAQPage` 含 4 条 FAQ）被原样复制到每一个路由。
+
+实测（去掉 `<script>` 后只看可见正文）：
+
+| 路由 | JSON-LD 声明 FAQ | 页面可见这 4 条问句 | 页面自己有没有 FAQ 段 |
+|---|---:|---|---|
+| `/` | 4 | ✅ 有 | ✅ `FaqSection.vue`，与 JSON-LD 一致 |
+| `/virtual-snowglobe` | 4 | ❌ **一条都没有** | ❌ 无 |
+| `/christmas-music-box` | 4 | ❌ | ❌ 无 |
+| `/online-advent-calendar` | 4 | ❌ | ✅ **有自己的 5 条 FAQ，却声明了首页那 4 条** |
+| `/calendar` | 4 | ❌ | ❌ 无 |
+
+Google 结构化数据指南要求 `FAQPage` 的每个 Q&A 必须在页面上可见；现在属于「声明与可见内容不符」。而且 2023 年起 FAQ 富摘要基本只给政府/健康类权威站，普通站保留它的收益接近 0，风险却是实的。
+
+**改法（二选一）**：
+- 省事：把 `index.html` 的 `FAQPage` 整块删掉，其余 `@graph` 保留，全站合规。
+- 正确：在 `applySeoRewriter` 里加 `.on('script[type="application/ld+json"]', ...)`，按 `SeoMeta` 生成每页自己的 schema —— `/online-advent-calendar` 用它自己那 5 条 FAQ，`/virtual-snowglobe` 等没有 FAQ 的页不输出 `FAQPage`。顺手补 `mainEntityOfPage` 指向当前 canonical。
+
+顺带：`WebApplication` 的 `url` 现在全站都写死首页 `https://christmasgiftbox.org/`，没有 `mainEntityOfPage` / `BreadcrumbList`。
+
+> 补充核对：SSR 用 `el.setInnerContent()` 替换 `div#app`，但 `HomePage.vue` 里确实有 `Why Families Love...` 的 H2、`FaqSection.vue`，`SiteFooter.vue` 与 SSR 共用 `FOOTER_LINK_GROUPS`，**两端内容基本一致，不是 cloaking**，不用为此整改。仅 `SeoLandingPage.vue` 的 H1 来自 `seoPages.ts` 的全大写，与 SSR 的正常大小写略有差异，优先级很低。
+
+### P1｜这 10 天内还可能见效的
+
+| # | 问题 | 实测 | 改法 |
+|---|---|---|---|
+| 1 | **title 与 slug / 查询词错配** | `/christmas-gift-box-advent-calendar-guide` 线上 title = `How Parents Use a Virtual Advent Calendar`，与 slug 和两个有曝光的 gift box calendar 词毫无字面关系 | 要么改成真正承接该词的标题，要么明确放弃这两个词并清掉内链锚文本 |
+| 2 | **关键词互斗** | 46 篇文章里 **35 篇**标题含 `advent calendar`、**10 篇**含 `friends`；再加 `/calendar`、`/friends-advent-calendar`、`/online-advent-calendar`、25 个 `/door/N`、25 篇 N-days | 给每页指定**唯一主词**：重叠的合并 / 改标题 / 调 canonical；GSC 勾「网页」列可看到一个词命中几个 URL |
+| 3 | **title 长度与品牌后缀** | 首页 title 64 字符（会被截）；46 篇平均 56.2、4 篇 > 60；**46/46 全部**带 ` \| ChristmasGiftBox`（约 18 字符） | 核心页保留品牌；长尾页缩短或去掉后缀，把 `free / no sign-up / 24 doors / for kids` 放进前 60 字符 |
+| 4 | **snowglobe 分写/连写** | 站内一律 `snowglobe`，用户搜 `snow globe online` / `interactive snow globe` | 在 `/virtual-snowglobe` 的 title、H1、正文里两种写法各出现一次 |
+
+### P2｜Core Web Vitals（移动端影响最大）
+
+| # | 问题 | 实测 | 改法 |
+|---|---|---|---|
+| 5 | **LCP 图片 0.9 MB PNG** | `public/hero-north-pole.png` = **0.9 MB**，且 `index.html` 里 `preload + fetchpriority=high`，几乎一定是 LCP 元素 | 转 WebP / AVIF（1376×768 预计可压到 100–200 KB），保留 `fetchpriority=high` |
+| 6 | **图片缓存策略** | 线上 `cache-control: public, max-age=0, must-revalidate`，文件名无 hash | 改格式后带内容 hash + 长缓存（`max-age=31536000, immutable`） |
+| 7 | **首屏脚本与字体** | 单 bundle **379 KB JS + 60 KB CSS**；Google Fonts 三族多字重（Bricolage / Fredoka / Plus Jakarta）；head 内 AdSense + Clarity 两个第三方脚本 | 按路由 code split；精简字重；第三方脚本延到首次交互后或 `requestIdleCallback` |
+
+### P3｜结构性 / 长期（12/26 之后做更划算）
+
+8. **内链权重均摊**：每页 footer 固定 33 条、首页 65 条，全站完全相同，等于把权重平均分给所有页。给 3–4 个核心页（`/calendar`、`/online-advent-calendar`、`/create`）在**正文首段**加定向锚文本 contextual 内链，比再加 footer 链接有效。
+9. **层级信号缺失**：全站无 `BreadcrumbList`，`/blog` 无 `CollectionPage`，`/door/N` 24 页层级较深。补面包屑（前后端都要渲染）能改善 SERP 展现与抓取理解。
+10. **sitemap lastmod 全手工**：81 个 URL 的 lastmod 是写死的日期，其中 12-14 那批是同一天批量填的。Google 会忽略它认定的不真实 lastmod，长期应改成构建时按真实内容变更生成。
+11. **首页正文深度**：首页 SSR editorial 只有 3 段，竞品约 2,500 词（见 `docs/competitor-adventwithfriends-analysis.md`）。要加就**前后端一起渲染**（`HomePage.vue` 已有 `Why Families Love...` 段的先例），不要只往 SSR 里塞。
+12. **季节窗口**：12/26 之后这批词流量断崖。把现有页面当作「明年 11 月提前上线」的存量资产，现在别再为今年加码。
+
+---
+
+## 八、明确不建议做的事
+
+- **不要在 robots.txt 加 `Disallow: /gift/`**：私密礼盒页靠页面级 `noindex, nofollow` 保护，一旦 robots 禁止抓取，Google 就读不到 noindex，反而可能把 URL 编入索引（儿童隐私风险）。当前 `robots.txt` 只有 `Allow: /` + Sitemap，是对的。
+- **不要继续新建 URL**（见第三节理由）。
+- **不要为 C 档购物 / 影视意图词做页面**。
+- **不要为了「加内容」只改 SSR**：前端组件必须同步，否则变成给爬虫和用户两套内容。
+
+---
+
+## 九、复用方式
 
 下次再看到「有曝光没点击」，按这个顺序查：
 
