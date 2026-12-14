@@ -22,8 +22,8 @@ export const SEO_LANDING_PAGES: Record<SeoLandingConfig['slug'], SeoLandingConfi
   'virtual-snowglobe': {
     slug: 'virtual-snowglobe',
     pill: 'CHRISTMASGIFTBOX DIGITAL TOY',
-    h1: 'VIRTUAL SNOWGLOBE ONLINE — CHRISTMASGIFTBOX',
-    lead: 'Shake an enchanted North Pole crystal snowglobe inside your ChristmasGiftBox—swirling snow, cozy cabin lights, and festive chimes, 100% free with no app download.',
+    h1: 'SNOW GLOBE ONLINE — CHRISTMASGIFTBOX',
+    lead: 'Shake an enchanted North Pole crystal snow globe (a free virtual snowglobe) inside your ChristmasGiftBox—swirling snow, cozy cabin lights, and festive chimes, with no app download.',
     primaryCtaLabel: 'PLAY DEMO SNOWGLOBE NOW',
     primaryCtaTo: '/gift/JOLLY-8K3P9',
     secondaryCtaLabel: 'PACK IN A GIFT BOX',
@@ -47,8 +47,8 @@ export const SEO_LANDING_PAGES: Record<SeoLandingConfig['slug'], SeoLandingConfi
     ],
     sections: [
       {
-        heading: 'How to Play the Virtual Snowglobe Online',
-        text: 'Open any JOLLYCO gift room or try our instant demo for Leo, scroll to the Interactive Toy Playroom, and tap Shake Snowglobe. Each tap swirls animated snow and plays festive bell chimes.',
+        heading: 'How to Play the Snow Globe / Snowglobe Online',
+        text: 'Open any JOLLYCO gift room or try our instant demo for Leo, scroll to the Interactive Toy Playroom, and tap Shake Snowglobe. Each tap swirls animated snow and plays festive bell chimes. This interactive snow globe runs in the browser with no download.',
       },
       {
         heading: 'Send a Personalized Snowglobe Gift to Grandkids & Family',

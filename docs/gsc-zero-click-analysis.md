@@ -236,3 +236,26 @@ Google 结构化数据指南要求 `FAQPage` 的每个 Q&A 必须在页面上可
 3. 排名好但仍 0 点击 → 查搜索意图（抓一次 Autocomplete 就知道是不是购物词）。
 4. 意图一致 → 改 title / description 的 CTR，补 A 档近义词到现有页。
 5. 一个词命中多个站内 URL → 合并 / 调 canonical，别再新建页。
+
+---
+
+## 十、执行记录（2026-12-14 16:47 起）
+
+用户要求「加 GTM 代码 + 发布 + 结合上面的修改」，同批落地：
+
+| 项 | 处理 | 文件 |
+|---|---|---|
+| GTM `GTM-TQLLFZSR` | 添加用户给的 `gtm.js` 异步脚本 + `dataLayer` / `gtag()` / `gtag('js', new Date())`；**补齐** `gtm.start` 事件（否则 GTM 的 Page View / Initialization 触发器不触发）与 `<body>` 的 noscript iframe；inline 脚本前置于 async 脚本 | `index.html` |
+| P0 FAQPage | 从 `index.html` 的 `@graph` 删除整块 `FAQPage`，保留 `Organization` / `WebSite` / `WebApplication`；选择「省事版」而非按路由动态生成，全站不再有不可见 FAQ 声明 | `index.html` |
+| P1 snowglobe 双写法 | `snow globe`（分写）与 `snowglobe`（连写）在 title / description / H1 / H2 / 正文各出现；SSR 与 Vue 前端同步，避免两端 H1 不一致 | `worker/index.ts`、`src/data/seoPages.ts` |
+| P1 标题错配 | `/christmas-gift-box-advent-calendar-guide` 的 metaTitle 改为 `Gift Box Advent Calendar: Parent Guide \| ChristmasGiftBox`，metaDescription 自然覆盖 `christmas gift box calendar` / `holiday calendar gift box`；h1 与正文保持原有 parenting 内容不动，不做标题党 | `src/data/blogArticles.ts` |
+| A 档近义词 | `/online-advent-calendar` 新增 1 条 FAQ，自然覆盖 `digital advent calendar` / `free advent calendar for kids` / `advent calendar online` / `interactive` / `maker` | `src/data/blogArticles.ts` |
+
+**本轮有意跳过（附理由）**：
+
+- **4 篇 61–65 字符的 title 不改**：只超 1–5 字符，Google 按像素宽度截断，通常先截尾部品牌名；缩短要丢掉 `24 Prompts` / `24 Doors` / `(Free)` 这类有效长尾词，得不偿失。首页 title 实际是 60 字符（线上抓到 64 是 `&` → `&amp;` 的 HTML 源码长度，不是显示长度），**没有问题**。
+- **关键词互斗（35 篇含 advent calendar）不做批量合并**：需要删页 / 改 canonical / 重排内链，属结构性决策，先等 GSC「网页」列数据再动。
+- **P2 性能（0.9 MB PNG → WebP、bundle 拆分、字体精简）本轮不动**：需要图片转码与构建配置改动，单独做一轮更安全。
+- **P3（面包屑、contextual 内链、lastmod 自动生成）** 留到 12/26 之后的淡季。
+
+验证：`npm run build`（vue-tsc + Vite）通过；`npm test` 7/7 通过；`index.html` 的 JSON-LD 仍是合法 JSON，`@graph` = `[Organization, WebSite, WebApplication]`；GTM 脚本、`gtm.start`、gtag helper、noscript iframe 四项齐全；页面已无 `FAQPage`。

@@ -462,16 +462,16 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
 
   if (pathname === '/virtual-snowglobe') {
     return {
-      title: 'Virtual Snowglobe Online | ChristmasGiftBox',
+      title: 'Snow Globe Online: Free Virtual Snowglobe | ChristmasGiftBox',
       description:
-        'Shake a magical virtual snowglobe inside your ChristmasGiftBox! Swirling snowflakes, North Pole cabin lights & festive chimes—100% free for kids.',
+        'Shake a free virtual snow globe (snowglobe) online — swirling snowflakes, North Pole cabin lights and festive chimes. No app download, no sign-up.',
       robots: 'index, follow, max-image-preview:large',
       canonical: `${canonicalOrigin}/virtual-snowglobe`,
-      ogTitle: 'Virtual Snowglobe Online | ChristmasGiftBox',
+      ogTitle: 'Snow Globe Online: Free Virtual Snowglobe | ChristmasGiftBox',
       ogDescription:
-        'Shake an enchanted North Pole crystal snowglobe inside your ChristmasGiftBox—100% free with no app download.',
+        'Shake an enchanted North Pole crystal snow globe inside your ChristmasGiftBox — 100% free, no app download.',
       ogImage: OG_IMAGE_URL,
-      ssrBodyHtml: `<main><h1>Virtual Snowglobe Online — ChristmasGiftBox</h1><p>Shake an enchanted North Pole crystal snowglobe inside your ChristmasGiftBox—swirling snow, cozy cabin lights, and festive chimes, 100% free with no app download.</p><section><h2>How to Play the Virtual Snowglobe Online</h2><p>Open any gift room on ChristmasGiftBox or try Leo's demo gift box, then tap Shake Snowglobe to swirl animated snow and trigger festive bell chimes.</p></section>${SSR_FOOTER_NAV}</main>`,
+      ssrBodyHtml: `<main><h1>Snow Globe Online — Free Virtual Snowglobe</h1><p>Shake an enchanted North Pole crystal snow globe (also called a virtual snowglobe) inside your ChristmasGiftBox—swirling snow, cozy cabin lights, and festive chimes, 100% free with no app download.</p><section><h2>How to Play the Snow Globe / Snowglobe Online</h2><p>Open any gift room on ChristmasGiftBox or try Leo's demo gift box, then tap Shake Snowglobe to swirl animated snow and trigger festive bell chimes. An interactive snow globe works directly in the browser on phones, tablets and desktop.</p></section>${SSR_FOOTER_NAV}</main>`,
     };
   }
 

@@ -220,9 +220,9 @@ export const BLOG_ARTICLES: Record<BlogSlug, BlogArticle> = {
   },
   'christmas-gift-box-advent-calendar-guide': {
     slug: 'christmas-gift-box-advent-calendar-guide',
-    metaTitle: 'How Parents Use a Virtual Advent Calendar | ChristmasGiftBox',
+    metaTitle: 'Gift Box Advent Calendar: Parent Guide | ChristmasGiftBox',
     metaDescription:
-      'Practical tips for parents on using a 24-day virtual Advent calendar for calm bedtime traditions, screen-time balance & long-distance family bonding.',
+      'A parent guide to a Christmas gift box calendar and holiday calendar gift box: calm bedtime countdown rituals, screen-time balance, and long-distance family bonding with 24 free Advent doors.',
     h1: 'How Parents Use a Virtual Advent Calendar for Family Bonding',
     keywordBadge: 'PARENTS & FAMILY GUIDE',
     readTime: '4 min read',
@@ -1647,6 +1647,11 @@ export const BLOG_ARTICLES: Record<BlogSlug, BlogArticle> = {
         question: 'Do I need to download an app?',
         answer:
           'No. A browser-based calendar works on phones, tablets and desktop computers. On ChristmasGiftBox the same link works across devices, though a no-account calendar should be bookmarked so you can find it again.',
+      },
+      {
+        question: 'What is a digital advent calendar, and is there a free one for kids?',
+        answer:
+          'A digital advent calendar is the browser-based version of a 24-door paper calendar. ChristmasGiftBox is a free advent calendar online for kids with interactive doors, shared notes and playable browser toys — no account, no email and no app. The Gift Builder also works as an advent calendar maker if you want to pack your own surprises behind the doors.',
       },
     ],
     ctaLabel: 'OPEN THE 24-DAY CALENDAR',
