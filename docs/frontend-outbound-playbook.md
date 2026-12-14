@@ -4,7 +4,8 @@
 - 适用：X 免费账户发 thread / 个人博客 / 独立开发者社区；全文放仓库，短帖逐条发 X
 - 事实来源：原始出海长文，按前端工程师视角重写
 - **红线**：文中 26 万曝光 / 10 万点击 / 2200 美金等业绩数字来自**原文案例**，不是本站或本人真实数据。对外发布前必须替换成你的真实数据，或直接删掉；短帖串里已全部去掉，可直接发。
-- **网页版（可直接分享）**：https://christmasgiftbox.org/playbook.html
+- **网页版（可直接分享，需先部署）**：https://christmasgiftbox.org/playbook.html
+- **当前可用（GitHub）**：https://github.com/a764506248/christmas-wonderland/blob/main/docs/frontend-outbound-playbook.md
 - **配套**：`docs/x-thread-frontend-outbound.md` 是可以直接复制到 X 的短帖串
 
 ---

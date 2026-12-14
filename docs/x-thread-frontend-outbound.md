@@ -145,4 +145,4 @@ Key 只放服务端；BFF 做鉴权、限流、额度校验、硬消费上限。
 第三条铁律：**把代码写在能产生反馈的地方。**
 
 全文拆解（含配图）👇
-https://christmasgiftbox.org/playbook.html
+https://github.com/a764506248/christmas-wonderland/blob/main/docs/frontend-outbound-playbook.md
