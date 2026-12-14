@@ -116,7 +116,7 @@ digital-advent-calendar / games / flowers
 3. **不要追 UGC 页面索引**：我们的 `/gift/:code` 是私密礼物房，坚持 `noindex, nofollow`。这是儿童隐私底线，也是和竞品拉开信任差距的地方。
 4. **若要精确数据**：Google Search Console 看自己站的真实展示/点击；竞品 800 条真实清单需要 Ahrefs/Semrush/SerpAPI，免费搜索拿不到。
 
-## 六、数据局限声明
+## 七、数据局限声明
 
 - 未使用 Google 原生 SERP、Ahrefs、Semrush、GSC，`site:` 的 800 条数字来自用户观察，我未独立复核。
 - 本文对 800 条来源的判断是基于站点可抓取结构 + 搜索结果样本 + 第三方页面做的推断，标注了可信度，不是实测索引清单。
