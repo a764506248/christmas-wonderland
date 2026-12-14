@@ -241,4 +241,46 @@
   <url><loc>https://christmasgiftbox.org/2-days-of-christmas-advent-calendar</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://christmasgiftbox.org/1-day-of-christmas-advent-calendar</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://christmasgiftbox.org/0-days-of-christmas-advent-calendar</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.75</priority></url>
+  <url>
+    <loc>https://christmasgiftbox.org/about</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://christmasgiftbox.org/contact</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://christmasgiftbox.org/terms</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://christmasgiftbox.org/how-to-send-a-virtual-christmas-gift-box</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://christmasgiftbox.org/classroom-advent-calendar</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://christmasgiftbox.org/long-distance-grandparents-christmas-countdown</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://christmasgiftbox.org/advent-calendar-ideas</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
 </urlset>

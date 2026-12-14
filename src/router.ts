@@ -9,8 +9,8 @@ import BlogIndexPage from './pages/BlogIndexPage.vue';
 import BlogArticlePage from './pages/BlogArticlePage.vue';
 import CountdownPage from './pages/CountdownPage.vue';
 import DoorDetailPage from './pages/DoorDetailPage.vue';
-import ParentsPage from './pages/ParentsPage.vue';
-import PrivacyPage from './pages/PrivacyPage.vue';
+import InfoPage from './pages/InfoPage.vue';
+import { TRUST_SLUGS } from './data/trustPages';
 
 export const router = createRouter({
   history: createWebHistory(),
@@ -82,16 +82,12 @@ export const router = createRouter({
       name: 'door-detail',
       component: DoorDetailPage,
     },
-    {
-      path: '/parents',
-      name: 'parents',
-      component: ParentsPage,
-    },
-    {
-      path: '/privacy',
-      name: 'privacy',
-      component: PrivacyPage,
-    },
+    ...TRUST_SLUGS.map((slug) => ({
+      path: `/${slug}`,
+      name: slug,
+      component: InfoPage,
+      props: { slug },
+    })),
     {
       path: '/:pathMatch(.*)*',
       redirect: '/',

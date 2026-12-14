@@ -1,11 +1,12 @@
 import { CALENDAR_DOORS } from '../src/data/calendarDoors';
-import { getDoorEnrichment, getRelatedDoors } from '../src/data/doorDetails';
+import { getDoorActivity, getDoorEnrichment, getRelatedDoors } from '../src/data/doorDetails';
 import {
   BLOG_ARTICLES,
   BLOG_ARTICLE_LIST,
   FOOTER_LINK_GROUPS,
   type BlogSlug,
 } from '../src/data/blogArticles';
+import { TRUST_PAGES, TRUST_SLUGS, type TrustSlug } from '../src/data/trustPages';
 
 interface Env {
   DB: D1Database;
@@ -294,6 +295,40 @@ const SSR_FOOTER_NAV = `<nav aria-label="ChristmasGiftBox guides and site naviga
       .join('')}</ul></section>`
 ).join('')}</nav>`;
 
+/**
+ * Trust / information pages are rendered from the same data file as the Vue
+ * InfoPage, so crawler-visible SSR text and visitor-visible text stay identical.
+ */
+function renderTrustPageHtml(slug: TrustSlug): string {
+  const page = TRUST_PAGES[slug];
+  const sections = page.sections
+    .map((section) => {
+      const paragraphs = section.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+      const bullets = section.bullets?.length
+        ? `<ul>${section.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`
+        : '';
+      return `<section><h2>${escapeHtml(section.heading)}</h2>${paragraphs}${bullets}</section>`;
+    })
+    .join('');
+  const faqs = page.faqs?.length
+    ? `<section><h2>Common Questions from Parents</h2>${page.faqs
+        .map(
+          (f) =>
+            `<article><h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p></article>`,
+        )
+        .join('')}</section>`
+    : '';
+  const links = page.links
+    .map((l) => `<a href="${l.to}">${escapeHtml(l.label)}</a>`)
+    .join(' | ');
+  const body = `<main><h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.lead)}</p>${sections}${faqs}<p>${links}</p>${SSR_FOOTER_NAV}</main>`;
+  // Keep the published contact address clickable in the crawler-visible copy.
+  return body.replace(
+    /764506248@qq\.com/g,
+    '<a href="mailto:764506248@qq.com">764506248@qq.com</a>',
+  );
+}
+
 const SSR_HOME_EDITORIAL = `
   <section>
     <h2>Why Families Love ChristmasGiftBox &amp; Our 24-Day Virtual Advent Calendar</h2>
@@ -442,6 +477,7 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
     const id = Number(doorMatch[1]);
     const door = CALENDAR_DOORS.find((d) => d.id === id) ?? CALENDAR_DOORS[0];
     const enrichment = getDoorEnrichment(door.id);
+    const activity = getDoorActivity(door.id);
     const related = getRelatedDoors(door)
       .map((rd) => `<li><a href="/door/${rd.id}">Day ${rd.id}: ${escapeHtml(rd.title)}</a></li>`)
       .join('');
@@ -456,7 +492,7 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
       ogTitle: title,
       ogDescription: desc,
       ogImage: OG_IMAGE_URL,
-      ssrBodyHtml: `<main><h1>Day ${door.id} Christmas Surprise: ${escapeHtml(door.title)}</h1><p><strong>${escapeHtml(door.subtitle)}</strong> — Part of the ChristmasGiftBox <a href="/calendar">24 days of Christmas advent calendar</a> &amp; <a href="/christmas-countdown">Christmas Countdown</a>. Open one door a day from December 1 to 24 — free, no sign-up, no app.</p><p>${escapeHtml(door.message)}</p><section><h2>How to Play Day ${door.id} of the 24-Day Advent Calendar</h2><p>${escapeHtml(enrichment.howToPlay)}</p></section><section><h2>North Pole Story Behind Door ${door.id}</h2><p>${escapeHtml(enrichment.storyExtra)}</p></section><section><h2>Parent Tip for Day ${door.id}</h2><p>${escapeHtml(enrichment.parentNote)}</p></section><section><h2>More ${escapeHtml(door.type)} Doors in the Calendar</h2><ul>${related}</ul></section><section><h2>Explore All 24 Days</h2><p><a href="/door/${prev}">Previous Day (${prev})</a> | <a href="/door/${next}">Next Day (${next})</a> | <a href="/calendar">See all 24 doors</a> | <a href="/online-advent-calendar">Online advent calendar guide</a></p></section>${SSR_FOOTER_NAV}</main>`,
+      ssrBodyHtml: `<main><h1>Day ${door.id} Christmas Surprise: ${escapeHtml(door.title)}</h1><p><strong>${escapeHtml(door.subtitle)}</strong> — Part of the ChristmasGiftBox <a href="/calendar">24 days of Christmas advent calendar</a> &amp; <a href="/christmas-countdown">Christmas Countdown</a>. Open one door a day from December 1 to 24 — free, no sign-up, no app.</p><p>${escapeHtml(door.message)}</p><section><h2>How to Play Day ${door.id} of the 24-Day Advent Calendar</h2><p>${escapeHtml(enrichment.howToPlay)}</p></section><section><h2>North Pole Story Behind Door ${door.id}</h2><p>${escapeHtml(enrichment.storyExtra)}</p></section><section><h2>Parent Tip for Day ${door.id}</h2><p>${escapeHtml(enrichment.parentNote)}</p></section><section><h2>More ${escapeHtml(door.type)} Doors in the Calendar</h2><ul>${related}</ul></section><section><h2>Explore All 24 Days</h2><p><a href="/door/${prev}">Previous Day (${prev})</a> | <a href="/door/${next}">Next Day (${next})</a> | <a href="/calendar">See all 24 doors</a> | <a href="/online-advent-calendar">Online advent calendar guide</a></p></section><section><h2>A Five-Minute Family Activity for Day ${door.id}</h2><p>${escapeHtml(activity.familyActivity)}</p></section><section><h2>Countdown Tip for Day ${door.id}</h2><p>${escapeHtml(activity.countdownTip)}</p></section>${SSR_FOOTER_NAV}</main>`,
     };
   }
 
@@ -572,33 +608,17 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
     };
   }
 
-  if (pathname === '/parents') {
+  if (TRUST_SLUGS.some((slug) => pathname === `/${slug}`)) {
+    const page = TRUST_PAGES[pathname.slice(1) as TrustSlug];
     return {
-      title: 'Parents Guide & Child Safety | ChristmasGiftBox',
-      description:
-        'Learn how ChristmasGiftBox keeps online Christmas gift boxes safe for kids: no login, private noindex gift links, and non-personalized ads.',
+      title: page.metaTitle,
+      description: page.metaDescription,
       robots: 'index, follow, max-image-preview:large',
-      canonical: `${canonicalOrigin}/parents`,
-      ogTitle: 'Parents Guide & Child Safety | ChristmasGiftBox',
-      ogDescription:
-        'Family-safe holiday fun: no sign-up, private kid gift links, and non-personalized advertising.',
+      canonical: `${canonicalOrigin}/${page.slug}`,
+      ogTitle: page.metaTitle,
+      ogDescription: page.ogDescription ?? page.metaDescription,
       ogImage: OG_IMAGE_URL,
-      ssrBodyHtml: `<main><h1>Parents Guide &amp; Child Safety — ChristmasGiftBox</h1><p>ChristmasGiftBox (christmasgiftbox.org) is built so parents, grandparents, and relatives can share holiday cheer with kids safely and for free.</p><section><h2>1. No Accounts, No Login, No App Download</h2><p>Neither parents nor children need to create an account, enter an email address, or install an app. Gift boxes open right inside any phone, tablet, or desktop browser.</p></section><section><h2>2. Private Gift Links Are Hidden from Search Engines</h2><p>Every personalized gift room (/gift/JOLLY-XXXXX) is served with noindex, nofollow so search engines never index a child's gift page or family cheer notes.</p></section><section><h2>3. Family-Safe &amp; Non-Personalized Advertising</h2><p>To keep the site 100% free, pages may display Google AdSense slots configured for non-personalized, family-safe ads without interest-based behavioral tracking.</p></section>${SSR_FOOTER_NAV}</main>`,
-    };
-  }
-
-  if (pathname === '/privacy') {
-    return {
-      title: 'Privacy Policy | ChristmasGiftBox',
-      description:
-        'Read the ChristmasGiftBox privacy policy for christmasgiftbox.org: minimal gift data storage, private kid links, and non-personalized AdSense ads.',
-      robots: 'index, follow, max-image-preview:large',
-      canonical: `${canonicalOrigin}/privacy`,
-      ogTitle: 'Privacy Policy | ChristmasGiftBox',
-      ogDescription:
-        'Privacy policy and non-personalized ad disclosure for christmasgiftbox.org.',
-      ogImage: OG_IMAGE_URL,
-      ssrBodyHtml: `<main><h1>Privacy Policy — ChristmasGiftBox</h1><p>Last updated: December 10, 2026 · Domain: christmasgiftbox.org</p><section><h2>1. Information We Store</h2><p>When you create a holiday gift box or leave a family note, we store only the first name/nickname, sender label, selected toys, and holiday message you submit in Cloudflare D1 so your shareable link works. We do not require registration, passwords, or email addresses.</p></section><section><h2>2. Children's Privacy &amp; Search Indexing</h2><p>Personalized gift pages (/gift/*) send noindex, nofollow headers so they are not listed in search results. Parents should avoid entering full legal names, street addresses, or phone numbers in public notes.</p></section><section><h2>3. Advertising (Google AdSense)</h2><p>We use Google AdSense (ca-pub-7364989598245798) to keep ChristmasGiftBox free. Google may use standard cookies for frequency capping and aggregated reporting under non-personalized ad settings.</p></section><section><h2>4. Contact</h2><p>Questions or removal requests for any gift code? Email us at <a href="mailto:764506248@qq.com">764506248@qq.com</a>.</p></section>${SSR_FOOTER_NAV}</main>`,
+      ssrBodyHtml: renderTrustPageHtml(page.slug),
     };
   }
 
@@ -708,8 +728,7 @@ const KNOWN_STATIC_ROUTES = new Set([
   '/christmas-countdown',
   '/create',
   '/calendar',
-  '/parents',
-  '/privacy',
+  ...TRUST_SLUGS.map((s) => `/${s}`),
   '/virtual-snowglobe',
   '/christmas-music-box',
   '/kids-christmas-games',

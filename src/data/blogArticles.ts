@@ -44,7 +44,11 @@ export type BlogSlug =
   | '3-days-of-christmas-advent-calendar'
   | '2-days-of-christmas-advent-calendar'
   | '1-day-of-christmas-advent-calendar'
-  | '0-days-of-christmas-advent-calendar';
+  | '0-days-of-christmas-advent-calendar'
+  | 'how-to-send-a-virtual-christmas-gift-box'
+  | 'classroom-advent-calendar'
+  | 'long-distance-grandparents-christmas-countdown'
+  | 'advent-calendar-ideas';
 
 export interface BlogSection {
   heading: string;
@@ -2787,6 +2791,419 @@ export const BLOG_ARTICLES: Record<BlogSlug, BlogArticle> = {
     ctaTo: '/calendar',
     relatedSlugs: ["1-day-of-christmas-advent-calendar", "online-advent-calendar"],
   },
+
+  'how-to-send-a-virtual-christmas-gift-box': {
+    slug: 'how-to-send-a-virtual-christmas-gift-box',
+    metaTitle: 'How to Send a Virtual Christmas Gift Box | ChristmasGiftBox',
+    metaDescription:
+      'Send a free virtual Christmas gift box in about 30 seconds: pick three playable toys, write a postcard, and share one private link. No account or email needed.',
+    h1: 'How to Send a Virtual Christmas Gift Box in 30 Seconds',
+    keywordBadge: 'STEP-BY-STEP GUIDE',
+    readTime: '7 min read',
+    updatedAt: '2026-12-14',
+    intro:
+      'A virtual Christmas gift box is a private web page you put together in a browser and send as a single link. The recipient opens it on a phone or tablet, unwraps the digital wrapping, and plays with the toys inside. This guide walks through the whole flow — from deciding who it is for, to choosing the moment you press send — with no account, no email address, and nothing to install.',
+    sections: [
+      {
+        heading: 'What you need before you start',
+        paragraphs: [
+          'You need about thirty seconds, a first name or nickname for the recipient, and a rough idea of which three toys they would enjoy. That is all. There is no registration step, no email confirmation, and no payment screen anywhere in the flow.',
+          'It helps to decide in advance whether the box is a small daily surprise or a one-off gift. A box sent on December 1 can be paired with the 24-door Advent calendar so the child has something to open every day; a box sent on December 24 works better as a single unboxing moment.',
+        ],
+        bullets: [
+          'A first name or nickname — never a full legal name or address',
+          'A short message from you, written in your own words',
+          'Up to three playable browser toys from the toy shelf',
+          'The device and channel you will use to send the link',
+        ],
+      },
+      {
+        heading: 'Step 1: open the Gift Builder',
+        paragraphs: [
+          'Go to the Send a Free Gift Box page. The form asks for a recipient name, a sender name, and a wrapping theme. Themes such as Northern Lights, Gingerbread, Candy Cane, and Velvet Gold change the look of the unboxing screen, not the toys inside, so pick whichever the child will recognise first.',
+          'Nothing is submitted yet at this point. You can change the name or the theme as many times as you like before generating a link, and the page does not create a record until you finish.',
+        ],
+      },
+      {
+        heading: 'Step 2: write the postcard',
+        paragraphs: [
+          'The postcard is the part a child will actually remember, so keep it short and specific. A sentence about something you did together last summer lands better than a generic holiday wish. If the box is from several relatives, one shared message reads more naturally than a list of signatures.',
+          'Avoid full names, street addresses, school names, phone numbers, and any detail that could identify a child to someone who should not have it. The message is stored so the link keeps working, and it appears to anyone holding that link.',
+        ],
+      },
+      {
+        heading: 'Step 3: pack up to three playable toys',
+        paragraphs: [
+          'The toy shelf includes a Crystal Snowglobe that swirls when shaken, a North Pole Music Box with three classic melodies, a Sky Fireworks Cannon, and a Talking Polar Bear that tells winter jokes. You can pack up to three. Fewer is often better: two toys plus a good postcard gives a child something to do without turning the page into a menu.',
+          'For younger children, the snowglobe and music box are the calmest pairing. For a child who likes noise and movement, swap in the fireworks cannon. You can preview each toy in the demo gift room before you commit.',
+        ],
+        bullets: [
+          'Calm option: Crystal Snowglobe + North Pole Music Box',
+          'Lively option: Sky Fireworks Cannon + Talking Polar Bear',
+          'Use Pause FX in the top bar if animations are too much',
+        ],
+      },
+      {
+        heading: 'Step 4: generate the link and send it',
+        paragraphs: [
+          'Press the generate button and you will get a private JOLLY-XXXXX link. Copy it into a family message, a text to a parent, or a group chat with the relatives who helped. The link opens directly in a browser on any device — the recipient does not need an app, an account, or a password.',
+          'Treat the link itself as the secret. It is excluded from search engines with noindex, nofollow and is never listed on the site, but it is not password protected. Share it with the people who should see the message inside and no one else.',
+        ],
+      },
+      {
+        heading: 'Timing, time zones, and when to press send',
+        paragraphs: [
+          'If the child and the sender are in different time zones, send the link on the recipient’s morning rather than yours. A message that arrives at 6 a.m. local time is likely to be opened before the family’s own plans begin; one that arrives late at night may sit unread until the next day.',
+          'For a box tied to the 24-door countdown, December 1 is the natural moment. For a last-minute gift, the evening of December 24 works well. If you are sending to a classroom, check the school’s device policy first and send the link to the teacher rather than to individual students.',
+        ],
+      },
+      {
+        heading: 'A short template for grandparents',
+        paragraphs: [
+          'If you are writing on behalf of a grandparent who is not comfortable with a new website, a single paragraph is enough: who the box is for, one shared memory, and a line saying it can be opened on any phone. For example: "For Mia — I still laugh about the snowman we built in March. Here are three little North Pole surprises you can open on the tablet. No app to install, just tap the link. Love, Grandma."',
+          'The wording matters less than the fact that it sounds like the person. Families consistently report that a plain, specific sentence beats a polished generic greeting.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Does the recipient need to install anything?',
+        answer: 'No. The gift box opens in any modern browser on a phone, tablet, or desktop. There is no app download, no plugin, and no account to create.',
+      },
+      {
+        question: 'Is the gift link private?',
+        answer: 'It is unguessable, excluded from search engines with noindex, nofollow, and never listed publicly. It is not password protected, so treat the link itself as the secret and share it only with the intended family.',
+      },
+      {
+        question: 'Can I edit a gift box after sending the link?',
+        answer: 'The generated room keeps the name, postcard, and toys you chose when you created it. If you need a change, the simplest route is to create a new box and send the new link.',
+      },
+      {
+        question: 'How many toys can I include?',
+        answer: 'Up to three. Two is usually the sweet spot for younger children — one calm toy and one interactive one — so the page feels like a gift rather than a menu.',
+      },
+      {
+        question: 'What should I avoid writing in the postcard?',
+        answer: 'Full legal names, addresses, phone numbers, school names, and photos. The message is saved so the link keeps working, and anyone with the link can read it.',
+      },
+      {
+        question: 'Can relatives add notes afterwards?',
+        answer: 'Yes. Gift rooms have a cheer-note area where people holding the link can leave short messages without logging in. Private rooms stay out of search results.',
+      },
+    ],
+    ctaLabel: 'OPEN THE GIFT BOX BUILDER',
+    ctaTo: '/create',
+    relatedSlugs: [
+      'christmas-gift-box-for-kids-online',
+      'free-online-christmas-gift-box-no-signup',
+      'christmas-gifts-for-grandchildren-far-away',
+    ],
+  },
+  'classroom-advent-calendar': {
+    slug: 'classroom-advent-calendar',
+    metaTitle: 'Classroom Advent Calendar on One Screen | ChristmasGiftBox',
+    metaDescription:
+      'How to run a 24-day classroom Advent calendar with one shared screen: a five-minute daily routine, setup steps, privacy checks, and ways to keep the whole class involved.',
+    h1: 'A Classroom Advent Calendar That Works on One Screen',
+    keywordBadge: 'FOR TEACHERS',
+    readTime: '8 min read',
+    updatedAt: '2026-12-14',
+    intro:
+      'A classroom Advent calendar has a different job from a family one. It has to work for twenty-five children at once, fit inside a few minutes of a school day, and survive the days when a teacher has no time to prepare anything. This guide covers a one-screen routine built around the 24 public doors, with no student accounts, no printed handouts, and no data collected from children.',
+    sections: [
+      {
+        heading: 'Why a single screen works better than one device per child',
+        paragraphs: [
+          'Handing every child a device turns a two-minute ritual into a classroom management task. Some screens load slowly, someone always taps the wrong door, and the shared moment disappears into twenty-four separate ones. A single projector or interactive whiteboard keeps the countdown collective: the class sees the same door open at the same time and talks about it together.',
+          'A shared screen also removes the privacy question entirely. No child types a name, no child creates anything, and no student data is stored. The teacher opens a public page; the class watches.',
+        ],
+      },
+      {
+        heading: 'Setting it up before December',
+        paragraphs: [
+          'Bookmark the Advent calendar page on the classroom computer and check it once on the actual projector, ideally during a quiet period. Confirm that audio works if you plan to use the music box, and locate the Pause FX toggle in advance so you can calm the animations for a group that finds them distracting.',
+          'Decide who opens the door. Rotating the job gives every child a turn and takes three seconds to organise: one name per day on a list by the board. It is a small piece of classroom responsibility that children take surprisingly seriously.',
+        ],
+        bullets: [
+          'Bookmark the calendar on the display computer',
+          'Test audio and the Pause FX toggle once',
+          'Post a 24-name rota for who opens each door',
+          'Agree on a fixed time — after registration or just before home time',
+        ],
+      },
+      {
+        heading: 'A five-minute daily routine',
+        paragraphs: [
+          'Keep the structure identical every day. Ask the designated child to open the door, read the short story card aloud, give the class thirty seconds to react, and ask one question that connects the card to something they are learning or something that happened that week. Then close the tab.',
+          'The predictability is the point. Children who struggle with transitions benefit from knowing exactly how long this will take and what happens next. Ending while they still want more is better than letting the activity sprawl into lesson time.',
+        ],
+      },
+      {
+        heading: 'Getting the whole class involved without accounts',
+        paragraphs: [
+          'Involvement does not need a login. Ask for a show of hands on which illustration they liked, let one child describe the colours to the class, or invite a pair to invent the next sentence of the North Pole story. Older groups can keep a class countdown chart on paper and tick off each door together.',
+          'If you want written responses, use exercise books rather than a website. Nothing about this routine requires a child to submit text to a server.',
+        ],
+      },
+      {
+        heading: 'Privacy and parent communication',
+        paragraphs: [
+          'The public calendar is free, has no sign-up, and does not collect student information. Advertising on the site is contextual and non-personalized, which matters more in a school setting than it does at home. Even so, it is worth checking your school’s policy on third-party advertising before putting any ad-supported page on a classroom display.',
+          'A one-line note to families is usually enough: the class opens one free illustrated door each day on the shared screen, children do not create accounts, and no names or work are submitted. Parents who would rather their child not take part can be given an alternative without any awkwardness.',
+        ],
+      },
+      {
+        heading: 'Keeping the routine going for all 24 days',
+        paragraphs: [
+          'The first week is easy; the second week is where classroom countdowns usually fail. Put the door-opening rota somewhere visible so the class reminds you, not the other way round. On inset days, trips, or a shortened timetable, opening two doors in one sitting is fine — nothing breaks, and no one has to catch up.',
+          'If the display is unavailable, read the day’s story card from a phone instead of skipping the ritual. Consistency matters more than the size of the screen.',
+        ],
+      },
+      {
+        heading: 'Common mistakes',
+        paragraphs: [
+          'The biggest one is treating the calendar as a reward that can be withdrawn; it works better as a predictable shared pause. The second is letting it grow into a fifteen-minute activity. The third is projecting a personalized gift room by mistake — those pages are private family spaces and are marked noindex for a reason, so keep the browser on the public calendar.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Do students need accounts or devices?',
+        answer: 'No. The teacher opens one public page on a shared screen. No student types a name, creates anything, or submits data.',
+      },
+      {
+        question: 'How long should the daily routine take?',
+        answer: 'Two to five minutes. Open the door, read the short story card aloud, ask one question, and close the tab while the class is still engaged.',
+      },
+      {
+        question: 'Are there adverts on the classroom page?',
+        answer: 'The site is ad-supported with contextual, non-personalized ads. Check your school policy on third-party advertising before putting any ad-supported page on a display.',
+      },
+      {
+        question: 'What if we miss a day?',
+        answer: 'Open two doors in one sitting, or simply start from today. There is no penalty and no progress to lose — the calendar is not a graded task.',
+      },
+      {
+        question: 'Can children who find animation overwhelming still take part?',
+        answer: 'Yes. The Pause FX toggle in the top bar stops the snow and particle effects, and the story card can be read aloud without any animation at all.',
+      },
+      {
+        question: 'Can I use a personalized gift room in class?',
+        answer: 'We do not recommend it. Gift rooms contain family messages and cheer notes and are private by design. Use the public 24-door calendar for a shared display.',
+      },
+    ],
+    ctaLabel: 'OPEN THE 24-DOOR CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: [
+      'classroom-christmas-countdown-activities',
+      'online-advent-calendar',
+      'non-chocolate-advent-calendar-for-kids',
+    ],
+  },
+  'long-distance-grandparents-christmas-countdown': {
+    slug: 'long-distance-grandparents-christmas-countdown',
+    metaTitle: 'Christmas Countdown for Grandparents Far Away | ChristmasGiftBox',
+    metaDescription:
+      'A simple daily Christmas countdown for grandparents who live far away: one shared door, a private gift room for notes, and practical advice on time zones and sending timing.',
+    h1: 'A Christmas Countdown for Grandparents Far Away',
+    keywordBadge: 'LONG-DISTANCE FAMILY',
+    readTime: '8 min read',
+    updatedAt: '2026-12-14',
+    intro:
+      'Distance does not remove a grandparent from December; it just removes the easy, unplanned moments — the extra hour on the sofa, the story read twice, the small present handed over at the door. A shared countdown gives those moments a fixed place. This guide is about setting up one small daily ritual that a grandparent can actually maintain from another city or another country.',
+    sections: [
+      {
+        heading: 'What distance actually takes away',
+        paragraphs: [
+          'Video calls are good for birthdays and bad for ordinary Tuesdays. A scheduled call every evening in December is a lot of pressure on both households, and a call that runs late is usually the first thing dropped when dinner, homework, or a tired child gets in the way.',
+          'A countdown works because it asks for very little. One door, one short message, once a day. It is asynchronous by nature: a grandparent can open their door at breakfast in one time zone and the child can open theirs after school in another, and they still have something specific to talk about on the next call.',
+        ],
+      },
+      {
+        heading: 'The simplest shared setup',
+        paragraphs: [
+          'Use the public 24-door calendar as the common reference and one private gift room as the family space. The calendar needs nothing from anyone — no account, no email, no install — which makes it the easiest thing to explain to a relative who is not confident with new websites.',
+          'The gift room holds a short postcard and, if the family wants, cheer notes from relatives. Send that link once at the start of December rather than trying to send a new surprise every day. One stable link is much easier for a grandparent to find again than twenty-four separate messages.',
+        ],
+        bullets: [
+          'One public calendar as the shared daily reference',
+          'One private gift link, sent once and bookmarked',
+          'A short postcard written in the grandparent’s own voice',
+          'A fixed, low-pressure time for the family to open the door',
+        ],
+      },
+      {
+        heading: 'Writing notes that survive the distance',
+        paragraphs: [
+          'The best notes are small and concrete. A memory of a particular afternoon, a question about something the child is building, or a line about the weather where the grandparent lives gives a child something real to answer. Generic seasonal greetings blur together by the fourth day.',
+          'If a grandparent is not comfortable typing, a parent can write down a sentence during a phone call and add it on their behalf. The point is the voice, not who pressed the keys.',
+        ],
+      },
+      {
+        heading: 'Time zones without the arithmetic',
+        paragraphs: [
+          'Pick the child’s local time and keep it fixed. A door opened after dinner in the child’s home is a reliable anchor; a door opened at the grandparent’s convenience can land at 5 a.m. for the child. Most families do better with a note that says "we open door 7 after dinner" than with a shared calendar invite.',
+          'If the gap is large enough that the same calendar date barely overlaps, stop trying to synchronise. Let each household open its own door and use the next call to compare what was behind it. The small difference becomes part of the conversation.',
+        ],
+      },
+      {
+        heading: 'A plain-language guide to send to a grandparent',
+        paragraphs: [
+          'Three sentences are enough: "Tap this link on your phone or computer. It opens a Christmas picture every day from December 1 to 24 — nothing to install and no password. If you want to leave a note for the children, there is a box on the page; I can show you on our next call."',
+          'Avoid words like account, sign-up, cookie, browser, or device settings. None of them apply here, and each one creates a reason not to try. A screenshot of the open door helps more than any explanation of how the site works.',
+        ],
+      },
+      {
+        heading: 'When a family member is away for the whole season',
+        paragraphs: [
+          'For military families, shift workers, or anyone travelling through December, the countdown is unusually forgiving. Missing three days does not break anything; doors can be opened late, and no progress is lost. That is a quiet advantage over a paper calendar where an empty window is visible every morning.',
+          'A recorded voice note or a photo of the day’s door, sent alongside the link, often means more than any digital toy. Keep the technology in the background and the person in the foreground.',
+        ],
+      },
+      {
+        heading: 'After December 24',
+        paragraphs: [
+          'The countdown ends on Christmas Eve, but the gift room does not have to disappear on the 25th. Families often keep the link through the new year so the postcard and notes can be reread. If you would rather it be removed, the Contact page explains how to request deletion with the gift code.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Does a grandparent need to create an account?',
+        answer: 'No. Both the public 24-door calendar and the private gift link open directly in a browser with no sign-up, no password, and no app download.',
+      },
+      {
+        question: 'Can relatives leave notes in the gift room?',
+        answer: 'Yes. Anyone holding the private link can add a short cheer note without logging in. The room stays out of search results.',
+      },
+      {
+        question: 'What if we are in very different time zones?',
+        answer: 'Anchor the routine to the child’s local time and stop trying to synchronise exactly. Each household can open its own door and compare notes on the next call.',
+      },
+      {
+        question: 'What happens if several days are missed?',
+        answer: 'Nothing breaks. Doors can be opened late and there is no progress to lose. Unlike a paper calendar, there is no row of empty windows to explain.',
+      },
+      {
+        question: 'Is the gift link safe to send in a family group chat?',
+        answer: 'Yes, if that group is only the intended family. The link is excluded from search engines but is not password protected, so avoid public groups or social posts.',
+      },
+      {
+        question: 'Can we remove the gift room afterwards?',
+        answer: 'Yes. Email the address on the Contact page with the JOLLY-XXXXX code and we will delete the room and its notes.',
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: [
+      'christmas-gifts-for-grandchildren-far-away',
+      'advent-calendar-for-friends-long-distance',
+      'friends-advent-calendar-with-notes',
+    ],
+  },
+  'advent-calendar-ideas': {
+    slug: 'advent-calendar-ideas',
+    metaTitle: 'Advent Calendar Ideas: Pick Your 24-Day Countdown | ChristmasGiftBox',
+    metaDescription:
+      'A practical index of Advent calendar ideas by situation: family bedtime, group chats, classrooms, long-distance relatives, and late starts. See what each needs and how to begin.',
+    h1: 'Advent Calendar Ideas: Pick the Right 24-Day Countdown',
+    keywordBadge: 'SCENE-BY-SCENE INDEX',
+    readTime: '7 min read',
+    updatedAt: '2026-12-14',
+    intro:
+      'Most "Advent calendar ideas" lists are really shopping lists. This one is an index of ways to run a December countdown on a browser, organised by the situation you are actually in. Each option below states who it suits, how many minutes it takes, and what you need to do first — so you can pick one and start today rather than reading twenty more articles.',
+    sections: [
+      {
+        heading: 'If you want a calm family bedtime ritual',
+        paragraphs: [
+          'Use the public 24-door calendar with one door an evening. It needs no preparation, takes two to five minutes, and ends on Christmas Eve. Pair the illustrated card with reading aloud, and close the tab before the session turns into open-ended screen time.',
+          'Start here: /calendar. The Parents Guide covers screen-time suggestions, what is stored, and how to turn off the particle effects.',
+        ],
+        bullets: ['Who: parents with children at home', 'Time: 2–5 minutes a day', 'Start: open /calendar'],
+      },
+      {
+        heading: 'If you are organising a group chat',
+        paragraphs: [
+          'A friends-fill calendar works differently: you create one link, other people claim doors, and the surprise is not knowing who wrote what. It suits a group of friends, a dispersed family, or a team that wants a shared December joke. It needs one organiser for about a minute and then a gentle nudge around the 10th.',
+          'Start here: /friends-advent-calendar-group-chat, or the free no-sign-up guide at /free-friends-advent-calendar-no-signup. For what to write, /friends-advent-calendar-with-notes collects twenty-four note prompts.',
+        ],
+        bullets: ['Who: friends, cousins, or a team chat', 'Time: 1 minute to set up, then a note whenever', 'Start: /friends-advent-calendar-group-chat'],
+      },
+      {
+        heading: 'If you have one screen and a whole class',
+        paragraphs: [
+          'Put the public calendar on the shared display and rotate who opens the door. No student accounts, no data collection, no printed handouts. A fixed five-minute slot after registration is easier to sustain than an elaborate activity.',
+          'Start here: /classroom-advent-calendar. The existing countdown-activities guide covers longer classroom projects if you want something more involved.',
+        ],
+        bullets: ['Who: teachers with one projector', 'Time: 2–5 minutes a day', 'Start: /classroom-advent-calendar'],
+      },
+      {
+        heading: 'If the family is spread across cities or time zones',
+        paragraphs: [
+          'Use the public calendar as the shared reference and one private gift room as the family space. Send the link once, anchor the routine to the child’s local time, and let each household open its own door. This is the lowest-effort option for a grandparent who is not comfortable with new websites.',
+          'Start here: /long-distance-grandparents-christmas-countdown and /advent-calendar-for-friends-long-distance.',
+        ],
+        bullets: ['Who: grandparents, relatives abroad, travelling parents', 'Time: asynchronous, no synchronised call needed', 'Start: /long-distance-grandparents-christmas-countdown'],
+      },
+      {
+        heading: 'If you are starting late, or it is already Christmas Eve',
+        paragraphs: [
+          'A countdown does not have to begin on December 1. The day-number guides cover shorter starts — a 19-day plan, a one-week mini countdown, a three-day wind-down, and what to do on Christmas Day itself. Each is written for the actual date rather than being the same article with a number swapped.',
+          'Start here: /19-days-of-christmas-advent-calendar for a mid-month start, /3-days-of-christmas-advent-calendar for the last few days, and /0-days-of-christmas-advent-calendar for the day itself.',
+        ],
+        bullets: ['Who: anyone who forgot December 1', 'Time: whatever is left', 'Start: pick the number that matches today\'s date'],
+      },
+      {
+        heading: 'If you want to build something yourself',
+        paragraphs: [
+          'The Gift Builder lets you pack up to three playable browser toys, choose wrapping, and write a postcard, then share one private link. It is the closest digital equivalent to putting together a box by hand. The step-by-step walkthrough is at /how-to-send-a-virtual-christmas-gift-box.',
+          'Classic toy options include a shakeable Crystal Snowglobe, a North Pole Music Box, fireworks, and a talking polar bear. The individual toy pages are linked under Explore in the footer.',
+        ],
+        bullets: ['Who: a parent, relative, or friend making one gift', 'Time: about 30 seconds', 'Start: /create'],
+      },
+      {
+        heading: 'What not to do',
+        paragraphs: [
+          'Do not create a new calendar for every person in the family; one shared link is easier for everyone to find again. Do not put a child’s full name, address, or school in a postcard. Do not post a private gift link in a public place. And do not turn a two-minute daily pause into a twenty-minute session — the ritual survives because it is small.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which option needs the least setup?',
+        answer: 'The public 24-door calendar. Open it on any browser, one door a day, with no account, no email, and nothing to configure.',
+      },
+      {
+        question: 'Which works for people in different time zones?',
+        answer: 'The public calendar plus one private gift link. Each household opens its own door; there is no need for a synchronised call.',
+      },
+      {
+        question: 'Can I start after December 1?',
+        answer: 'Yes. Doors can be opened late, and the day-number guides cover shorter countdowns from 23 days down to Christmas Day itself.',
+      },
+      {
+        question: 'Is there an option with no student accounts for a classroom?',
+        answer: 'Yes. Use one shared screen with the public calendar. No child types a name or submits anything.',
+      },
+      {
+        question: 'Do I need to buy or download anything?',
+        answer: 'No. Every option here is free and browser-based. There are no paid doors, no app downloads, and no printable purchases required.',
+      },
+      {
+        question: 'Where do I start if I only have thirty seconds?',
+        answer: 'Open the Gift Builder at /create, write one short postcard, pack two toys, and send the generated link. That is the whole flow.',
+      },
+    ],
+    ctaLabel: 'OPEN THE 24-DOOR CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: [
+      'online-advent-calendar',
+      '24-days-of-christmas-advent-calendar',
+      'friends-advent-calendar-group-chat',
+      'non-chocolate-advent-calendar-for-kids',
+      'how-to-send-a-virtual-christmas-gift-box',
+    ],
+  },
 };
 
 export const BLOG_ARTICLE_LIST: BlogArticle[] = Object.values(BLOG_ARTICLES);
@@ -2816,6 +3233,7 @@ export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
       { label: 'Send a Free Gift Box', to: '/create' },
       { label: 'Friends Advent Calendar', to: '/friends-advent-calendar' },
       { label: 'All Holiday Guides', to: '/blog' },
+      { label: 'Advent Calendar Ideas', to: '/advent-calendar-ideas' },
     ],
   },
   {
@@ -2842,6 +3260,7 @@ export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
       { label: 'DIY Card & Gift in 30s', to: '/diy-digital-christmas-gift-box-with-postcard' },
       { label: 'Last-Minute Gifts for Kids', to: '/last-minute-christmas-gifts-for-kids' },
       { label: 'Gifts for Nieces & Nephews', to: '/christmas-gifts-for-nieces-and-nephews' },
+      { label: 'How to Send a Virtual Gift Box', to: '/how-to-send-a-virtual-christmas-gift-box' },
     ],
   },
   {
@@ -2856,6 +3275,8 @@ export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
       { label: 'Virtual Snowglobe', to: '/virtual-snowglobe' },
       { label: 'Christmas Music Box', to: '/christmas-music-box' },
       { label: 'Kids Christmas Games', to: '/kids-christmas-games' },
+      { label: 'Classroom Advent Calendar', to: '/classroom-advent-calendar' },
+      { label: 'Grandparents Far Away', to: '/long-distance-grandparents-christmas-countdown' },
     ],
   },
   {
@@ -2863,6 +3284,9 @@ export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
     links: [
       { label: 'For Parents', to: '/parents' },
       { label: 'Privacy Policy', to: '/privacy' },
+      { label: 'About This Site', to: '/about' },
+      { label: 'Contact Us', to: '/contact' },
+      { label: 'Terms of Use', to: '/terms' },
     ],
   },
 ];

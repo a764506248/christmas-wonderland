@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { ArrowLeft, ArrowRight, Calendar, Gift, Sparkles } from 'lucide-vue-next';
 import { CALENDAR_DOORS } from '../data/calendarDoors';
-import { getDoorEnrichment, getRelatedDoors } from '../data/doorDetails';
+import { getDoorActivity, getDoorEnrichment, getRelatedDoors } from '../data/doorDetails';
 import { useCelebration } from '../composables/useCelebration';
 import { playDoorOpenChime } from '../utils/sound';
 
@@ -18,6 +18,7 @@ const dayNum = computed(() => {
 
 const door = computed(() => CALENDAR_DOORS.find((d) => d.id === dayNum.value) ?? CALENDAR_DOORS[0]);
 const enrichment = computed(() => getDoorEnrichment(door.value.id));
+const activity = computed(() => getDoorActivity(door.value.id));
 const relatedDoors = computed(() => getRelatedDoors(door.value));
 const prevDay = computed(() => (dayNum.value > 1 ? dayNum.value - 1 : 24));
 const nextDay = computed(() => (dayNum.value < 24 ? dayNum.value + 1 : 1));
@@ -103,12 +104,42 @@ function celebrateDoor(e: MouseEvent) {
             <ArrowRight :size="15" />
           </RouterLink>
         </nav>
+
+        <section class="door-extra">
+          <h2>A Five-Minute Family Activity for Day {{ door.id }}</h2>
+          <p>{{ activity.familyActivity }}</p>
+        </section>
+        <section class="door-extra">
+          <h2>Countdown Tip for Day {{ door.id }}</h2>
+          <p>{{ activity.countdownTip }}</p>
+        </section>
       </div>
     </div>
   </div>
 </template>
 
 <style scoped>
+.door-extra {
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid rgba(255, 246, 229, 0.22);
+  border-radius: 16px;
+  background: rgba(11, 20, 48, 0.55);
+}
+
+.door-extra h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: #ffc83d;
+}
+
+.door-extra p {
+  margin: 0;
+  line-height: 1.65;
+  color: #fff6e5;
+}
+
 .door-page {
   padding-top: 6rem;
   padding-bottom: 3rem;
