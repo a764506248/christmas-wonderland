@@ -113,7 +113,8 @@ digital-advent-calendar / games / flowers
 
 1. **已补核心词主文章（2026-12-14）**：竞品有 `/online-advent-calendar` 落地页，我们此前只有长尾变体。新增 `/online-advent-calendar` 加重版指南：7 个内容 H2 + 5 条 FAQ，覆盖「是什么 / 三种形式 / 儿童安全 / 如何搭建 / 保持习惯 / 纸质对比 / 常见错误」；title 60 字符精准匹配核心词。给它三条加权内链：首页 SSR editorial 自然链接、footer「Advent & Family Guides」置顶、sitemap priority 0.85。提交 `9800dc2`，线上验证 200 / H1 唯一 / footer 32 条 / sitemap 56 个 URL。
 2. **首页 SEO 文本已扩**：SSR `home` editorial 已加一段指向核心词指南的自然内链；如继续扩写，目标词可转向 `friends advent calendar` / `advent with friends`。
-3. **再补 6–8 篇人群/场景长尾**：竞品 17 个，我们 21 篇但主题分布不同；缺口如 `advent-calendar-for-sister`、`-for-teachers`、`group-chat-advent-calendar` 可补。内容必须写我们真实有的功能（24 门、JOLLY 链接、3 个玩具、noindex 礼物房、无账号、非个性化广告）。
+3. **`24 days of christmas advent calendar` 不批量造文，改为强化 24 个 door 页（2026-12-14）**：搜索该词前 5 条全是 Amazon 商品页（购物意图，非网页工具意图），且 24→0 批量变体属 scaled content abuse / doorway pages，有整站处罚风险。用户选择强化现有页面。做法：新增 `doorSeo()`，24 个 door 的 title 统一为 `Day N: 短标题 | 24-Day Advent Calendar`（51–55 字符，避免截断），description 统一含 `24 days of Christmas advent calendar` 核心词 + 各自独特标题/副标题；SSR body 增加 `24 days of Christmas advent calendar` 语境句、全部 24 门链接、online advent calendar 指南链接，H2 带上 Day N 与 24-Day 语境。验证：24 页全通过（H1 唯一 / 描述含核心词 / 标题≤60 / 内链齐全），build + 7 测试通过。提交 `4cce77c`。
+4. **再补 6–8 篇人群/场景长尾**：竞品 17 个，我们 21 篇但主题分布不同；缺口如 `advent-calendar-for-sister`、`-for-teachers`、`group-chat-advent-calendar` 可补。内容必须写我们真实有的功能（24 门、JOLLY 链接、3 个玩具、noindex 礼物房、无账号、非个性化广告）。
 3. **不要追 UGC 页面索引**：我们的 `/gift/:code` 是私密礼物房，坚持 `noindex, nofollow`。这是儿童隐私底线，也是和竞品拉开信任差距的地方。
 4. **若要精确数据**：Google Search Console 看自己站的真实展示/点击；竞品 800 条真实清单需要 Ahrefs/Semrush/SerpAPI，免费搜索拿不到。
 
