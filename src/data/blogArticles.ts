@@ -19,7 +19,32 @@ export type BlogSlug =
   | 'friends-advent-calendar-ideas'
   | 'virtual-advent-calendar-with-friends'
   | 'adventwithfriends-no-signup-calendar'
-  | 'online-advent-calendar';
+  | 'online-advent-calendar'
+  | '24-days-of-christmas-advent-calendar'
+  | '23-days-of-christmas-advent-calendar'
+  | '22-days-of-christmas-advent-calendar'
+  | '21-days-of-christmas-advent-calendar'
+  | '20-days-of-christmas-advent-calendar'
+  | '19-days-of-christmas-advent-calendar'
+  | '18-days-of-christmas-advent-calendar'
+  | '17-days-of-christmas-advent-calendar'
+  | '16-days-of-christmas-advent-calendar'
+  | '15-days-of-christmas-advent-calendar'
+  | '14-days-of-christmas-advent-calendar'
+  | '13-days-of-christmas-advent-calendar'
+  | '12-days-of-christmas-advent-calendar'
+  | '11-days-of-christmas-advent-calendar'
+  | '10-days-of-christmas-advent-calendar'
+  | '9-days-of-christmas-advent-calendar'
+  | '8-days-of-christmas-advent-calendar'
+  | '7-days-of-christmas-advent-calendar'
+  | '6-days-of-christmas-advent-calendar'
+  | '5-days-of-christmas-advent-calendar'
+  | '4-days-of-christmas-advent-calendar'
+  | '3-days-of-christmas-advent-calendar'
+  | '2-days-of-christmas-advent-calendar'
+  | '1-day-of-christmas-advent-calendar'
+  | '0-days-of-christmas-advent-calendar';
 
 export interface BlogSection {
   heading: string;
@@ -1632,6 +1657,1131 @@ export const BLOG_ARTICLES: Record<BlogSlug, BlogArticle> = {
       'christmas-gift-box-advent-calendar-guide',
     ],
   },
+  '24-days-of-christmas-advent-calendar': {
+    slug: '24-days-of-christmas-advent-calendar',
+    metaTitle: "24 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "24 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "24 Days of Christmas Advent Calendar: The Complete Guide",
+    keywordBadge: "24 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "A 24 days of christmas advent calendar is the classic December countdown: one door a day from December 1 to Christmas Eve. This guide explains how the 24-day format works, what to put behind each door, and how to run one without an account, an app, or a shopping list.",
+    sections: [
+      {
+        heading: "Why 24 days is the standard",
+        paragraphs: ["The 24-day countdown comes from the Advent tradition of marking the weeks before Christmas. Most calendars open one door each day from December 1 through December 24, ending on Christmas Eve. A 24 days of christmas advent calendar keeps that rhythm intact and gives families a small daily moment to look forward to."],
+      },
+      {
+        heading: "What goes behind each door",
+        paragraphs: ["Traditional calendars hide chocolate. Modern ones hide far more: a short note from a relative, a printable keepsake, a winter story, or a playable web toy. ChristmasGiftBox uses illustrated doors with a keepsake or effect behind each one, so nothing has to be bought, wrapped, or shipped."],
+      },
+      {
+        heading: "How to run the 24-day countdown",
+        paragraphs: ["Open the calendar each day on your own device and tap the door for today's date. There is no sign-up and no email field. If you want a personal surprise alongside it, pack a gift room with up to three browser toys and share one JOLLY-XXXXX link with the family."],
+      },
+      {
+        heading: "Make the 24 days your own",
+        paragraphs: ["Pick a fixed time — after dinner works well for most families — and treat the door as a small ritual rather than another screen session. Use the Pause FX toggle if the snow and particle effects are distracting. The point is the daily pause, not the animation."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is a 24-day advent calendar free?",
+        answer: "Yes. The 24 doors on ChristmasGiftBox are free to open, need no account, and require no app download. The site is supported by non-personalized advertising.",
+      },
+      {
+        question: "Can friends add notes to the doors?",
+        answer: "Personal gift rooms have a cheer-note area where relatives can leave short messages without logging in. Private rooms are set to noindex so those notes stay out of search results.",
+      },
+      {
+        question: "Do I have to start on December 1?",
+        answer: "No. Doors follow the date, but you can open the calendar any day in December and use the preview option to look at all 24 doors before the month begins.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["online-advent-calendar", "23-days-of-christmas-advent-calendar"],
+  },
+  '23-days-of-christmas-advent-calendar': {
+    slug: '23-days-of-christmas-advent-calendar',
+    metaTitle: "23 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "23 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "23 Days of Christmas: Starting a Countdown Late",
+    keywordBadge: "23 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "Started the countdown on December 2? A 23 days of christmas advent calendar still works. This guide covers how to catch up gracefully, which doors to open first, and why a shortened countdown is perfectly fine for families.",
+    sections: [
+      {
+        heading: "It is not too late to start",
+        paragraphs: ["Families often miss December 1 — travel, school runs, or simply forgetting. A 23 days of christmas advent calendar is not a broken version of the ritual; it is the same daily habit with the first door already behind you. Open today's door and carry on."],
+      },
+      {
+        heading: "Catch up without rushing",
+        paragraphs: ["Resist the urge to open every missed door at once. The countdown works because it is one door per day. If you want to revisit door 1, open it as a bonus on a quiet evening, then return to the current date."],
+      },
+      {
+        heading: "Shorter calendars are normal",
+        paragraphs: ["Not every calendar has 24 doors. Some families use a 25-day version ending on Christmas Day, others stop at 12. What matters is consistency, not the number printed on the box."],
+      },
+      {
+        heading: "Keep the habit going",
+        paragraphs: ["Send the calendar link to grandparents or friends and ask each person to add a note in the gift room. A shared countdown is easier to maintain than one you have to remember alone."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I still make a calendar on December 2?",
+        answer: "Yes. On ChristmasGiftBox you can create a calendar and open the current day's door immediately. No account or email is required.",
+      },
+      {
+        question: "What if I missed the first few days?",
+        answer: "Open the door for today and continue from there. You can revisit earlier doors later, but there is no penalty for starting late.",
+      },
+      {
+        question: "Is a 23-day calendar less traditional?",
+        answer: "The Advent countdown is a flexible family custom. A shorter or late-starting calendar keeps the daily ritual, which is the part children actually remember.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["24-days-of-christmas-advent-calendar", "online-advent-calendar", "22-days-of-christmas-advent-calendar"],
+  },
+  '22-days-of-christmas-advent-calendar': {
+    slug: '22-days-of-christmas-advent-calendar',
+    metaTitle: "22 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "22 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "22 Days of Christmas: A DIY Paper Chain Calendar",
+    keywordBadge: "22 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "A paper chain is the cheapest 22 days of christmas advent calendar you can build. This guide covers materials, how to number the links, what to write inside each one, and how to hang it where the whole family will see it.",
+    sections: [
+      {
+        heading: "What you need",
+        paragraphs: ["Coloured paper, scissors, glue or tape, and a pen. Cut strips about 20 cm by 4 cm — 22 strips for a 22-day chain. That is the entire supply list, and most of it is already in a kitchen drawer."],
+      },
+      {
+        heading: "Build and number the chain",
+        paragraphs: ["Loop the first strip into a ring and secure it. Thread the second strip through the first before closing it, and repeat. Number each link 1 to 22 as you go, so the countdown reads in order when hung."],
+      },
+      {
+        heading: "What to write inside",
+        paragraphs: ["Short and specific beats long and sentimental. A shared memory, a joke, a song title, or a small plan — 'hot chocolate on the 20th, my treat' — gives the person opening it something real. Specific lines are the ones people keep."],
+      },
+      {
+        heading: "Pair it with a digital door",
+        paragraphs: ["A paper chain is tactile; a browser calendar travels. Run both: the chain stays on the mantelpiece and a ChristmasGiftBox link lets relatives in other cities leave notes for the same 22 days."],
+      },
+    ],
+    faqs: [
+      {
+        question: "How long does a 22-link paper chain take?",
+        answer: "About twenty minutes with a helper, longer with younger children. Cutting all the strips first makes the assembly much faster.",
+      },
+      {
+        question: "Can I reuse the chain next year?",
+        answer: "Yes, if you use tape or removable glue. Write on small slips you can swap out, or keep the notes as a record and rebuild the chain each December.",
+      },
+      {
+        question: "Is paper chain better than a chocolate calendar?",
+        answer: "It depends on the family. A chain costs almost nothing and avoids sugar before school; a chocolate calendar gives a small daily treat. Many families run both.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["23-days-of-christmas-advent-calendar", "online-advent-calendar", "21-days-of-christmas-advent-calendar"],
+  },
+  '21-days-of-christmas-advent-calendar': {
+    slug: '21-days-of-christmas-advent-calendar',
+    metaTitle: "21 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "21 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "21 Days of Christmas: Three Weeks of Countdown Ideas",
+    keywordBadge: "21 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "Three weeks is a useful length for a family countdown. This guide explains how a 21 days of christmas advent calendar fits into December, how to theme each week, and how to keep the last week from feeling rushed.",
+    sections: [
+      {
+        heading: "Why three weeks works well",
+        paragraphs: ["Twenty-one days covers most of Advent without running into the final-day scramble. A 21 days of christmas advent calendar gives each week a shape: opening, middle, and the run-up to Christmas Eve."],
+      },
+      {
+        heading: "Give each week a theme",
+        paragraphs: ["Week one can be small jokes and nicknames, week two shared memories, week three thank-yous and plans. A loose theme removes the blank-page problem without turning the countdown into homework."],
+      },
+      {
+        heading: "Involve more than one person",
+        paragraphs: ["A countdown is easier to sustain when the whole family contributes. Share a ChristmasGiftBox gift-room link and let relatives add notes from their own phones, no account needed."],
+      },
+      {
+        heading: "Leave room for the unexpected",
+        paragraphs: ["Keep two or three doors unplanned. A spontaneous note on the 19th often lands better than one written three weeks earlier, and it keeps the calendar feeling alive."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is 21 days a real Advent calendar length?",
+        answer: "There is no fixed rule. Traditional calendars use 24 or 25 doors, but shorter 21-day versions are common for families who want a three-week rhythm.",
+      },
+      {
+        question: "How do I stop the last week feeling rushed?",
+        answer: "Fill the final week's doors in advance, even with short lines. Then the days only require opening, not writing.",
+      },
+      {
+        question: "Can children write the notes themselves?",
+        answer: "Yes. Short notes suit younger writers, and a shared family calendar lets everyone contribute at their own pace.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["22-days-of-christmas-advent-calendar", "online-advent-calendar", "20-days-of-christmas-advent-calendar"],
+  },
+  '20-days-of-christmas-advent-calendar': {
+    slug: '20-days-of-christmas-advent-calendar',
+    metaTitle: "20 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "20 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "20 Days of Christmas: Non-Candy Advent Calendar Fillers",
+    keywordBadge: "20 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "A 20 days of christmas advent calendar without chocolate suits families managing allergies, sugar, or simple clutter. This guide lists fillers that cost little, travel well, and do not disappear by December 26.",
+    sections: [
+      {
+        heading: "Why skip the chocolate",
+        paragraphs: ["The reason is usually practical: a dairy or nut allergy in the house, a run of sugar before school, or the price of a decent refillable calendar. What children remember is the daily reveal, not the sweet inside."],
+      },
+      {
+        heading: "Twenty fillers that last",
+        paragraphs: ["Try a folded joke, a sticker sheet, a small figurine, a tea sachet, a printed photo, a bookmark, a paper fortune, a recipe card, a song link, or a single craft supply. Small and varied beats one expensive item repeated."],
+      },
+      {
+        heading: "Activities count as fillers",
+        paragraphs: ["A line naming an activity — bake cookies, drive to see the lights, call Grandma — needs no shopping and gives the day a plan. Activity calendars are the easiest version to run at the last minute."],
+      },
+      {
+        heading: "The fully free option",
+        paragraphs: ["A browser calendar removes the filling problem entirely. ChristmasGiftBox hides an illustrated keepsake or a short story behind each of its 24 doors, with no allergen and nothing to store."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Are non-candy calendars cheaper?",
+        answer: "Usually, yes. Notes, activities, and small paper items cost far less than a quality chocolate calendar, and a free browser version costs nothing.",
+      },
+      {
+        question: "What about children with allergies?",
+        answer: "Check every ingredient in a shop-bought calendar — 'may contain' is not the same as safe. A non-food or digital calendar avoids the question entirely.",
+      },
+      {
+        question: "Can I mix digital and physical fillers?",
+        answer: "Many families do. A small physical item on some days and a virtual door on others keeps the ritual tactile without the daily shopping.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["21-days-of-christmas-advent-calendar", "online-advent-calendar", "19-days-of-christmas-advent-calendar"],
+  },
+  '19-days-of-christmas-advent-calendar': {
+    slug: '19-days-of-christmas-advent-calendar',
+    metaTitle: "19 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "19 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "19 Days of Christmas: A Long-Distance Friends Calendar",
+    keywordBadge: "19 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "A 19 days of christmas advent calendar shared with friends solves the problem of celebrating together when everyone lives in a different city. This guide covers one-link sharing, time zones, and what to write.",
+    sections: [
+      {
+        heading: "Why a shared link matters",
+        paragraphs: ["The hardest part of a group countdown is getting everyone to join. A link that opens without an account removes the drop-off — no password to create, no email to hand over, no app to install."],
+      },
+      {
+        heading: "Time zones are not a problem",
+        paragraphs: ["Let each person open the door on their own local date rather than trying to agree on an hour. Say so in the first message: 'open it whenever your morning starts.' Nobody then feels they missed the moment."],
+      },
+      {
+        heading: "What friends should write",
+        paragraphs: ["Short and specific wins. A memory from the year, a nickname, a song, or a plan for next time. Lines that could only come from your group are the ones people reread."],
+      },
+      {
+        heading: "Keep the group engaged",
+        paragraphs: ["One nudge around day 10 and another near the end is enough. Remind people that filling all the doors is not the goal — nine genuine notes beat twenty-four rushed ones."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do friends in other countries need anything special?",
+        answer: "Only a browser and the link. They can open their door on their own local date, and notes can be added on any day.",
+      },
+      {
+        question: "Can several people contribute to one calendar?",
+        answer: "Yes. Share the same private gift-room link with the group and let each person add a short cheer note. Keep the link inside the group.",
+      },
+      {
+        question: "Is the calendar private?",
+        answer: "Personal gift rooms are marked noindex, nofollow so notes stay out of search results. Anyone holding the link can open the room, so treat the link like an invitation.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/friends-advent-calendar',
+    relatedSlugs: ["20-days-of-christmas-advent-calendar", "online-advent-calendar", "18-days-of-christmas-advent-calendar"],
+  },
+  '18-days-of-christmas-advent-calendar': {
+    slug: '18-days-of-christmas-advent-calendar',
+    metaTitle: "18 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "18 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "18 Days of Christmas: An Activity Advent Calendar",
+    keywordBadge: "18 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "An activity advent calendar replaces chocolate with something to do. This guide shows how an 18 days of christmas advent calendar built around small daily activities works for families, classrooms, and long evenings.",
+    sections: [
+      {
+        heading: "The idea behind activity doors",
+        paragraphs: ["Instead of a treat, each door names one thing to do together: bake biscuits, walk to see the lights, watch a film, write a letter. The activity becomes the surprise, and it costs nothing to wrap."],
+      },
+      {
+        heading: "No-prep activities that work",
+        paragraphs: ["Keep a short list of things that need no shopping: sing along to one Christmas song, read a page of a festive story, take a photo of the tree, call a relative, draw a snowman. Short is the point."],
+      },
+      {
+        heading: "For classrooms and groups",
+        paragraphs: ["A shared screen works better than one device per child. Project the calendar, open the day's door together, and let the activity fill five minutes rather than an hour."],
+      },
+      {
+        heading: "Mix activity and keepsake doors",
+        paragraphs: ["All-activity calendars can feel like a schedule. Alternate with doors that reveal a printable keepsake or a short story, so some days ask nothing of anyone."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Are activity calendars free?",
+        answer: "Yes, if you use a browser calendar and choose no-cost activities. ChristmasGiftBox doors are free and need no sign-up.",
+      },
+      {
+        question: "How long should each activity take?",
+        answer: "Five to fifteen minutes is enough for a daily ritual. Longer activities belong on weekends, not on a school morning.",
+      },
+      {
+        question: "Can teachers use this in class?",
+        answer: "Yes. Check the site's network policy first, since the free version carries non-personalized advertising, then open one door on a shared board.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["19-days-of-christmas-advent-calendar", "online-advent-calendar", "17-days-of-christmas-advent-calendar"],
+  },
+  '17-days-of-christmas-advent-calendar': {
+    slug: '17-days-of-christmas-advent-calendar',
+    metaTitle: "17 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "17 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "17 Days of Christmas: Starting in Mid-December",
+    keywordBadge: "17 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "Mid-December is not too late for a countdown. This guide explains how a 17 days of christmas advent calendar fits a late start, which doors to prioritise, and how to avoid the rushed feeling.",
+    sections: [
+      {
+        heading: "Late starts are common",
+        paragraphs: ["By December 8 most families have already missed a week of doors. A 17 days of christmas advent calendar simply begins where you are — the remaining days are still a genuine countdown to Christmas Eve."],
+      },
+      {
+        heading: "Prioritise, do not cram",
+        paragraphs: ["Do not open seventeen doors in one evening to catch up. Pick today's door, and if you want a second, choose one earlier door with a keepsake. The daily rhythm is the value."],
+      },
+      {
+        heading: "Compress the plan",
+        paragraphs: ["With fewer days left, put the warmest notes near the end rather than spreading them across a month that has mostly passed. A short, well-filled countdown beats a long, empty one."],
+      },
+      {
+        heading: "Bring others in quickly",
+        paragraphs: ["Send one link to the family chat and ask for a note each. A late-start calendar fills fast when several people contribute at once."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I create a calendar after December 1?",
+        answer: "Yes. You can make a ChristmasGiftBox calendar any day in December and open the current door straight away.",
+      },
+      {
+        question: "What about doors whose date has passed?",
+        answer: "They can still be opened. Doors follow the date, but nothing locks you out of an earlier one.",
+      },
+      {
+        question: "Is a 17-day countdown worth starting?",
+        answer: "If it gives the family a daily moment through the final stretch, yes. There is no minimum length for a useful tradition.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["18-days-of-christmas-advent-calendar", "online-advent-calendar", "16-days-of-christmas-advent-calendar"],
+  },
+  '16-days-of-christmas-advent-calendar': {
+    slug: '16-days-of-christmas-advent-calendar',
+    metaTitle: "16 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "16 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "16 Days of Christmas: Reusable Fabric Calendars",
+    keywordBadge: "16 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "A fabric advent calendar is the version families keep for years. This guide covers why a 16 days of christmas advent calendar in fabric works, what to put in the pockets, and how to store it between Decembers.",
+    sections: [
+      {
+        heading: "Why fabric lasts",
+        paragraphs: ["A fabric calendar with pockets survives the packing box better than cardboard. It folds flat, washes if needed, and can be refilled every year — which is why families return to it."],
+      },
+      {
+        heading: "Filling sixteen pockets",
+        paragraphs: ["Small, sturdy items work best: a folded note, a hair clip, a small toy, a tea bag, a sticker sheet. Avoid anything sticky that will mark the fabric or too heavy to hang safely."],
+      },
+      {
+        heading: "Set it up once",
+        paragraphs: ["Hang the calendar at child height in a fixed spot. A predictable location matters more than decoration — children remember where the doors are and will check them without being reminded."],
+      },
+      {
+        heading: "Pair with a digital calendar",
+        paragraphs: ["Fabric cannot travel. If relatives live elsewhere, run a ChristmasGiftBox link alongside it so they can leave notes for the same days, even from another city."],
+      },
+    ],
+    faqs: [
+      {
+        question: "How many pockets do fabric calendars usually have?",
+        answer: "Common versions have 24, but 12- and 16-pocket designs exist and suit smaller households or shorter countdowns.",
+      },
+      {
+        question: "Can I wash a fabric calendar?",
+        answer: "Most can be spot-cleaned; check the label. Remove all fillers and notes before storing or washing.",
+      },
+      {
+        question: "What do I do with the notes after Christmas?",
+        answer: "Fold them into an envelope and keep them. A year of short family notes becomes a keepsake in its own right.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["17-days-of-christmas-advent-calendar", "online-advent-calendar", "15-days-of-christmas-advent-calendar"],
+  },
+  '15-days-of-christmas-advent-calendar': {
+    slug: '15-days-of-christmas-advent-calendar',
+    metaTitle: "15 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "15 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "15 Days of Christmas: A Family Movie Countdown",
+    keywordBadge: "15 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "A movie-a-day countdown needs no wrapping and no shopping. This guide explains how a 15 days of christmas advent calendar built around films works, how to pick titles for mixed ages, and how to keep sessions short.",
+    sections: [
+      {
+        heading: "Why movies make good doors",
+        paragraphs: ["Each door names a film rather than hiding an object. That removes the shopping entirely, and the activity is already planned for the evening."],
+      },
+      {
+        heading: "Pick for the youngest viewer",
+        paragraphs: ["In a mixed-age family, choose titles the youngest can watch and let older children enjoy the ritual rather than the rating. Short films and specials fit school nights better than feature-length epics."],
+      },
+      {
+        heading: "Keep it to fifteen minutes on weeknights",
+        paragraphs: ["Not every door needs a full film. Some can reveal a scene, a soundtrack track, or a 'watch this weekend' card. Saving the long films for weekends stops the countdown becoming a schedule."],
+      },
+      {
+        heading: "Add a note behind the title",
+        paragraphs: ["A line from one relative — 'this was your grandfather's favourite' — turns a film list into something personal. A shared digital calendar lets several people add those lines."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is a movie countdown free?",
+        answer: "It can be. Use films you already have and a free browser calendar for the doors; no tickets or purchases are required.",
+      },
+      {
+        question: "What about very young children?",
+        answer: "Use short specials and keep sessions under twenty minutes. The daily reveal matters more than the film itself.",
+      },
+      {
+        question: "Can I mix films with other doors?",
+        answer: "Yes. Alternate movie doors with keepsake or note doors so the month does not become a viewing schedule.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["16-days-of-christmas-advent-calendar", "online-advent-calendar", "14-days-of-christmas-advent-calendar"],
+  },
+  '14-days-of-christmas-advent-calendar': {
+    slug: '14-days-of-christmas-advent-calendar',
+    metaTitle: "14 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "14 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "14 Days of Christmas: A Two-Week Countdown Plan",
+    keywordBadge: "14 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "Two weeks is enough time for a meaningful countdown without a month of upkeep. This guide lays out a 14 days of christmas advent calendar week by week, with gift ideas, notes, and a final stretch.",
+    sections: [
+      {
+        heading: "Why two weeks is enough",
+        paragraphs: ["Fourteen days fits the busiest part of December and still leaves room for Christmas Eve. A 14 days of christmas advent calendar is easy to sustain because the end is visible from the start."],
+      },
+      {
+        heading: "Week one: small and light",
+        paragraphs: ["Days one to seven should be low effort — a joke, a song, a nickname, a small activity. Early momentum matters more than depth, and short notes get opened again."],
+      },
+      {
+        heading: "Week two: warm and specific",
+        paragraphs: ["The second week can carry memories and thank-yous. Lines like 'thanks for saving me a seat' land harder than generic greetings because they belong to one relationship."],
+      },
+      {
+        heading: "Finish on Christmas Eve",
+        paragraphs: ["Reserve the last door for a single sentence someone will keep. A family link lets grandparents and friends add their lines without an account."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is a 14-day calendar traditional?",
+        answer: "Traditional calendars run 24 or 25 days, but shorter versions are common for families who want a two-week rhythm. There is no rule against it.",
+      },
+      {
+        question: "How do I keep the second week interesting?",
+        answer: "Change the format halfway — swaps notes for a small activity or a printable keepsake. Variety prevents the last week feeling repetitive.",
+      },
+      {
+        question: "Can I extend it later?",
+        answer: "You can run a longer browser calendar alongside it next year. Nothing about a short calendar prevents a longer one later.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["15-days-of-christmas-advent-calendar", "online-advent-calendar", "13-days-of-christmas-advent-calendar"],
+  },
+  '13-days-of-christmas-advent-calendar': {
+    slug: '13-days-of-christmas-advent-calendar',
+    metaTitle: "13 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "13 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "13 Days of Christmas: Small Gift Ideas for Each Door",
+    keywordBadge: "13 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "Thirteen doors, thirteen small gifts — but 'small' need not mean boring. This guide covers low-cost gifts, experience ideas, and handmade options for a 13 days of christmas advent calendar.",
+    sections: [
+      {
+        heading: "Keep gifts genuinely small",
+        paragraphs: ["The appeal of a daily door is the reveal, not the price. A tea sachet, a sticker, a bookmark, a folded note, or a single craft supply is enough. Expensive gifts raise expectations for all thirteen days."],
+      },
+      {
+        heading: "Experience gifts cost nothing",
+        paragraphs: ["A coupon for a walk, a film night, or a pancake breakfast can be written on a card. Experience gifts suit families already short on storage and clutter."],
+      },
+      {
+        heading: "Handmade beats shop-bought",
+        paragraphs: ["A paper fortune, a pressed flower, a drawn coupon, or a printed photo carries more weight than a generic item. Children often keep the handmade ones for years."],
+      },
+      {
+        heading: "Digital gifts travel",
+        paragraphs: ["For relatives in other cities, a short note or a playable toy behind a shared link works better than shipping thirteen parcels. A gift room can hold up to three browser toys."],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much should each gift cost?",
+        answer: "Nothing, or as little as possible. The ritual is the point; a free note or activity is often the most remembered door.",
+      },
+      {
+        question: "What if I cannot find thirteen ideas?",
+        answer: "Repeat formats, not items. Three joke doors, three memory doors, three activity doors, and four small objects works well and is easier than thirteen unique purchases.",
+      },
+      {
+        question: "Can gifts be added by other people?",
+        answer: "Yes. A shared digital calendar lets friends and relatives add their own notes from their own devices.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/create',
+    relatedSlugs: ["14-days-of-christmas-advent-calendar", "online-advent-calendar", "12-days-of-christmas-advent-calendar"],
+  },
+  '12-days-of-christmas-advent-calendar': {
+    slug: '12-days-of-christmas-advent-calendar',
+    metaTitle: "12 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "12 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "12 Days of Christmas: The Song and the Countdown",
+    keywordBadge: "12 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "The twelve days of Christmas are a real tradition, not just a song. This guide explains where the 12 days of christmas advent calendar idea comes from, what the gifts mean, and how to turn it into a modern family countdown.",
+    sections: [
+      {
+        heading: "What the twelve days actually are",
+        paragraphs: ["In the traditional calendar, the twelve days run from Christmas Day to Epiphany on January 6. This differs from the Advent countdown, which counts down to December 24 — a distinction that often causes confusion."],
+      },
+      {
+        heading: "Why the song repeats",
+        paragraphs: ["The familiar song lists cumulative gifts: a partridge, two turtle doves, three French hens, and so on. It is a memory and singing game as much as a carol, which is why children latch onto it."],
+      },
+      {
+        heading: "Turning it into a countdown",
+        paragraphs: ["A 12 days of christmas advent calendar can assign one line of the song to each day, with a small drawing or note behind each door. It is shorter than a 24-door version and easy to run in the final stretch."],
+      },
+      {
+        heading: "A modern twist",
+        paragraphs: ["Swap the song's gifts for twelve acts of kindness, twelve family memories, or twelve small notes from friends. The structure stays; the content becomes your own."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Are the twelve days before or after Christmas?",
+        answer: "After. Traditionally they run from December 25 to January 6. Advent calendars, by contrast, count down before Christmas.",
+      },
+      {
+        question: "Is the song religious?",
+        answer: "It is a traditional English carol with layered interpretations. Many families treat it simply as a cumulative singing game.",
+      },
+      {
+        question: "Can I run a 12-day calendar in December?",
+        answer: "Yes. A 12-door calendar is a common, manageable option for families who want a shorter countdown ending on Christmas Eve.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["13-days-of-christmas-advent-calendar", "online-advent-calendar", "11-days-of-christmas-advent-calendar"],
+  },
+  '11-days-of-christmas-advent-calendar': {
+    slug: '11-days-of-christmas-advent-calendar',
+    metaTitle: "11 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "11 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "11 Days of Christmas: Last-Minute Digital Gift Boxes",
+    keywordBadge: "11 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "Eleven days is plenty of time for a digital gift that arrives instantly. This guide explains how an 11 days of christmas advent calendar can include a personalized gift box you can send without shipping.",
+    sections: [
+      {
+        heading: "Why digital works at the last minute",
+        paragraphs: ["Shipping deadlines pass, but a link does not. A personalized gift box can be packed in a couple of minutes and opened by the recipient wherever they are."],
+      },
+      {
+        heading: "What to pack in the box",
+        paragraphs: ["ChristmasGiftBox lets you choose a wrapping theme, add up to three playable web toys — a snowglobe, music box, fireworks cannon, or talking bear — and write a short postcard. That is enough to feel personal."],
+      },
+      {
+        heading: "Share one link",
+        paragraphs: ["The box produces a JOLLY-XXXXX code or a Golden Gift Ticket image. Send it to a child, a grandparent, or a friend, and they open it in the browser without signing up."],
+      },
+      {
+        heading: "Keep the privacy promise",
+        paragraphs: ["Personal gift rooms carry noindex, nofollow so a child's room and family notes do not appear in search results. No email is collected, and ads are non-personalized."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I send a gift box internationally?",
+        answer: "Yes. It is a web link, so there is no shipping cost or customs delay. The recipient needs only a browser.",
+      },
+      {
+        question: "Does the recipient need an account?",
+        answer: "No. Opening the box and adding a short cheer note both work without an account or email.",
+      },
+      {
+        question: "Is a digital gift too impersonal?",
+        answer: "A short, specific postcard and a toy the child can actually play with makes it feel deliberate. Many families pair it with a small physical present.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/create',
+    relatedSlugs: ["12-days-of-christmas-advent-calendar", "online-advent-calendar", "10-days-of-christmas-advent-calendar"],
+  },
+  '10-days-of-christmas-advent-calendar': {
+    slug: '10-days-of-christmas-advent-calendar',
+    metaTitle: "10 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "10 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "10 Days of Christmas: Printable Advent Calendars",
+    keywordBadge: "10 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "Printable calendars are popular because they are cheap and immediate. This guide covers how a 10 days of christmas advent calendar works on paper, how to print and assemble one, and when a free browser version is easier.",
+    sections: [
+      {
+        heading: "Why printables appeal",
+        paragraphs: ["A printable needs a home printer, scissors, and ten minutes. There is nothing to buy online and nothing to wait for, which is why searches for free printables spike every December."],
+      },
+      {
+        heading: "Print and assemble",
+        paragraphs: ["Print on card rather than paper if you can — it folds better and survives ten openings. Number each door clearly, cut along the lines, and fold in the order printed."],
+      },
+      {
+        heading: "What to write behind the doors",
+        paragraphs: ["Short notes and tiny activities work best on small paper doors. A joke, a memory, or a one-line plan fits; a paragraph will not."],
+      },
+      {
+        heading: "When to skip the printer",
+        paragraphs: ["If you want notes from several relatives or people in different cities, a shared browser calendar is simpler. ChristmasGiftBox needs no printing, and everyone can add notes from their own phone."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Are printable advent calendars really free?",
+        answer: "Many are. Check the licence on any download — personal use is usually fine, redistribution is not.",
+      },
+      {
+        question: "What paper weight works best?",
+        answer: "Card around 200 gsm folds cleanly and holds up to repeated opening. Ordinary printer paper works but tears more easily.",
+      },
+      {
+        question: "Can I combine print and digital?",
+        answer: "Yes. A printed calendar on the wall and a shared digital link for relatives covers both the tactile and the long-distance parts.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["11-days-of-christmas-advent-calendar", "online-advent-calendar", "9-days-of-christmas-advent-calendar"],
+  },
+  '9-days-of-christmas-advent-calendar': {
+    slug: '9-days-of-christmas-advent-calendar',
+    metaTitle: "9 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "9 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "9 Days of Christmas: Acts of Kindness Countdown",
+    keywordBadge: "9 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "A kindness countdown swaps gifts for small good deeds. This guide shows how a 9 days of christmas advent calendar built around kindness works for families, classrooms, and groups of friends.",
+    sections: [
+      {
+        heading: "The idea",
+        paragraphs: ["Each door names one small act — thank a teacher, call a grandparent, donate a toy, hold a door, write a note. The surprise is the action, and nothing needs to be bought or wrapped."],
+      },
+      {
+        heading: "Nine ideas that are easy enough",
+        paragraphs: ["Make a card, share a snack, tidy a shared space, send a thank-you message, help with a chore, read to someone younger, bake for a neighbour, pick up litter, and tell someone what you appreciate about them."],
+      },
+      {
+        heading: "With children and classrooms",
+        paragraphs: ["Keep each act concrete and short. A shared screen can open one door a day, and the class can do the act together before moving on."],
+      },
+      {
+        heading: "Record the nine days",
+        paragraphs: ["Write each completed act on the door or in a shared note. Looking back at nine small deeds is more satisfying than opening nine packets of chocolate."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is a kindness calendar suitable for young children?",
+        answer: "Yes, if the acts are simple and concrete. 'Help set the table' works; 'be kind all day' is too vague.",
+      },
+      {
+        question: "Does it cost anything?",
+        answer: "Nothing. That is the main appeal for schools and large families.",
+      },
+      {
+        question: "Can it be shared with friends?",
+        answer: "Yes. A shared browser link lets several people add their own acts and notes for the same nine days.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["10-days-of-christmas-advent-calendar", "online-advent-calendar", "8-days-of-christmas-advent-calendar"],
+  },
+  '8-days-of-christmas-advent-calendar': {
+    slug: '8-days-of-christmas-advent-calendar',
+    metaTitle: "8 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "8 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "8 Days of Christmas: Advent Wreath Traditions",
+    keywordBadge: "8 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "The advent wreath is one of the oldest parts of the season. This guide explains the tradition behind it and how an 8 days of christmas advent calendar can sit alongside the weekly candle ritual.",
+    sections: [
+      {
+        heading: "What the wreath represents",
+        paragraphs: ["An advent wreath holds four candles, one lit each Sunday of Advent. The circular shape and evergreen branches are traditional symbols of the season, and the ritual marks the four weeks before Christmas."],
+      },
+      {
+        heading: "How families use it today",
+        paragraphs: ["Many households light one candle at dinner on each Advent Sunday, sometimes with a short reading. It takes two minutes and gives the week a visible marker."],
+      },
+      {
+        heading: "Pairing it with a daily calendar",
+        paragraphs: ["The wreath marks weeks; a daily calendar marks days. They complement each other — light the candle on Sunday, open a door each morning. A 8 days of christmas advent calendar can cover the final week in more detail."],
+      },
+      {
+        heading: "Keeping it safe",
+        paragraphs: ["Never leave a lit candle unattended or near curtains. Battery candles are a sensible choice in homes with young children or pets."],
+      },
+    ],
+    faqs: [
+      {
+        question: "How many candles are on an advent wreath?",
+        answer: "Traditionally four — three purple and one pink — though many modern wreaths use different colours or battery lights.",
+      },
+      {
+        question: "When do you light the candles?",
+        answer: "One on each Sunday of Advent, with a fourth lit on Christmas Eve or Christmas Day depending on the household.",
+      },
+      {
+        question: "Is the wreath the same as an advent calendar?",
+        answer: "No. The wreath counts the four Sundays; a calendar counts the days. Families often use both.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["9-days-of-christmas-advent-calendar", "online-advent-calendar", "7-days-of-christmas-advent-calendar"],
+  },
+  '7-days-of-christmas-advent-calendar': {
+    slug: '7-days-of-christmas-advent-calendar',
+    metaTitle: "7 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "7 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "7 Days of Christmas: A One-Week Mini Countdown",
+    keywordBadge: "7 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "A week-long countdown fits the final days perfectly. This guide explains how a 7 days of christmas advent calendar works, what to put in seven doors, and why short countdowns suit late starters.",
+    sections: [
+      {
+        heading: "Why seven days works",
+        paragraphs: ["Seven is long enough to feel like a ritual and short enough to finish. A 7 days of christmas advent calendar suits families who start late, travel over Christmas, or simply want a light version."],
+      },
+      {
+        heading: "Seven doors, seven formats",
+        paragraphs: ["Use one joke, one memory, one activity, one printable keepsake, one song, one thank-you, and one final sentence. Seven different formats keep a short calendar from feeling thin."],
+      },
+      {
+        heading: "Set it up in minutes",
+        paragraphs: ["On ChristmasGiftBox, open the calendar and pick the doors for the week. If you want a personal element, create a gift room with up to three toys and share the link."],
+      },
+      {
+        heading: "End on Christmas Eve",
+        paragraphs: ["Reserve door seven for the line someone will keep. Short countdowns often produce the most focused notes because there are only a few to write."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is a seven-day calendar too short?",
+        answer: "Not if it gives the family a daily moment. Seven focused doors are better than twenty-four rushed ones.",
+      },
+      {
+        question: "Can I start a week calendar on December 18?",
+        answer: "Yes. A browser calendar can be made any day in December, and the current day's door opens immediately.",
+      },
+      {
+        question: "Can relatives contribute?",
+        answer: "Yes. Share a gift-room link and let them add short notes without an account.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["8-days-of-christmas-advent-calendar", "online-advent-calendar", "6-days-of-christmas-advent-calendar"],
+  },
+  '6-days-of-christmas-advent-calendar': {
+    slug: '6-days-of-christmas-advent-calendar',
+    metaTitle: "6 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "6 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "6 Days of Christmas: A Baking Countdown",
+    keywordBadge: "6 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "Six days of baking gives a family a small, warm December ritual. This guide covers simple recipes, what children can do safely, and how a 6 days of christmas advent calendar can hand out baking tasks.",
+    sections: [
+      {
+        heading: "Why baking suits a countdown",
+        paragraphs: ["Baking fills a house with the smell of Christmas and gives children a job that ends in something to share. Six days is enough to feel like a tradition without becoming a full-time bakery."],
+      },
+      {
+        heading: "Six simple tasks",
+        paragraphs: ["Mix biscuit dough, cut shapes, decorate with icing, make a chocolate bark, bake a small loaf, and pack a plate for a neighbour. Each task fits an evening and needs no special equipment."],
+      },
+      {
+        heading: "What children can do",
+        paragraphs: ["Stirring, cutting with blunt cutters, sprinkling, and packing are safe with supervision. Keep ovens and hot trays firmly adult-only."],
+      },
+      {
+        heading: "Pair with a digital door",
+        paragraphs: ["A browser calendar can hand out the daily baking task and hide a photo or note behind it. Relatives elsewhere can add their own recipe tips through a shared link."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is baking every day too much?",
+        answer: "Six short tasks spread over a week is manageable. Choose recipes that use the same base ingredients to avoid six separate shopping lists.",
+      },
+      {
+        question: "Can I do this without an oven?",
+        answer: "Yes — chocolate bark, no-bake biscuits, and decorating bought cookies all work.",
+      },
+      {
+        question: "How do I involve distant relatives?",
+        answer: "Share a digital calendar and ask each person to add a favourite recipe or a short Christmas memory behind a door.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["7-days-of-christmas-advent-calendar", "online-advent-calendar", "5-days-of-christmas-advent-calendar"],
+  },
+  '5-days-of-christmas-advent-calendar': {
+    slug: '5-days-of-christmas-advent-calendar',
+    metaTitle: "5 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "5 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "5 Days of Christmas: A Quick Mini Countdown",
+    keywordBadge: "5 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "Five days is the smallest countdown that still feels like one. This guide explains when a 5 days of christmas advent calendar makes sense and how to fill five doors without padding.",
+    sections: [
+      {
+        heading: "When five days is the right length",
+        paragraphs: ["Short countdowns suit families travelling over Christmas, shared custody weeks, or anyone who wants a small ritual rather than a month of it. Five days has a clear beginning and end."],
+      },
+      {
+        heading: "Fill five doors with intent",
+        paragraphs: ["One joke, one memory, one activity, one thank-you, one final sentence. Five distinct formats avoid the temptation to repeat the same note five times."],
+      },
+      {
+        heading: "No shopping required",
+        paragraphs: ["A ChristmasGiftBox calendar opens five illustrated doors with no account and no purchases. If you want a personal touch, pack a gift room with a toy and a postcard in about a minute."],
+      },
+      {
+        heading: "Share it with the family",
+        paragraphs: ["A single link lets grandparents and friends add notes from their own phones. Five days fills quickly when several people contribute."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is five days enough to feel like Advent?",
+        answer: "It is not a traditional Advent calendar, but it works as a short family countdown. The daily habit is what matters.",
+      },
+      {
+        question: "Can I make it in under ten minutes?",
+        answer: "Yes. Open a browser calendar, and if you want a personal note, pack a gift room with one toy and a short postcard.",
+      },
+      {
+        question: "Do I need to print anything?",
+        answer: "No. A digital version works on any phone, tablet, or laptop.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["6-days-of-christmas-advent-calendar", "online-advent-calendar", "4-days-of-christmas-advent-calendar"],
+  },
+  '4-days-of-christmas-advent-calendar': {
+    slug: '4-days-of-christmas-advent-calendar',
+    metaTitle: "4 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "4 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "4 Days of Christmas: The Final Prep Checklist",
+    keywordBadge: "4 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "Four days left is when a short checklist helps most. This guide turns a 4 days of christmas advent calendar into a practical countdown: gifts, food, notes, and the small things people forget.",
+    sections: [
+      {
+        heading: "Day one: check the gifts",
+        paragraphs: ["List who still needs a present and whether it can arrive in time. If shipping is too slow, a personalized digital gift box can be made in minutes and opened instantly."],
+      },
+      {
+        heading: "Day two: sort the food",
+        paragraphs: ["Work out what can be bought ahead and what has to be bought fresh. Write the list once; a second trip for one missing item is the classic December waste."],
+      },
+      {
+        heading: "Day three: write the notes",
+        paragraphs: ["Cards and calendar doors take longer than expected. Four short lines written now save a rushed evening on Christmas Eve."],
+      },
+      {
+        heading: "Day four: slow down",
+        paragraphs: ["The last day before Christmas Eve is for resting and opening one door, not for more errands. A calendar gives the day a small, fixed moment."],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is most often forgotten?",
+        answer: "Batteries, stamps, and a card for the one person you assumed would not mind. A short checklist catches all three.",
+      },
+      {
+        question: "Can a gift still arrive in four days?",
+        answer: "Sometimes not. A digital gift box avoids the deadline entirely and costs nothing to send.",
+      },
+      {
+        question: "How do I keep the last days calm?",
+        answer: "Finish the list by day three and leave day four for the calendar door and an early night.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/create',
+    relatedSlugs: ["5-days-of-christmas-advent-calendar", "online-advent-calendar", "3-days-of-christmas-advent-calendar"],
+  },
+  '3-days-of-christmas-advent-calendar': {
+    slug: '3-days-of-christmas-advent-calendar',
+    metaTitle: "3 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "3 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "3 Days to Christmas: The Last Three Doors",
+    keywordBadge: "3 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "The final three doors carry more weight than the first twenty. This guide explains what to put in a 3 days of christmas advent calendar ending on Christmas Eve and how to keep the last days calm.",
+    sections: [
+      {
+        heading: "Make the last three count",
+        paragraphs: ["By day three of December's end, everyone is tired. Short, warm notes work better than elaborate surprises: a thank-you, a memory from the year, and one sentence for next time."],
+      },
+      {
+        heading: "One door, one job",
+        paragraphs: ["Door one can be a small activity, door two a keepsake, door three a note. Three different formats stop the end of the countdown feeling like a repeat of earlier days."],
+      },
+      {
+        heading: "Include the people not in the room",
+        paragraphs: ["Relatives in other cities can add a line through a shared gift-room link. No account is needed, and private rooms are excluded from search engines."],
+      },
+      {
+        heading: "Do not overfill the final days",
+        paragraphs: ["Resist the urge to turn the last three doors into a party plan. The value is the pause, not the schedule."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Should the last door be on December 24?",
+        answer: "That is the traditional end of an Advent calendar. Some families use a 25th door on Christmas morning instead.",
+      },
+      {
+        question: "What should I write in the final note?",
+        answer: "One specific sentence — a thank-you, a memory, or something you hope happens next year. Specific beats sentimental.",
+      },
+      {
+        question: "Can the whole family contribute to the last doors?",
+        answer: "Yes. A shared link lets several people add notes from their own devices without signing up.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["4-days-of-christmas-advent-calendar", "online-advent-calendar", "2-days-of-christmas-advent-calendar"],
+  },
+  '2-days-of-christmas-advent-calendar': {
+    slug: '2-days-of-christmas-advent-calendar',
+    metaTitle: "2 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "2 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "2 Days to Christmas: Simple Last-Minute Ideas",
+    keywordBadge: "2 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "Two days left is not the time for complicated plans. This guide keeps a 2 days of christmas advent calendar simple: a small activity, a short note, and one digital gift that actually arrives.",
+    sections: [
+      {
+        heading: "Keep both doors small",
+        paragraphs: ["A joke and a thank-you are enough. At this point in December, children remember the fact that the door was opened together more than what was inside it."],
+      },
+      {
+        heading: "One gift that still arrives",
+        paragraphs: ["If a parcel is late, a digital gift box solves it. Pick wrapping, add up to three playable toys, write a short postcard, and send the JOLLY-XXXXX link."],
+      },
+      {
+        heading: "An evening plan that needs no prep",
+        paragraphs: ["Open the door, read the note, and do one small thing together — sing a song, look at the lights, or call a relative. Two days to go is not a deadline for a perfect evening."],
+      },
+      {
+        heading: "Protect the privacy of personal rooms",
+        paragraphs: ["Family notes belong in a private room. ChristmasGiftBox marks gift rooms noindex, nofollow and collects no email in the public flow."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is it too late for a calendar?",
+        answer: "No. You can open the current day's door and treat the last two days as a mini countdown.",
+      },
+      {
+        question: "Can I send a digital gift on December 23?",
+        answer: "Yes. A gift box is a link, so there is no shipping deadline.",
+      },
+      {
+        question: "What if only one door gets opened?",
+        answer: "That is fine. A single deliberate moment is worth more than two rushed ones.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/create',
+    relatedSlugs: ["3-days-of-christmas-advent-calendar", "online-advent-calendar", "1-day-of-christmas-advent-calendar"],
+  },
+  '1-day-of-christmas-advent-calendar': {
+    slug: '1-day-of-christmas-advent-calendar',
+    metaTitle: "1 Day of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "1 day of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "1 Day to Christmas: The Christmas Eve Box",
+    keywordBadge: "1 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "The final door is the one people remember. This guide explains how a 1 day of christmas advent calendar works as a Christmas Eve box and what to put in it for children, friends, and partners.",
+    sections: [
+      {
+        heading: "What goes in a Christmas Eve box",
+        paragraphs: ["The classic contents are small and cosy: a pair of festive socks, a hot-chocolate sachet, a small toy, a film to watch together, and a short note. Nothing expensive is needed."],
+      },
+      {
+        heading: "For children",
+        paragraphs: ["Keep it to three or four items and avoid anything that competes with Christmas morning. The box is a warm-up, not the main event."],
+      },
+      {
+        heading: "For friends and partners",
+        paragraphs: ["A short letter and a small shared activity — a playlist, a film, a plan for the next year — works better than a generic gift. A digital gift room can hold the note and a playable toy."],
+      },
+      {
+        heading: "Open it the night before",
+        paragraphs: ["Set a fixed time, such as after dinner, and make the final door the last task of the day. Then the countdown is complete and the house can settle."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is a Christmas Eve box a modern tradition?",
+        answer: "Yes. It is a relatively recent family custom, popular because it gives the night before Christmas its own small ritual.",
+      },
+      {
+        question: "Does it have to be a physical box?",
+        answer: "No. A private digital gift room with a note and a toy works for families in different cities.",
+      },
+      {
+        question: "Can relatives add notes?",
+        answer: "Yes. Share a gift-room link and let them leave a short message without an account.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/create',
+    relatedSlugs: ["2-days-of-christmas-advent-calendar", "online-advent-calendar", "0-days-of-christmas-advent-calendar"],
+  },
+  '0-days-of-christmas-advent-calendar': {
+    slug: '0-days-of-christmas-advent-calendar',
+    metaTitle: "0 Days of Christmas Advent Calendar | ChristmasGiftBox",
+    metaDescription: "0 days of christmas advent calendar ideas, activities and gift guides. Open one door a day on a free, no-sign-up ChristmasGiftBox calendar.",
+    h1: "0 Days to Christmas: What to Do on Christmas Day",
+    keywordBadge: "0 DAY COUNTDOWN",
+    readTime: '5 min read',
+    updatedAt: '2026-12-14',
+    intro: "The countdown ends, but the day itself still needs a plan. This guide covers simple Christmas Day activities, thank-you notes, and how to carry the 24-day ritual into the next year.",
+    sections: [
+      {
+        heading: "After the last door",
+        paragraphs: ["Once door 24 is open, the countdown is finished. Many families keep one small ritual for the morning — a song, a photo, or reading the final note again — before the day takes over."],
+      },
+      {
+        heading: "Activities that cost nothing",
+        paragraphs: ["Play a family game, take a walk, cook together, or let the children use the browser toys from their gift box. The most remembered parts of Christmas Day are usually unplanned."],
+      },
+      {
+        heading: "Write the thank-yous while it is fresh",
+        paragraphs: ["A short message the same day is easier than a card in January. If relatives sent notes through a gift room, reply there while the details are still clear."],
+      },
+      {
+        heading: "Save something for next year",
+        paragraphs: ["Keep the best notes and print a keepsake or two. That small archive becomes the starting point for the following December's 24-day calendar."],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is Christmas Day door 24 or 25?",
+        answer: "Traditional Advent calendars end on December 24. Some families add a 25th door on Christmas morning.",
+      },
+      {
+        question: "How do I keep children occupied?",
+        answer: "A mix of one planned activity and a few browser toys from the gift box usually covers the quiet hours without a screen-heavy afternoon.",
+      },
+      {
+        question: "Can I keep the calendar link for next year?",
+        answer: "The public calendar is always available. Personal no-account gift rooms should be saved or screenshotted, since there is no login to recover them later.",
+      },
+    ],
+    ctaLabel: 'OPEN THE ADVENT CALENDAR',
+    ctaTo: '/calendar',
+    relatedSlugs: ["1-day-of-christmas-advent-calendar", "online-advent-calendar"],
+  },
 };
 
 export const BLOG_ARTICLE_LIST: BlogArticle[] = Object.values(BLOG_ARTICLES);
@@ -1693,6 +2843,7 @@ export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
     heading: 'Advent & Family Guides',
     links: [
       { label: 'Online Advent Calendar (Complete Guide)', to: '/online-advent-calendar' },
+      { label: '24 Days of Christmas Advent Calendar', to: '/24-days-of-christmas-advent-calendar' },
       { label: 'Virtual Advent Calendar Guide', to: '/christmas-gift-box-advent-calendar-guide' },
       { label: 'Non-Chocolate Advent Calendar', to: '/non-chocolate-advent-calendar-for-kids' },
       { label: 'Grandchildren Far Away', to: '/christmas-gifts-for-grandchildren-far-away' },
