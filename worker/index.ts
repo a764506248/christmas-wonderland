@@ -272,6 +272,21 @@ function escapeHtml(str: string): string {
     .replace(/"/g, '&quot;');
 }
 
+/**
+ * Door pages share one canonical concept — a 24 days of Christmas advent calendar.
+ * Keep the phrase consistent across all 24 titles/descriptions so the cluster
+ * reinforces a single search intent instead of 24 unrelated toy pages.
+ */
+function doorSeo(doorId: number, doorTitle: string, subtitle: string) {
+  const shortTitle = doorTitle.length > 22 ? `${doorTitle.slice(0, 21).trimEnd()}…` : doorTitle;
+  return {
+    title: `Day ${doorId}: ${shortTitle} | 24-Day Advent Calendar`,
+    description:
+      `Day ${doorId} of a free 24 days of Christmas advent calendar: ${doorTitle}. ${subtitle}. ` +
+      `No sign-up — open all 24 doors on ChristmasGiftBox.`,
+  };
+}
+
 const SSR_FOOTER_NAV = `<nav aria-label="ChristmasGiftBox guides and site navigation">${FOOTER_LINK_GROUPS.map(
   (group) =>
     `<section><h3>${escapeHtml(group.heading)}</h3><ul>${group.links
@@ -432,9 +447,7 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
       .join('');
     const prev = door.id > 1 ? door.id - 1 : 24;
     const next = door.id < 24 ? door.id + 1 : 1;
-    const rawTitle = `Day ${door.id}: ${door.title} | ChristmasGiftBox`;
-    const title = rawTitle.length <= 60 ? rawTitle : `Day ${door.id} Christmas Surprise | ChristmasGiftBox`;
-    const desc = `${door.subtitle} — ${door.message}`.slice(0, 158);
+    const { title, description: desc } = doorSeo(door.id, door.title, door.subtitle);
     return {
       title,
       description: desc,
@@ -443,7 +456,7 @@ async function resolveSeoMeta(url: URL, env: Env): Promise<SeoMeta> {
       ogTitle: title,
       ogDescription: desc,
       ogImage: OG_IMAGE_URL,
-      ssrBodyHtml: `<main><h1>Day ${door.id} Christmas Surprise: ${escapeHtml(door.title)}</h1><p><strong>${escapeHtml(door.subtitle)}</strong> — Part of the ChristmasGiftBox 24-Day Virtual Advent Calendar &amp; <a href="/christmas-countdown">Christmas Countdown</a>.</p><p>${escapeHtml(door.message)}</p><section><h2>How to Play Day ${door.id}</h2><p>${escapeHtml(enrichment.howToPlay)}</p></section><section><h2>North Pole Story</h2><p>${escapeHtml(enrichment.storyExtra)}</p></section><section><h2>Parent Tip</h2><p>${escapeHtml(enrichment.parentNote)}</p></section><section><h2>More ${escapeHtml(door.type)} Doors</h2><ul>${related}</ul></section><p><a href="/door/${prev}">Previous Day (${prev})</a> | <a href="/door/${next}">Next Day (${next})</a></p>${SSR_FOOTER_NAV}</main>`,
+      ssrBodyHtml: `<main><h1>Day ${door.id} Christmas Surprise: ${escapeHtml(door.title)}</h1><p><strong>${escapeHtml(door.subtitle)}</strong> — Part of the ChristmasGiftBox <a href="/calendar">24 days of Christmas advent calendar</a> &amp; <a href="/christmas-countdown">Christmas Countdown</a>. Open one door a day from December 1 to 24 — free, no sign-up, no app.</p><p>${escapeHtml(door.message)}</p><section><h2>How to Play Day ${door.id} of the 24-Day Advent Calendar</h2><p>${escapeHtml(enrichment.howToPlay)}</p></section><section><h2>North Pole Story Behind Door ${door.id}</h2><p>${escapeHtml(enrichment.storyExtra)}</p></section><section><h2>Parent Tip for Day ${door.id}</h2><p>${escapeHtml(enrichment.parentNote)}</p></section><section><h2>More ${escapeHtml(door.type)} Doors in the Calendar</h2><ul>${related}</ul></section><section><h2>Explore All 24 Days</h2><p><a href="/door/${prev}">Previous Day (${prev})</a> | <a href="/door/${next}">Next Day (${next})</a> | <a href="/calendar">See all 24 doors</a> | <a href="/online-advent-calendar">Online advent calendar guide</a></p></section>${SSR_FOOTER_NAV}</main>`,
     };
   }
 
