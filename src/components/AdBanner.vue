@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 const props = defineProps<{
   slotId: string;
@@ -15,6 +15,12 @@ const resolvedSlot =
   props.adSlot || (import.meta.env.VITE_ADSENSE_SLOT_TOP as string | undefined) || DEFAULT_AD_SLOT;
 const isConfigured = Boolean(adClient && adClient.startsWith('ca-pub-') && resolvedSlot);
 const adContainerRef = ref<HTMLElement | null>(null);
+const insRef = ref<HTMLElement | null>(null);
+// An unfilled AdSense unit still occupies its reserved height (a ~280px blank
+// box), so the whole shell is hidden until the unit reports "filled".
+const shellVisible = ref(true);
+let adObserver: MutationObserver | null = null;
+let adFallbackTimer = 0;
 
 onMounted(() => {
   if (!isConfigured || typeof window === 'undefined') return;
@@ -38,16 +44,39 @@ onMounted(() => {
   } catch {
     // AdSense push ignored when blocked or uninitialized
   }
+
+  const insEl = insRef.value;
+  if (!insEl) return;
+
+  const sync = (status: string | null) => {
+    if (status === 'filled') shellVisible.value = true;
+    else if (status === 'unfilled') shellVisible.value = false;
+  };
+
+  adObserver = new MutationObserver(() => sync(insEl.getAttribute('data-ad-status')));
+  adObserver.observe(insEl, { attributes: true, attributeFilter: ['data-ad-status'] });
+  sync(insEl.getAttribute('data-ad-status'));
+
+  // No verdict at all (script blocked, slow network): never leave a blank box.
+  adFallbackTimer = window.setTimeout(() => {
+    if (insEl.getAttribute('data-ad-status') !== 'filled') shellVisible.value = false;
+  }, 6000);
+});
+
+onBeforeUnmount(() => {
+  adObserver?.disconnect();
+  window.clearTimeout(adFallbackTimer);
 });
 </script>
 
 <template>
-  <aside class="ad-shell" :aria-label="`Advertisement ${slotId}`">
+  <aside v-show="shellVisible" class="ad-shell" :aria-label="`Advertisement ${slotId}`">
     <div class="container">
       <div ref="adContainerRef" class="ad-card">
         <span class="ad-badge">SPONSORED · ADVERTISEMENT</span>
         <ins
           v-if="isConfigured"
+          ref="insRef"
           class="adsbygoogle ad-unit"
           style="display: block"
           :data-ad-client="adClient"
