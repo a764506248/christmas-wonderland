@@ -48,7 +48,13 @@ export type BlogSlug =
   | 'how-to-send-a-virtual-christmas-gift-box'
   | 'classroom-advent-calendar'
   | 'long-distance-grandparents-christmas-countdown'
-  | 'advent-calendar-ideas';
+  | 'advent-calendar-ideas'
+  | 'christmas-gift-box'
+  | 'christmas-gift-box-with-lid'
+  | 'christmas-gift-box-decoration'
+  | 'christmas-light-up-gift-box'
+  | 'christmas-gift-box-ideas'
+  | 'exploding-christmas-gift-box';
 
 export interface BlogSection {
   heading: string;
@@ -3203,6 +3209,628 @@ export const BLOG_ARTICLES: Record<BlogSlug, BlogArticle> = {
       'non-chocolate-advent-calendar-for-kids',
       'how-to-send-a-virtual-christmas-gift-box',
     ],
+  },
+  'christmas-gift-box': {
+    slug: 'christmas-gift-box',
+    metaTitle: 'Christmas Gift Box Guide: Pick, Fill & Wrap | ChristmasGiftBox',
+    metaDescription:
+      'A practical guide to Christmas gift boxes: the three kinds people mean, how to size a box to your gift, what to put inside, and how to wrap one that survives shipping.',
+    h1: 'Christmas Gift Box Guide: How to Choose, Fill and Wrap One',
+    keywordBadge: 'CHRISTMAS GIFT BOX',
+    readTime: '8 min read',
+    updatedAt: '2026-12-16',
+    intro:
+      'Search for a Christmas gift box and you will find three different things wearing the same name: a ready-made hamper from a shop, an empty box you fill yourself, and a digital gift that opens in a browser. This guide is about the first two—how to choose a box that fits, size it to what you are sending, fill it so it looks like more than the sum of its parts, and wrap it so it arrives intact.',
+    sections: [
+      {
+        heading: 'The three kinds of Christmas gift box',
+        paragraphs: [
+          'Before buying anything, work out which one you actually want, because they are priced and used completely differently.',
+        ],
+        bullets: [
+          'A ready-made gift set: the shop chooses the contents, the box is part of the packaging, and you pay for convenience',
+          'An empty box you fill yourself: cheaper, far more personal, and the box is reusable next year',
+          'A digital gift box: no parcel at all, opened through a link—covered separately in our online gift box guides',
+        ],
+      },
+      {
+        heading: 'Box types and what each one is good for',
+        paragraphs: [
+          'Most Christmas gift boxes sold in craft shops and stationers fall into one of four constructions. The construction decides how the box behaves in transit more than the printed design does.',
+        ],
+        bullets: [
+          'Folding carton: card that arrives flat and pops up. Cheapest, light, fine for light contents, weakest corners',
+          'Rigid box with a lid: board wrapped in paper. Holds its shape, feels like a present, and survives being carried in a bag',
+          'Corrugated mailer: strong, designed for posting, less decorative unless you wrap it',
+          'Window box: a clear panel shows the contents. Good when the gift itself is the decoration',
+        ],
+      },
+      {
+        heading: 'Sizing: measure the gift, then add space',
+        paragraphs: [
+          'The most common mistake is buying the box first and discovering the item does not fit with any presentation around it. Measure the largest item in all three dimensions, then add about half an inch to each dimension for tissue paper, plus the depth of the lid.',
+          'If the gift is bulky or oddly shaped, measure the diagonal as well. A rigid box that is a quarter of an inch too shallow will not close, and forcing it creases the paper wrap.',
+        ],
+      },
+      {
+        heading: 'Five box recipes that work',
+        paragraphs: [
+          'A gift box reads as considered when it has a theme rather than a random assortment. These combinations are cheap, easy to find, and pair well.',
+        ],
+        bullets: [
+          'Cocoa night: a tin of drinking chocolate, a small whisk or mug, marshmallows, and a folded note',
+          'Movie evening: popcorn, a chocolate bar, a warm pair of socks, and a printed list of three films',
+          'For a reader: a paperback, a bookmark, a tea bag or two, and a card with a handwritten line',
+          'For a child: a sticker book, crayons, a small puzzle, and a chocolate treat if the parents allow it',
+          'For a neighbour: a bag of decent coffee, a few biscuits, and a card signed by the household',
+        ],
+      },
+      {
+        heading: 'Filling the box so it looks full',
+        paragraphs: [
+          'Empty space is what makes a gift box look cheap. Shredded paper or tissue in the base lifts the contents, and a layer of tissue on top hides the filler.',
+          'Work in three layers: filler at the bottom, the heaviest item slightly off-centre, lighter items on top. Nothing should rattle when the box is tilted—if it does, add more filler.',
+        ],
+      },
+      {
+        heading: 'Wrapping and shipping it without damage',
+        paragraphs: [
+          'If the box is going in the post rather than being handed over, treat it as packaging for the contents and pack the box itself inside a second, stronger outer box.',
+        ],
+        bullets: [
+          'Keep loose glitter and confetti away from the seams—it leaks and looks like damage on arrival',
+          'Tape ribbon ends under the lid rather than letting them hang loose',
+          'Write the gift tag on the outside so nobody has to open the box to see who it is for',
+          'Weigh it before you buy postage; rigid boxes add more weight than they look like they should',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What size Christmas gift box should I buy?',
+        answer:
+          'Measure the largest item in all three dimensions and add about half an inch to each one for tissue and filler, plus the depth of the lid. If you are unsure, go one size up—too much space is fixed with filler, too little cannot be fixed at all.',
+      },
+      {
+        question: 'Is a gift box better than a gift bag?',
+        answer:
+          'A box protects fragile items and stacks in a car or under a tree. A bag is quicker for odd shapes and reusable as a bag. For anything breakable or posted, a box is the safer choice.',
+      },
+      {
+        question: 'Can I reuse a Christmas gift box next year?',
+        answer:
+          'Rigid boxes wrapped in paper can last for years if stored flat and dry. Flatten folding cartons before storing them so the corners do not crush, and keep each lid with its own base—lids and bases are usually not interchangeable.',
+      },
+      {
+        question: 'Do I need to wrap a gift box that already looks festive?',
+        answer:
+          'No. A patterned box with a tag and a ribbon is enough. Wrapping a decorated box can crease the corners and hide the design you paid for.',
+      },
+    ],
+    ctaLabel: 'ALSO SEND A FREE DIGITAL GIFT',
+    ctaTo: '/create',
+    relatedSlugs: ['christmas-gift-box-with-lid', 'christmas-gift-box-ideas', 'christmas-gift-box-decoration'],
+  },
+  'christmas-gift-box-with-lid': {
+    slug: 'christmas-gift-box-with-lid',
+    metaTitle: 'Christmas Gift Box With Lid: Types & Sizes | ChristmasGiftBox',
+    metaDescription:
+      'Magnetic, hinged, two-piece or window lid—how to choose a Christmas gift box with a lid that fits, where to buy them in bulk, and how to make one yourself.',
+    h1: 'Christmas Gift Box With Lid: Which Style Fits Your Gift',
+    keywordBadge: 'BOXES WITH LIDS',
+    readTime: '7 min read',
+    updatedAt: '2026-12-16',
+    intro:
+      'A lidded box is the one construction that turns a gift into a small ceremony: the lid lifts, the contents are revealed, and the box survives to be reused. But lids are not interchangeable. The style, the depth, and the material decide whether the box closes properly, holds its shape, and looks worth keeping.',
+    sections: [
+      {
+        heading: 'Why the lid matters more than the pattern',
+        paragraphs: [
+          'A gift box with no lid is a tray with paper on it. A lid gives the box structure and turns both halves into a reusable object. It is also the part that fails first: too shallow and it pops off, too tight and it tears when it is pulled.',
+          'Pick the lid style before the paper colour, because lid style determines what you can put inside.',
+        ],
+      },
+      {
+        heading: 'Five lid styles compared',
+        paragraphs: [
+          'These are the ones you will find in craft stores, stationers, and packaging suppliers.',
+        ],
+        bullets: [
+          'Two-piece (base plus lid): a lid that slides down over a base. Cheap, strong, and the most common construction for rigid gift boxes',
+          'Magnetic closure: a flap folds over itself and holds shut with magnets. Reusable and looks expensive; costs more and the magnets add weight',
+          'Hinged lid: attached along one edge, opens like a book. Good for presentation and reuse, less good for posting',
+          'Window lid: a cut-out with a clear film shows the contents. Choose it when the gift is the decoration',
+          'Tuck-top mailer: a foldable carton with a flap that tucks in. Lightest and cheapest for posting, least rigid',
+        ],
+      },
+      {
+        heading: 'Sizing: the lid changes the footprint',
+        paragraphs: [
+          'Product listings quote two different numbers: the internal measurement of the base and the external measurement including the lid. Only the internal number tells you whether your gift fits. The lid adds two to five millimetres on each side, and more on a magnetic box where the flap overlaps.',
+          'Measure the depth of the base, not just the width and length. A box that is wide enough but an inch too shallow will not close over a boxed item.',
+        ],
+      },
+      {
+        heading: 'What to buy in bulk and what to buy singly',
+        paragraphs: [
+          'If you are filling more than a handful of boxes—for a class, an office, or a family—buying in bulk is usually where the price drops sharply. Packaging suppliers quote per-unit prices that fall once you reach quantities of twenty-five or a hundred, and many have minimum orders.',
+          'For one or two boxes, a craft shop or stationer is cheaper than paying shipping on a minimum order. If you need lids and bases in the same colour, check they are sold as sets; the two halves are not always interchangeable.',
+        ],
+      },
+      {
+        heading: 'Making a lidded box from what you already have',
+        paragraphs: [
+          'Any sturdy shoebox can become a lidded gift box with a sheet of card and some paste. The one rule is that the lid must be slightly larger than the base—about one or two millimetres on each side—so it slides on without catching.',
+          'Cover the base and the lid separately, folding the paper over the inside edge rather than cutting it flush. The fold is what gives the corners their shape and hides the raw edges.',
+        ],
+      },
+      {
+        heading: 'Storage and reuse',
+        paragraphs: [
+          'Store rigid boxes flat in a dry place with the lid sitting on the base so they do not warp. Flattening cartons before storing saves space but costs the lifespan of the corners; keep them assembled if you plan to reuse them next year.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between internal and external box dimensions?',
+        answer:
+          'Internal dimensions measure the space inside the base, which is what the gift has to fit into. External dimensions include the walls and the lid overhang. Product listings usually quote the external size, so subtract the wall thickness if you are close.',
+      },
+      {
+        question: 'Are magnetic lid boxes worth the extra cost?',
+        answer:
+          'They are the ones recipients keep and reuse, so the premium buys a better-looking box and a second life. If the box is being posted, the extra weight and the magnet flap make them less practical than a two-piece box.',
+      },
+      {
+        question: 'Can I mix a lid from one box with a base from another?',
+        answer:
+          'Only if the boxes are the same model and size. Lid and base are cut to fit each other, so from different sets they will either be too tight to close or too loose to stay on.',
+      },
+      {
+        question: 'How do I stop a lid from sliding off in transit?',
+        answer:
+          'Run a strip of low-tack tape from the lid to the base on the outside, or wrap the whole box in a sheet of tissue paper tucked under the lid. Avoid packing tape directly on a printed lid—it lifts the print when removed.',
+      },
+    ],
+    ctaLabel: 'SEND A FREE DIGITAL GIFT TOO',
+    ctaTo: '/create',
+    relatedSlugs: ['christmas-gift-box', 'christmas-gift-box-decoration', 'christmas-light-up-gift-box'],
+  },
+  'christmas-gift-box-decoration': {
+    slug: 'christmas-gift-box-decoration',
+    metaTitle: 'Christmas Gift Box Decoration Ideas: 12 DIY Ways | ChristmasGiftBox',
+    metaDescription:
+      'Twelve Christmas gift box decoration ideas that cost pennies—stamped kraft, ribbon bows, dried orange, stencils, washi tape—plus what to avoid so the box arrives intact.',
+    h1: 'Christmas Gift Box Decoration: 12 Ideas That Cost Almost Nothing',
+    keywordBadge: 'BOX DECORATION',
+    readTime: '7 min read',
+    updatedAt: '2026-12-16',
+    intro:
+      'Decorating a gift box is mostly a colour decision and a glue decision. Choose three colours and a small set of materials, and a plain brown box looks deliberate in ten minutes. Choose too many, or glue on things that will not survive a car ride, and you have made a mess that cost more than the gift.',
+    sections: [
+      {
+        heading: 'Choose a palette before you choose materials',
+        paragraphs: [
+          'Two or three colours is the whole rule. A box that mixes four colours and three patterns reads as clutter, no matter how good each piece is on its own.',
+        ],
+        bullets: [
+          'Classic: deep red, cream, and a touch of gold',
+          'Natural: kraft brown, dried orange, forest green, twine',
+          'Frost: white, pale blue, silver, a single dark accent',
+        ],
+      },
+      {
+        heading: 'What you actually need',
+        paragraphs: [
+          'Everything below is cheap and reusable across dozens of boxes.',
+        ],
+        bullets: [
+          'Kraft or plain paper to re-cover an old box',
+          'Ribbon, twine, or paper strips for bands and bows',
+          'A stamp and ink pad, or a stencil and a sponge',
+          'Washi tape for stripes and borders',
+          'Scissors, a glue stick, double-sided tape, and a small brush for paste',
+        ],
+      },
+      {
+        heading: 'Twelve decorations that look handmade rather than hurried',
+        paragraphs: [
+          'Each one takes a few minutes and needs no special skill.',
+        ],
+        bullets: [
+          'A paper band across the lid instead of a full wrap—half the paper and easier to remove',
+          'Stamped kraft paper: one motif repeated at an angle reads as pattern',
+          'A ribbon bow taped under the lid so the ends disappear',
+          'Washi tape stripes in a single colour, spaced evenly',
+          'A stencilled snowflake over spray-on frost or white ink',
+          'A dried orange slice glued to the top with a ribbon knot over it',
+          'A sprig of rosemary or a pine cone, tied on rather than glued',
+          'A cut-paper silhouette—tree, star, or reindeer—layered over kraft',
+          'A photo tag of the person or the year, printed on card and punched',
+          'A small sticker sheet used as a repeating border on the box sides',
+          'Paint or ink only the lid edge, leaving the top bare for the tag',
+          'A hand-written name tag in the accent colour, hung from the ribbon',
+        ],
+      },
+      {
+        heading: 'Gluing things so they survive the journey',
+        paragraphs: [
+          'A glue stick is fine for paper on paper. It is not fine for anything that sticks out, because the point of contact is too small and the item shears off the first time the box is moved.',
+          'For ribbon bows and dried fruit, use double-sided tape or a small spot of hot glue in an area that does not show. Never put glue where the lid meets the base, or the box will not open.',
+        ],
+      },
+      {
+        heading: 'What not to put on a gift box',
+        paragraphs: [
+          'A short list of things that look good in the craft room and go wrong in practice.',
+        ],
+        bullets: [
+          'Loose glitter: it sheds over everything and looks like damage on arrival',
+          'Fresh fruit, berries, or anything damp: it leaks within a day',
+          'Loose paper confetti under a ribbon: it spills in the car and in the bag',
+          'Fragile baubles or glass ornaments: a bump and they break',
+          'Open candles or anything that could be a fire risk',
+        ],
+      },
+      {
+        heading: 'A child-friendly version',
+        paragraphs: [
+          'If children are helping, swap the glue and scissors for sticker sheets, crayons on kraft paper, and paper tape. The box still looks decorated, and every step is one a six-year-old can do alone.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can I decorate a box with things from the kitchen?',
+        answer:
+          'Yes—dried orange slices, cinnamon sticks, a few bay leaves, and paper from a plain lunch bag all work. Avoid anything fresh or damp, which will mark the box before it reaches the recipient.',
+      },
+      {
+        question: 'What is the cheapest way to make a plain box look nice?',
+        answer:
+          'One paper band, one ribbon, and a hand-written tag in a single accent colour. Those three items cost a few cents and change how the box reads far more than extra layers do.',
+      },
+      {
+        question: 'Will decorations survive being posted?',
+        answer:
+          'Flat items do—stamped paper, a paper band, a wrapped ribbon band. Anything raised or glued at one point, like bows, dried fruit, or baubles, will shear off. Post flat, hand-carry raised.',
+      },
+      {
+        question: 'Should I decorate the lid or the whole box?',
+        answer:
+          'The lid carries the design and the base stays plain unless the box is decorative on all sides. Patterns on the base are usually hidden—by the lid, by hands, or by the table—so the work goes unseen.',
+      },
+    ],
+    ctaLabel: 'MAKE A FREE GIFT BOX TOO',
+    ctaTo: '/create',
+    relatedSlugs: ['christmas-gift-box', 'christmas-gift-box-with-lid', 'christmas-gift-box-ideas'],
+  },
+  'christmas-light-up-gift-box': {
+    slug: 'christmas-light-up-gift-box',
+    metaTitle: 'Christmas Light Up Gift Box: Types, Safety & DIY | ChristmasGiftBox',
+    metaDescription:
+      'How light up Christmas gift boxes work: LED and fibre-optic types, how the power works, coin-cell battery safety for children, and a 20-minute DIY version with fairy lights.',
+    h1: 'Christmas Light Up Gift Box: How They Work and How to Make One',
+    keywordBadge: 'LIGHT UP BOXES',
+    readTime: '7 min read',
+    updatedAt: '2026-12-16',
+    intro:
+      'A light up gift box does one simple thing—the lid is lifted and something inside glows. That single moment is enough to make a box memorable for a child. The difference between a good one and a disappointing one comes down to three things: the power source, where the switch hides, and whether the light makes the contents look better or washes them out.',
+    sections: [
+      {
+        heading: 'Two ways a gift box lights up',
+        paragraphs: [
+          'Shop-bought boxes and homemade boxes work differently, and the difference matters if you plan to put anything fragile inside.',
+        ],
+        bullets: [
+          'Built-in light: the box has an LED, a fibre-optic bundle, or a printed circuit laid into the lid, usually triggered by opening or by a hidden switch',
+          'Added light: a separate battery string of small LEDs or fairy lights placed inside the box, with the pack taped to the lid',
+        ],
+      },
+      {
+        heading: 'How the power works—and the one safety rule',
+        paragraphs: [
+          'Almost every light up box runs on batteries: AA or AAA cells in most DIY sets, and small coin cells in some miniature novelty boxes. That difference is worth paying attention to.',
+          'Coin cell batteries are small enough for a small child to swallow and dangerous if they do. If a light up box contains coin cells, the battery compartment should be screwed shut. If it snaps open, keep it away from children under three and check the compartment before wrapping.',
+          'Look for LED rather than incandescent bulbs. LEDs run cool, draw very little power, and last long enough for the box to be reopened on the 26th.',
+        ],
+      },
+      {
+        heading: 'What to check before buying one',
+        paragraphs: [
+          'A short checklist, because most of the disappointment comes from these five details.',
+        ],
+        bullets: [
+          'The switch position: accessible enough to demonstrate, hidden enough that it does not switch on in a bag',
+          'Replaceable batteries: a box that cannot have its battery changed has one Christmas in it',
+          'Removable light unit: so the box can be reused without the electronics after the novelty fades',
+          'Warm or white light for most contents; coloured light tints the gift and makes it harder to read',
+          'Brightness over brilliance—a light that is too bright washes out everything underneath',
+        ],
+      },
+      {
+        heading: 'DIY a light up box in about twenty minutes',
+        paragraphs: [
+          'You need a lidded box, a short battery string of warm-white LEDs (the kind that takes two or three AA cells), a small piece of tape, and a craft knife.',
+        ],
+        bullets: [
+          'Tape the battery pack inside the lid in one corner, leaving the switch reachable without touching the contents',
+          'Coil the lights loosely in the base, under the tissue paper',
+          'Cut a small notch at the back of the box for the wire, so the lid can close without pinching it',
+          'Put the gift in first, then the light coil on top, then a single layer of tissue to hide the wires',
+          'Test with the lid closed before wrapping; if the switch sits under the lid, tape it in the on position',
+        ],
+      },
+      {
+        heading: 'What to put inside a light up box',
+        paragraphs: [
+          'Light flatters something with texture or a surface that catches it—crinkled tissue, tinsel, a clear glass bauble, a piece of card with a glitter-free finish. Everything at the bottom stays in shadow, so put the hero item on the upper layer near the light.',
+          'Do not put food directly against the wires, and do not pack heavy items on top of the LED string. If the gift is something that could be damaged by pressure, keep the light coil to one side.',
+        ],
+      },
+      {
+        heading: 'After the 24th',
+        paragraphs: [
+          'The battery pack is what usually gives out first, and the box itself is often perfectly good afterwards. Take the light unit out and the box goes back to being a box—worth mentioning to a child if you want the surprise to last instead of being tidied away.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Are light up gift boxes safe for children?',
+        answer:
+          'Safe when the battery compartment is secured and the light is LED. The risk to watch is coin cells, which are small enough to swallow and dangerous if they do—keep those boxes away from children under three and check the compartment cannot be opened by hand.',
+      },
+      {
+        question: 'How long do the batteries last?',
+        answer:
+          'Far longer than the unwrapping takes. A fresh set of AA or AAA cells in a short LED string will run for hours of continuous use, which is many more minutes than the box is actually open on Christmas morning. Remove the batteries before storing the box if you want it to work again next year.',
+      },
+      {
+        question: 'Can I add fairy lights to any box?',
+        answer:
+          'Yes, as long as the lights run on batteries and the string is short enough to fit. USB strings need a power source you will not have when the box is opened, so they are less useful here.',
+      },
+      {
+        question: 'What is better, a white or a coloured light?',
+        answer:
+          'Warm white for almost everything, because it shows the gift in its own colours. Coloured light works only when the contents are white or metallic and you want a particular mood.',
+      },
+    ],
+    ctaLabel: 'LIGHT UP A DIGITAL GIFT TOO',
+    ctaTo: '/create',
+    relatedSlugs: ['christmas-gift-box-with-lid', 'christmas-gift-box-decoration', 'christmas-gift-box-ideas'],
+  },
+  'christmas-gift-box-ideas': {
+    slug: 'christmas-gift-box-ideas',
+    metaTitle: 'Christmas Gift Box Ideas for Every Budget | ChristmasGiftBox',
+    metaDescription:
+      'Christmas gift box ideas by budget and recipient—what to put in a box for a child, a partner, a parent or a neighbour, plus the layering rule that makes any box look full.',
+    h1: 'Christmas Gift Box Ideas That Fit Any Budget',
+    keywordBadge: 'GIFT BOX IDEAS',
+    readTime: '9 min read',
+    updatedAt: '2026-12-16',
+    intro:
+      'A gift box works when it feels considered, and the thing that makes it considered is not the price of the contents—it is the idea running through them. Pick one theme, one or two hero items, a few cheap fillers, and anyone opening it can tell it was put together for them. Here are the ideas that work at every budget, sorted so you can choose fast.',
+    sections: [
+      {
+        heading: 'The three-layer rule',
+        paragraphs: [
+          'Every good gift box is built in the same order, and this is what separates a box that looks full from a box that looks like a few things in a container.',
+        ],
+        bullets: [
+          'Layer one: a small, cheap hero item you spent most of the budget on, placed slightly off-centre',
+          'Layer two: two or three mid-size items that share the theme',
+          'Layer three: filler—tissue paper, a card, a small treat—that fills the gaps and hides the bottom of the box',
+        ],
+      },
+      {
+        heading: 'Gift box ideas under $15',
+        paragraphs: [
+          'Small budgets work best with a single strong theme, because cheap items alone can look like a random collection.',
+        ],
+        bullets: [
+          'A cocoa night: drinking chocolate, a small whisk, marshmallows, a handwritten note',
+          'A movie evening: popcorn, a chocolate bar, a printed list of films, a pair of socks',
+          'A reading break: a paperback, a bookmark, a tea bag, a card',
+          'A desk rescue: a good pen, sticky notes, a small candle, a square of dark chocolate',
+          'A homemade box: cookies or fudge in a jar, a recipe card, a tea bag',
+        ],
+      },
+      {
+        heading: 'Gift box ideas from $15 to $40',
+        paragraphs: [
+          'This is the range where a box can carry one proper item plus several small ones around it.',
+        ],
+        bullets: [
+          'A board game with a snack and a note for family game night',
+          'A potted herb or a small plant with a hand-tied tag',
+          'A bath set: a decent soap, a small towel, a candle, a bath bomb',
+          'A breakfast surprise: jam, a good honey, a pancake mix, a small tin of coffee',
+          'A craft afternoon: paper, a glue stick, pencils, and a simple how-to sheet',
+          'A photo gift: a printed photo, a small frame, a packet of tissues, a card',
+        ],
+      },
+      {
+        heading: 'Gift box ideas from $40 to $80',
+        paragraphs: [
+          'At this level the box can hold a real present, so the smaller items should surround it rather than compete with it.',
+        ],
+        bullets: [
+          'A coffee gift: a bag of whole beans, a hand grinder, and a mug',
+          'A cinema night: a gift card, sweets, popcorn, and a printed playlist',
+          'A reading gift: a hardback, a book light, a bookmark, a tea tin',
+          'A cooking gift: a cookbook, an apron, a set of wooden spoons, a small jar of spice',
+          'A warm winter set: gloves, a scarf, lip balm, a hot-water bottle cover',
+        ],
+      },
+      {
+        heading: 'Ideas by recipient',
+        paragraphs: [
+          'Same budget, different opening line. Choose the theme for the person rather than the shelf.',
+        ],
+        bullets: [
+          'For a child: a sticker book, crayons, a small puzzle, a treat their parents allow',
+          'For a partner: something they would never buy themselves—pick a small luxury around it',
+          'For a parent: something consumable and shared—tea, good coffee, biscuits, a photo',
+          'For a neighbour: a bag of decent coffee, a few biscuits, a card signed by the household',
+          'For a teacher: a gift card, a small notebook, a nice pen, a thank-you note',
+        ],
+      },
+      {
+        heading: 'Themed boxes that are easy to build',
+        paragraphs: [
+          'A theme makes every decision easier: once you know the box is "a quiet Sunday morning", the items choose themselves.',
+        ],
+        bullets: [
+          'Quiet morning: coffee, a book, a blanket, a candle',
+          'Game night: a small game, a deck of cards, snacks, a printed set of rules',
+          'Spa at home: bath salts, a candle, a face mask, a rolled towel',
+          'Baking day: cookie mix, a wooden spoon, a small tin, a handwritten recipe',
+          'Staying in: a film, popcorn, a blanket, a hot chocolate sachet',
+        ],
+      },
+      {
+        heading: 'What not to put in a gift box',
+        paragraphs: [
+          'Some gifts look good on the list and make the box worse.',
+        ],
+        bullets: [
+          'Live plants or anything that needs care before it is opened',
+          'Fresh food that will spoil in a warm room',
+          'Anything that makes noise, needs batteries, or requires assembly',
+          'Items whose size you are guessing at—clothes, shoes, anything fitted',
+          'Anything that could leak or break in transit',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How many items should go in a Christmas gift box?',
+        answer:
+          'Usually one hero item and three to five small ones. More than that and the box looks like a clearance bin; fewer and the filler has to do too much work.',
+      },
+      {
+        question: 'What is the cheapest way to fill a gift box?',
+        answer:
+          'Shredded paper or tissue at the bottom, then pick heavy, cheap items (a tin, a jar, a bag of biscuits) and top it off with one small treat. The visual weight comes from filler, not from spending.',
+      },
+      {
+        question: 'Can I use a gift box instead of a stocking?',
+        answer:
+          'Yes, and it can be closer to a stocking—small, themed, with a single bigger item inside. A stocking-shaped box or a plain lidded box works equally well.',
+      },
+      {
+        question: 'Does the box need to be full?',
+        answer:
+          'It needs to look full. A little filler under the tissue gives the impression of content without needing more items, and stops things rattling on the way over.',
+      },
+    ],
+    ctaLabel: 'SEND A FREE ONLINE GIFT TOO',
+    ctaTo: '/create',
+    relatedSlugs: ['christmas-gift-box', 'christmas-gift-box-decoration', 'exploding-christmas-gift-box'],
+  },
+  'exploding-christmas-gift-box': {
+    slug: 'exploding-christmas-gift-box',
+    metaTitle: 'Exploding Christmas Gift Box: DIY Guide & Tips | ChristmasGiftBox',
+    metaDescription:
+      'An exploding Christmas gift box opens flat to reveal photos, notes and small gifts. How the paper explosion box works, how to make one, and what to put inside.',
+    h1: 'Exploding Christmas Gift Box: What It Is and How to Make One',
+    keywordBadge: 'EXPLODING BOX',
+    readTime: '7 min read',
+    updatedAt: '2026-12-16',
+    intro:
+      'An exploding Christmas gift box is not a box that bursts. It is a box whose sides fall open when the lid is lifted, spreading flat into a cross and revealing photos, notes, and small gifts glued to the panels. Done well it is a keepsake; done badly it is a pile of paper. The structure is simple enough to make at a kitchen table in under an hour.',
+    sections: [
+      {
+        heading: 'Two things people mean by exploding gift box',
+        paragraphs: [
+          'The phrase covers two different builds, so check which one is wanted before you start.',
+        ],
+        bullets: [
+          'A paper explosion box: one square base with four side panels that fold down flat when the lid comes off—the popular scrapbook version',
+          'A pop-up box: a rigid box with a platform inside that springs up when the lid is lifted, usually carrying a small gift',
+        ],
+      },
+      {
+        heading: 'Making a paper explosion box: the geometry',
+        paragraphs: [
+          'One square sheet does most of the work. Decide the size of the box base you want, call it B, and the height of the walls, call it h. Your square sheet is then (B + 2h) on each side.',
+          'Measure and score two lines in from each edge at h, and two more at h + B. That divides the sheet into a 3×3 grid: a centre square (the base) and eight surrounding squares. Cut out the four corner squares, fold the four side panels up, and the box closes with a separate lid cut a millimetre larger.',
+          'For a common small box with a 10 cm base and 5 cm walls, the sheet is 20 cm square and the score lines are at 5 cm and 15 cm.',
+        ],
+      },
+      {
+        heading: 'The layers inside',
+        paragraphs: [
+          'The paper box looks empty until you add layers. Cut two or three additional squares, each a little smaller than the last, and glue them onto the base by their corners so they lift as the box opens.',
+          'Photos go on the four side panels, one each. Small notes go on the inner layers. Keep the middle of the base for the item you want seen first—a card, a small chocolate, a folded note.',
+        ],
+        bullets: [
+          'Outer sheet: cardstock in the main colour, 20 cm square for a small box',
+          'Inner layers: 1–1.5 cm smaller each time, in contrasting colours',
+          'Lid: a separate square slightly larger than the base, with a ribbon across it',
+          'Adhesive: a glue stick for paper, double-sided tape for photos',
+        ],
+      },
+      {
+        heading: 'The pop-up version in a rigid box',
+        paragraphs: [
+          'For the version that springs, use a lidded rigid box, a stiff card platform that fits inside it, and an elastic band or a strip of folded card as the spring. The platform rests low in the box, held by the elastic; lifting the lid releases it and the gift lifts up.',
+          'This version is harder to balance than it looks. Test the spring three or four times before adding the gift, and keep the platform light—a heavy item will simply lie flat and the pop-up effect is lost.',
+        ],
+      },
+      {
+        heading: 'What to put inside',
+        paragraphs: [
+          'Flat things survive the folding. Bulky items do not, and heavy ones will pull the layers apart.',
+        ],
+        bullets: [
+          'Printed photos, one per side panel',
+          'A handwritten note or a short list of things you remember from the year',
+          'Small flat gifts: a voucher, a folded note, a sticker, a coin',
+          'A tiny decoration—a paper star or a sticker—that ties the colours together',
+        ],
+      },
+      {
+        heading: 'Buying one, and what to check',
+        paragraphs: [
+          'Pre-made explosion boxes exist and arrive flat, ready to fold. If you buy one, check the paper weight—thin paper tears at the fold lines—and whether the layers are glued in place or left loose for you to arrange. A box that arrives already assembled usually will not fold flat again once opened.',
+        ],
+      },
+      {
+        heading: 'Safety and mess',
+        paragraphs: [
+          'If the box contains confetti, make the opening a controlled one: open it over a table rather than the carpet, and keep confetti away from children under three, who put things in their mouths. Paper boxes are not meant for heavy or sharp contents, and nothing glued inside should be able to come loose in transit.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How long does it take to make an exploding box?',
+        answer:
+          'Somewhere between forty minutes and an hour for a first one, including scoring, folding, and gluing the layers. A second is much faster because the geometry is already worked out.',
+      },
+      {
+        question: 'What paper is best for an exploding box?',
+        answer:
+          'Cardstock around 200 gsm holds its shape and takes a fold without tearing. Ordinary printer paper creases badly at the score lines and will not keep the panels upright.',
+      },
+      {
+        question: 'Can an exploding box be posted?',
+        answer:
+          'Only flattened and unfolded. An assembled box with photos and notes will be crushed, and the folded corners will permanently crease. Make it to hand over in person instead.',
+      },
+      {
+        question: 'Why does my exploding box pop shut instead of lying flat?',
+        answer:
+          'Usually because the folds were not scored sharply enough before folding, or because the paper is too thick. Scoring with a bone folder or the back of a spoon along the fold lines fixes most of it.',
+      },
+    ],
+    ctaLabel: 'SEND A FREE DIGITAL GIFT TOO',
+    ctaTo: '/create',
+    relatedSlugs: ['christmas-gift-box-ideas', 'christmas-gift-box', 'christmas-gift-box-decoration'],
   },
 };
 

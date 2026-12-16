@@ -208,6 +208,12 @@ test.describe('JOLLYCO 4-Page E2E & SEO', () => {
       'last-minute-christmas-gifts-for-kids',
       'christmas-gifts-for-nieces-and-nephews',
       'classroom-christmas-countdown-activities',
+      'christmas-gift-box',
+      'christmas-gift-box-with-lid',
+      'christmas-gift-box-decoration',
+      'christmas-light-up-gift-box',
+      'christmas-gift-box-ideas',
+      'exploding-christmas-gift-box',
     ];
     for (const slug of articleSlugs) {
       expect(sitemap).toContain(`https://christmasgiftbox.org/${slug}`);
