@@ -2,7 +2,6 @@
 import { Gift, ShoppingBag } from 'lucide-vue-next';
 import AdventCalendar from '../components/AdventCalendar.vue';
 import AdBanner from '../components/AdBanner.vue';
-import AdNetworkBanner from '../components/AdNetworkBanner.vue';
 import type { CalendarDoor } from '../data/calendarDoors';
 import { useCelebration } from '../composables/useCelebration';
 
@@ -39,8 +38,6 @@ const bottomAdSlot =
     <AdventCalendar :opened-ids="openedIds" @open-door="(d) => emit('openDoor', d)" />
 
     <AdBanner slot-id="bottom-banner" :ad-slot="bottomAdSlot" />
-
-    <AdNetworkBanner />
   </div>
 </template>
 

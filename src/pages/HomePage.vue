@@ -5,7 +5,6 @@ import { ArrowRight, Check, Copy, Gift, Search, Sparkles } from 'lucide-vue-next
 import HeroStage from '../components/HeroStage.vue';
 import AdventCalendar from '../components/AdventCalendar.vue';
 import AdBanner from '../components/AdBanner.vue';
-import AdNetworkBanner from '../components/AdNetworkBanner.vue';
 import FaqSection from '../components/FaqSection.vue';
 import type { CalendarDoor } from '../data/calendarDoors';
 import { THEME_OPTIONS } from '../data/brandData';
@@ -259,8 +258,6 @@ function openGiftCode() {
     </section>
 
     <AdBanner slot-id="top-banner" :ad-slot="topAdSlot" />
-
-    <AdNetworkBanner />
 
     <FaqSection />
   </div>
